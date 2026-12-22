@@ -24,6 +24,10 @@ The player lands at the target's position and faces the direction the target is 
 
 A teleport only leads one way. For a two-way connection, add each teleport to the other's targets.
 
+:::note[The way back doesn't work?]
+A teleport only triggers when a player enters its box. After arriving, the player is standing inside the target teleport, and it won't send them back on its own, even when the cooldown ends. They have to walk out of the box and enter it again after the cooldown. Leave enough room around the teleport to step out of it.
+:::
+
 ## Teleports on a map
 
 Map teleports are created like any other map object. They start in the unsaved `Untitled` map until you save it.
