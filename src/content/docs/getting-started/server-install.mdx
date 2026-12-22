@@ -1,0 +1,51 @@
+---
+title: Installing the plugin
+description: Install MER and its Harmony dependency on an SCP:SL server running LabAPI.
+sidebar:
+  order: 1
+---
+
+import { Steps, FileTree } from '@astrojs/starlight/components';
+import { versions, links } from '@/data/versions';
+
+MER is a [LabAPI](https://github.com/northwood-studios/LabAPI) plugin. LabAPI is included by default in SCP: Secret Laboratory install.
+
+## Install Harmony
+
+MER uses <a href={links.harmonyRepo}>Harmony</a>, a library that patches the game's code at runtime. Install it once per server, before the plugin.
+
+<Steps>
+1. Download <a href={links.harmonyZip}>Harmony {versions.harmony}</a>.
+2. Unzip the file and open the `net48` folder.
+3. Move `0Harmony.dll` into `SCP Secret Laboratory/LabAPI/dependencies/global`.
+</Steps>
+
+You only need `0Harmony.dll`; the rest of the zip can be deleted.
+
+<FileTree>
+- SCP Secret Laboratory
+  - LabAPI
+    - dependencies
+      - global
+        - **0Harmony.dll** put it here
+</FileTree>
+
+## Install MER
+
+<Steps>
+1. Download `MER.dll` from the <a href={links.merReleases}>latest release</a>.
+2. Put it into `SCP Secret Laboratory/LabAPI/plugins/global` (all servers) or `LabAPI/plugins/<port>` (one server only).
+3. Start the server, or restart it if it's already running.
+</Steps>
+
+<FileTree>
+- SCP Secret Laboratory
+  - LabAPI
+    - plugins
+      - global
+        - **MER.dll** put it here
+</FileTree>
+
+On first start MER creates its config and the `Maps` and `Schematics` folders, and logs a warning for each folder it creates. If the console shows no red errors, the plugin is installed.
+
+Next, [give yourself permissions](/getting-started/permissions/) to use the commands.

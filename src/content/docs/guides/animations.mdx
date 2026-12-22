@@ -1,0 +1,97 @@
+---
+title: Animations
+description: Move, rotate and scale parts of a schematic with a Unity Animator.
+sidebar:
+  order: 1
+---
+
+import { Steps, FileTree } from '@astrojs/starlight/components';
+import { versions } from '@/data/versions';
+
+You animate a schematic with Unity's own animation tools: an **Animator** component, an Animator controller and animation clips. The exporter packs each controller into a file next to the schematic's JSON. MER loads it when it spawns the schematic, and the default state starts playing right away.
+
+:::caution[Use the recommended Unity version]
+Build animated schematics in Unity {versions.unity}. The project opens in other Unity versions, but animations exported from them may not work in game. See [Installing SL-CustomObjects](/getting-started/unity-setup/).
+:::
+
+## Where the Animator can go
+
+Put the Animator on an **Empty** block and place the parts you want to animate under it.
+
+- **Not on the root object.** The root, the object with the `Schematic` component, is not exported as a block. An Animator on it is ignored.
+- **Not on a light block.** MER skips Animators on lights. To move a light, put it under an animated Empty.
+- **Only on MER blocks.** The exporter only sees objects created from **MER Blocks**. An Animator on a plain Unity object (**GameObject → Create Empty**) is not exported.
+
+:::danger[Plain Unity objects cut off everything under them]
+Blocks under a plain Unity object are written to the JSON, but their parent is missing, so MER never spawns them. Always create helper objects with **MER Blocks → Empty (Schematic)** while an object of your schematic is selected. That creates an Empty block.
+:::
+
+A typical hierarchy:
+
+<FileTree>
+- MySchematic the root, with the Schematic component
+  - Floor
+  - Fan an Empty block with the Animator
+    - Blade1
+    - Blade2
+    - Point Light moves with the fan
+</FileTree>
+
+{/* Screenshot: Hierarchy with a root, an animated Empty and its children, plus the Inspector showing the Animator on the Empty. */}
+
+## Create an animation
+
+<Steps>
+1. Select your schematic's root and choose **MER Blocks → Empty (Schematic)**. This adds an Empty block. Rename it, for example `Fan`.
+2. Move the parts you want to animate under the Empty.
+3. Select the Empty and open **Window → Animation → Animation**.
+4. Click **Create** and save the clip. Unity adds an Animator to the Empty and creates an Animator controller for it.
+5. Click the record button and set keyframes by moving, rotating or scaling the children or the Empty itself.
+6. Select the clip in the **Project** window and turn on **Loop Time** if the animation should repeat.
+7. Export with **F6**.
+</Steps>
+
+{/* Screenshot: Animation window in record mode with a few keyframes. */}
+
+### Looping
+
+The default state of the controller plays once when the schematic spawns. If **Loop Time** is off, the animation stops on its last frame. A short animation that doesn't loop can look as if nothing moved at all.
+
+## Don't mark animated objects as Static
+
+Every block exports the **Static** checkbox from the top of the Inspector. MER makes static objects static on the network too, so their movement is not sent to players. Leave **Static** off on the animated Empty and everything under it.
+
+## What the export produces
+
+The exporter writes one AssetBundle for each Animator controller. The file has no extension and is named after the controller. The block's `AnimatorName` in the JSON holds the same name.
+
+<FileTree>
+- MySchematic
+  - MySchematic.json the Fan block has "AnimatorName": "FanController"
+  - FanController the AssetBundle
+</FileTree>
+
+Copy the whole folder to the server, including the bundle files. If a bundle is missing, MER logs a warning that the block should have the animator attached but the file does not exist, and spawns the schematic without that animation.
+
+:::tip
+Give each controller in a schematic its own name. Two different controllers with the same name write to the same file, so one of them is lost.
+:::
+
+## Control animations from a plugin
+
+MER only starts the default state. To play other states, a plugin can use the schematic's `AnimationController`:
+
+```csharp
+using MER.Features.Objects;
+
+void PlayOpen(SchematicObject schematic)
+{
+	// Plays the "Open" state on the first Animator in the schematic.
+	schematic.AnimationController.Play("Open");
+
+	// Or set the bool parameter "IsOpen" on the first Animator.
+	schematic.AnimationController.Play("IsOpen", true, 0);
+}
+```
+
+`AnimationController` also has `Stop`, and `Animators` lists every Animator in the schematic. A [button pickup](/guides/interactive-blocks/#pickups-as-buttons) is a common way to trigger an animation.

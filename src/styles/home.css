@@ -1,0 +1,44 @@
+/* Home page only (the page with a hero): fit everything on one laptop-sized
+   screen without scrolling. Phones still scroll, the cards stack there. */
+
+/* Less space around the hero and a smaller logo than Starlight's default. */
+html[data-has-hero] .hero {
+	padding-block: 1.5rem;
+}
+
+html[data-has-hero] .hero > img {
+	width: min(50%, 12rem);
+}
+
+@media (min-width: 50rem) {
+	html[data-has-hero] .hero {
+		padding-block: clamp(1.5rem, 6vh, 4rem);
+	}
+
+	/* Shrinks on short screens so the cards below still fit. */
+	html[data-has-hero] .hero > img {
+		width: min(100%, 17rem, 32vh);
+	}
+}
+
+/* Sections below the hero. Starlight makes the h2 inline inside
+   .sl-heading-wrapper, so the spacing goes on the wrapper and the grid. */
+html[data-has-hero] .sl-markdown-content .sl-heading-wrapper.level-h2 {
+	margin-top: 2rem;
+}
+
+html[data-has-hero] .sl-markdown-content .sl-heading-wrapper.level-h2:first-child {
+	margin-top: 0;
+}
+
+html[data-has-hero] .sl-markdown-content .card-grid {
+	gap: 1rem;
+	margin-top: 1rem;
+}
+
+/* The community links fit in one row of three. */
+@media (min-width: 50rem) {
+	html[data-has-hero] .sl-markdown-content .card-grid:last-child {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}

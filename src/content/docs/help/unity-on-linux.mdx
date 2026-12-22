@@ -1,0 +1,95 @@
+---
+title: Unity on Linux
+description: Fix Unity 2021.3 not starting or hanging on Arch-based Linux distributions.
+sidebar:
+  order: 3
+---
+
+import { Code } from '@astrojs/starlight/components';
+import { versions } from '@/data/versions';
+
+export const editorDir = `~/Unity/Hub/Editor/${versions.unity}/Editor`;
+
+Unity {versions.unity} depends on old system libraries and has a Linux build bug. On a rolling-release distribution it may not start, or it may hang while opening SL-CustomObjects. This page fixes three problems. Do them in order.
+
+:::note
+The commands are for Arch Linux and Arch-based distributions such as CachyOS. On other distributions the causes are the same, but you need your distribution's packages for libxml2 2.x (`libxml2.so.2`) and OpenSSL 1.1.
+:::
+
+The paths assume Unity Hub installed the editor in its default folder, `~/Unity/Hub/Editor`. If your shell is fish, run each command inside `bash -c '...'`.
+
+## 1. The editor doesn't start
+
+**Symptom:** you click the project in Unity Hub and nothing happens, or the editor closes at once and `~/.config/unity3d/Editor.log` is not updated.
+
+**Check:** run the editor from a terminal.
+
+<Code lang="bash" code={`${editorDir}/Unity -version\n# error while loading shared libraries: libxml2.so.2`} />
+
+If you see the `libxml2.so.2` error, the editor needs the older libxml2.
+
+**Fix:**
+
+```bash
+sudo pacman -S libxml2-legacy
+```
+
+:::caution
+Don't symlink a newer `libxml2.so` to `libxml2.so.2`. The libraries are not compatible, and the editor crashes later.
+:::
+
+## 2. It hangs at "Importing … .cs"
+
+**Symptom:** the first script compile never finishes.
+
+**Cause:** Unity's bundled C# compiler needs OpenSSL 1.1. Without it the compiler crashes, and Unity waits for it forever.
+
+**Check:**
+
+<Code lang="bash" code={`D=${editorDir}/Data\n$D/NetCoreRuntime/dotnet exec $D/DotNetSdkRoslyn/csc.dll -help\n# "No usable version of libssl was found" means OpenSSL 1.1 is missing`} />
+
+**Fix:** install `openssl-1.1` from the AUR. It builds from source, so it takes a while.
+
+```bash
+paru -S openssl-1.1     # or: yay -S openssl-1.1
+```
+
+## 3. It hangs after compiling
+
+**Symptom:** the editor is stuck on "Loading Initial Domain…" or the import bar stops moving. `~/.config/unity3d/Editor.log` ends with `Tundra build success`, and `bee_backend` is still running at 0% CPU.
+
+**Cause:** a known Unity bug. `bee_backend`, Unity's build tool, is started with `--stdin-canary` and deadlocks when it exits after a successful build.
+
+**Fix:** replace `bee_backend` with a small script that drops that flag.
+
+First quit Unity, stop any process left over, and rename the original `bee_backend`:
+
+<Code lang="bash" code={`pkill -9 -f ${versions.unity}\ncd ${editorDir}/Data\nmv bee_backend bee_backend_real`} />
+
+Then, in the same folder, create the wrapper in its place:
+
+```bash
+cat > bee_backend <<'EOF'
+#!/bin/bash
+args=()
+for a in "$@"; do [[ "$a" == "--stdin-canary" ]] || args+=("$a"); done
+exec "$(dirname "$(readlink -f "$0")")/bee_backend_real" "${args[@]}"
+EOF
+chmod +x bee_backend
+```
+
+Open the project again.
+
+If Unity offers to start in **Safe Mode** because an earlier build was killed, check `Editor.log` first. If it says `Tundra build success` with only warnings, click **Ignore**.
+
+To undo the fix, run `mv bee_backend_real bee_backend` in the same folder. Reinstalling the editor also restores the original file.
+
+## Where to look when it breaks
+
+- Editor log: `~/.config/unity3d/Editor.log`
+- Build log: `<project folder>/Library/Bee/tundra.log.json`
+
+## Sources
+
+- [Legacy Unity Bee hangs after script compilation on Linux with --stdin-canary](https://github.com/Faulo/docker-unity/issues/5) (Faulo/docker-unity #5)
+- [Linux editor stuck on loading because of bee_backend w/ workaround](https://discussions.unity.com/t/linux-editor-stuck-on-loading-because-of-bee-backend-w-workaround/854480) (Unity Discussions)

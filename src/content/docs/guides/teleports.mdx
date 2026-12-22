@@ -1,0 +1,161 @@
+---
+title: Teleports
+description: Place teleports on a map or in a schematic, link them with targets and set the cooldown.
+sidebar:
+  order: 10
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import { links } from '@/data/versions';
+
+A teleport is an invisible box. When a player walks into it, MER moves the player to one of the teleport's targets.
+
+You can place teleports on a map with the tool gun, or build them into a schematic in SL-CustomObjects. Both kinds use the same IDs, so a map teleport can lead into a schematic and back.
+
+## How a teleport works
+
+Every teleport has three settings:
+
+- **ID**: an 8-character ID. Other teleports use it to point at this one.
+- **Targets**: a list of teleport IDs. Each time a player enters, MER picks one ID from the list at random.
+- **Cooldown**: seconds before the same player can use the teleport again. The default is `5`.
+
+The player lands at the target's position and faces the direction the target is rotated to. A teleport with no targets does nothing.
+
+A teleport only leads one way. For a two-way connection, add each teleport to the other's targets.
+
+## Teleports on a map
+
+Map teleports are created like any other map object. They start in the unsaved `Untitled` map until you save it.
+
+<Steps>
+1. Create two teleports.
+
+   <Tabs>
+   <TabItem label="Tool gun">
+   Get the tool gun with `mp tg`. Switch the object type to **Teleport** (the reload and drop keys cycle through the types), turn the flashlight on and shoot where you want the teleport.
+   </TabItem>
+   <TabItem label="Command">
+   Look at a surface and run `mp create teleport`. To place it at exact world coordinates, run `mp create teleport <x> <y> <z>`.
+   </TabItem>
+   </Tabs>
+
+   The teleport is placed 1 m above the point you aimed at.
+
+2. Run `mp indicators` so you can see the teleports.
+
+3. Select the teleport the player should arrive at. Its ID is shown in the hint on your screen. You can also run `mp modify` with no arguments to list the ID and settings of the selected object.
+
+4. Select the teleport the player should enter, and add the first teleport's ID to its targets:
+
+   ```
+   mp modify targets add 8b7d6e5f
+   ```
+
+5. Optional: change the cooldown, for example to 3 seconds:
+
+   ```
+   mp modify cooldown 3
+   ```
+
+6. Save the map with `mp save <name>`.
+</Steps>
+
+{/* Screenshot: two teleport indicators in a room, one selected, hint HUD showing ID, Targets and Cooldown */}
+
+More things you can change on a selected teleport:
+
+- `mp modify targets remove <id>` removes a target.
+- `mp scale set <x> <y> <z>` sets the size of the box.
+- `mp rotation set <x> <y> <z>` sets which way players face when they arrive here.
+- `mp select <id>` selects a teleport by its ID without aiming at it.
+
+In the map file, a teleport looks like this:
+
+```yaml title="LabAPI/configs/MER/Maps/MyMap.yml"
+teleports:
+  3f2a9c1e:
+    targets:
+    - 8b7d6e5f
+    cooldown: 5
+    position: (-22.950, 1.000, 0.200)
+    rotation: (0.000, 0.000, 0.000)
+    scale: (1.000, 1.000, 1.000)
+    room: LightContainment_Endroom_LczClassDSpawn
+    index: 0
+```
+
+The key (`3f2a9c1e`) is the teleport's ID. `position`, `room` and `index` work as for every other object; see [Rooms](/guides/rooms/).
+
+## Teleports in a schematic
+
+In SL-CustomObjects a teleport is a block like any other. It needs a current SL-CustomObjects; get it from the <a href={links.slcoReleases}>latest release</a>.
+
+<Steps>
+1. In the **Hierarchy**, right-click your schematic or one of its children and choose **MER Blocks → Teleport**.
+2. Move, rotate and scale the block. The scale is the size of the box. The rotation is the direction players face when they arrive at this teleport.
+3. In the **Inspector**, leave **Id** as it is. It is filled in automatically.
+4. Under **Target Teleporters**, add one element per target:
+   - For a teleport in the same schematic, drag it into the **Teleport** field. Its ID is filled in for you.
+   - For a teleport outside the schematic, for example a map teleport, type its ID into the **Id** field.
+5. Set **Cooldown** in seconds.
+6. Export the schematic.
+</Steps>
+
+{/* Screenshot: Inspector of a Teleport block with Id, Target Teleporters (one element linked by drag and drop) and Cooldown */}
+
+The export stops with an error if:
+
+- a target is empty,
+- a teleport targets itself,
+- the same target is listed twice,
+- two teleports in the schematic have the same ID.
+
+:::caution[Duplicated teleports]
+Duplicating a teleport (Ctrl+D) copies its ID too, and the export then fails with "have the same Id". Fix it on the copy: open the menu of the **Teleport Component** in the Inspector (the three dots in its header, or right-click the header) and choose **Regenerate Id**. Then check which teleports targeted the old ID.
+:::
+
+:::caution[Old schematics]
+Schematics exported with SL-CustomObjects `20240608` or older keep their teleports in a separate `<name>-Teleports.json` file. MER doesn't read that file, so those schematics load without their teleports. Open the schematic in a current SL-CustomObjects, add the teleports as blocks and export it again.
+:::
+
+For the JSON written for a Teleport block, see [Schematic format](/reference/schematic-format/).
+
+## How MER finds the target
+
+Many teleports can share one ID on purpose: a map object copied into several rooms, or a schematic spawned several times. When the chosen target ID belongs to more than one teleport, MER picks one like this:
+
+- **From a schematic teleport**: a teleport with that ID in the same schematic instance. If there is none, any loaded teleport with that ID.
+- **From a map teleport**: a map teleport with that ID from the same map and the same room. If there is none, any loaded teleport with that ID.
+
+If several teleports match at the same step, MER picks one at random.
+
+This keeps copies apart. If you spawn a schematic twice, each copy's teleports lead within that copy. If a pair of map teleports has `index: -1`, a player in one room copy stays in that copy.
+
+If the chosen target ID isn't loaded at all, nothing happens. MER doesn't try the other IDs in the list.
+
+## Cooldown
+
+The cooldown is counted per player. Other players can use the teleport while one player waits.
+
+When a player is teleported, the cooldown starts on both the teleport they entered and the one they arrived at, so they aren't sent straight back. Both get the cooldown of the teleport the player entered.
+
+## Console warnings
+
+MER warns in the server console about teleport problems:
+
+- `Teleport "<id>" from map "<map>" targets "<target>", but no teleport with that ID is loaded.` For a schematic teleport it says `from schematic "<name>"`. A target is missing: the map or schematic that has it isn't loaded, or the ID has a typo. The warning is shown once per missing target.
+- `Teleport ID "<id>" is used by both schematic "<a>" and map "<b>". Teleports that target this ID may lead to either of them.` Two different maps or schematics use the same ID. Give one of them a new ID.
+- `Teleport "<name>" in schematic "<schematic>" has no Id. Using <number> instead.` The Teleport block has no `Id` in the JSON. This happens with hand-written schematics; SL-CustomObjects always writes one.
+
+## See teleports in game
+
+Teleports are invisible. Run `mp indicators` to show a box and an arrow for every teleport, on maps and in schematics. Run it again to hide them.
+
+- A **cyan** indicator has targets.
+- A **faint white** indicator has no targets.
+- The arrow shows which way players face when they arrive.
+
+Indicators of schematic teleports follow the schematic when it moves or plays an animation. Indicators are hidden when the round restarts.
+
+{/* Screenshot: cyan and white teleport indicators with arrows */}

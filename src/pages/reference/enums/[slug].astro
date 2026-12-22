@@ -1,0 +1,27 @@
+---
+// One page per MER enum, built from src/data/generated/mer-enums.json.
+// A new enum in MER gets a page (and a sidebar entry) after the next regeneration.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import EnumTable from '@/components/EnumTable.astro';
+import { merEnums, enumSlug } from '@/lib/enums.mjs';
+
+export function getStaticPaths() {
+	return Object.keys(merEnums).map((name) => ({ params: { slug: enumSlug(name) }, props: { name } }));
+}
+
+const { name } = Astro.props;
+const { description, members } = merEnums[name];
+const hasAliases = new Set(members.map((m) => m.value)).size < members.length;
+---
+
+<StarlightPage
+	frontmatter={{
+		title: name,
+		description: description || `Values of the MER ${name} enum.`,
+		editUrl: false,
+	}}
+>
+	{description && <p>{description}</p>}
+	{hasAliases && <p>Where two names share a value, both are accepted.</p>}
+	<EnumTable members={members} />
+</StarlightPage>

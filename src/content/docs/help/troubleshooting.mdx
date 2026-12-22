@@ -1,0 +1,162 @@
+---
+title: Troubleshooting
+description: Common problems with MER and SL-CustomObjects, what causes them and how to fix them.
+sidebar:
+  order: 2
+---
+
+import { versions, links } from '@/data/versions';
+
+Each entry lists a problem, its usual causes and the fix. Messages in `code` are the exact text MER or SL-CustomObjects prints; `<name>` stands for your schematic or map name.
+
+If your problem isn't here, ask on <a href={links.discord}>Discord</a> or <a href={links.merIssues}>open an issue</a>. Include the server console output or the Unity **Console** output.
+
+## SL-CustomObjects and Unity
+
+### The Unity project doesn't compile
+
+**Cause:** something in `Assets/DONT TOUCH` was moved, renamed, edited or deleted. The exporter's scripts and prefabs live there, and the project breaks without them.
+
+**Fix:** download a fresh copy from the <a href={links.slcoReleases}>latest SL-CustomObjects release</a> and open that. Don't patch the old project with packages from Discord or Google Drive. Move your work across with **SchematicManager → Import Schematic** (see [Importing schematics](/guides/importing-schematics/)).
+
+**Cause:** the project was opened in a Unity version other than {versions.unity}.
+
+**Fix:** install Unity {versions.unity} (see [Installing SL-CustomObjects](/getting-started/unity-setup/)) and open a fresh copy of the project with it.
+
+:::tip[Linux]
+If the editor doesn't start, or hangs on "Importing" or "Loading Initial Domain", the cause is usually the system, not the project. See [Unity on Linux](/help/unity-on-linux/).
+:::
+
+### F6 exports nothing
+
+**Cause:** no object in the scene has the `Schematic` component. F6 (**SchematicManager → Compile all**) exports every active object with that component and nothing else.
+
+**Fix:** create the root with **MER Blocks → Empty (Schematic)** and put your blocks under it. Make sure the root is active (its checkbox in the inspector is ticked).
+
+**Cause:** you're looking in the wrong folder.
+
+**Fix:** open **SchematicManager → Settings** to see the output folder. The default is `MapEditorReborn_CompiledSchematics` on your desktop.
+
+### Unity shows an error in the Console
+
+- `Schematic name cannot contain spaces!`: the exporter removed the spaces from the root's name. Check the new name; it is also the schematic's name in game.
+- `Do not change the scale of the root object!`: the exporter set the root's scale back to 1. Scale a child object instead.
+- `Teleports <A> and <B> have the same Id (<id>). Use "Regenerate Id" on one of them.`: two teleports in the schematic share an ID, usually because one was duplicated. Right-click the `TeleportComponent` header of one of them and choose **Regenerate Id**.
+
+## Schematics in game
+
+### The schematic doesn't show up, or `mp create` can't find it
+
+`mp create <name>` replies with one of these, and loading a map that uses the schematic logs it in the server console:
+
+- `Failed to load schematic data: Directory <name> does not exist!`
+- `Failed to load schematic data: File <name>.json does not exist!`
+- `Failed to load schematic data: File <name>.json has JSON errors!`
+
+**Cause:** the folder layout is wrong. MER looks only for `Schematics/<name>/<name>.json`. The folder and the `.json` file must have the same name, and the name must match what you type. On Linux servers it is case sensitive.
+
+**Fix:** make it look like this:
+
+```
+LabAPI/configs/MER/Schematics/
+└── MySchematic/
+    ├── MySchematic.json
+    ├── MySchematic-Rigidbodies.json   (only if the schematic has rigidbodies)
+    └── MyController                   (only if it has animations)
+```
+
+Common mistakes:
+
+- **An extra folder.** Extracting a zip often creates `Schematics/MySchematic/MySchematic/MySchematic.json`. Move the inner folder up one level.
+- **A zip file.** MER doesn't read `.zip` files. Extract the zip inside `Schematics`. It already contains the `MySchematic` folder.
+- **Only the `.json` file.** If you put `Schematics/MySchematic.json` there, MER moves it into a `MySchematic` folder the first time it loads the schematic. Animations and rigidbodies are separate files, so copy the whole folder instead.
+
+**Cause:** the name contains `-`. `mp list` and the tool gun's schematic list hide every name with `-`, because MER uses it to skip files like `<name>-Rigidbodies.json`.
+
+**Fix:** `mp create <name>` still works with the full name. To see the schematic in the lists, rename the root object in Unity without `-` and export again.
+
+`File <name>.json has JSON errors!` means the file is damaged or was edited by hand. Export it again.
+
+### Parts of the schematic are missing
+
+**Cause:** the missing objects were not made with **MER Blocks**. The exporter writes only blocks. Plain Unity objects (for example from **GameObject → 3D Object**) are skipped, and so is everything under them, even MER blocks.
+
+**Fix:** use **MER Blocks → Empty** instead of a plain empty GameObject to group objects. Rebuild other plain objects from **MER Blocks**.
+
+**Cause:** the object, or one of its parents, has the `EditorOnly` tag. The exporter skips those on purpose.
+
+**Cause:** a schematic is placed inside another schematic. Nested schematics are not supported, and their contents don't spawn.
+
+### Lights are missing
+
+**Cause:** the light was added from Unity's own **GameObject → Light** menu. It has no MER component, so it isn't exported.
+
+**Fix:** delete it and add a light from **MER Blocks → Lights**. See [Lights](/guides/lights/).
+
+**Cause:** the light is under a plain Unity object. See [Parts of the schematic are missing](#parts-of-the-schematic-are-missing).
+
+### The animation doesn't play
+
+Check these in order. See [Animations](/guides/animations/) for the full setup.
+
+1. **The Animator is on the root object.** The exporter skips the root, so its Animator is never exported. Move the Animator to a block below the root.
+2. **The Animator is on a plain Unity object.** Only blocks are exported. Put it on a **MER Blocks → Empty** block.
+3. **The Animator is on a light.** MER doesn't attach Animators to light blocks. Put the light under an **Empty** block and put the Animator there.
+4. **The animation file wasn't copied.** The server console shows `CustomSchematic-<name> block of schematic should have a <controller> animator attached, but the file does not exist!`. Copy the whole schematic folder, including the file named after the Animator controller.
+5. **The animation doesn't loop.** It plays once right after the schematic spawns and then stops. Turn on **Loop Time** on the animation clip.
+6. **The schematic was exported from another Unity version.** Export it again from Unity {versions.unity}.
+
+### Old schematics have no teleports
+
+**Cause:** schematics exported before teleports became blocks stored them in a separate `<name>-Teleports.json` file. MER doesn't read that file, so the schematic spawns without its teleports, with no warning.
+
+**Fix:** open the schematic in a current SL-CustomObjects, add the teleports again with **MER Blocks → Teleport** and export it. See [Teleports](/guides/teleports/).
+
+## The plugin
+
+### MER shows errors when the server starts
+
+**Cause:** Harmony is missing or in the wrong folder. LabAPI's loader lists the assemblies it can't find after `Missing dependencies:`.
+
+**Fix:** put `0Harmony.dll` ({versions.harmony}) into `LabAPI/dependencies/global`, not into the plugins folder. See [Installing the plugin](/getting-started/server-install/).
+
+**Cause:** MER was built for a different LabAPI version than your server runs. LabAPI prints `Couldn't enable the plugin` or `Potential issue with plugin`, then `Current LabAPI version` and `Required by plugin`.
+
+**Fix:** update the server, or use an MER release built for your game version.
+
+**Cause:** MER doesn't appear in the console at all.
+
+**Fix:** check that `MER.dll` is in `LabAPI/plugins/global` or `LabAPI/plugins/<port>`, and restart the server.
+
+### "You don't have permission to execute this command"
+
+The full message is `You don't have permission to execute this command. Required permission: mpr.<command>`.
+
+**Cause:** your group doesn't have that permission.
+
+**Fix:** add the permission named in the message, or `mpr.*`, to your group in `LabAPI/configs/permissions.yml`. Group names are case sensitive. If you use another permission plugin, for example CedMod, set it there instead. See [Permissions](/getting-started/permissions/).
+
+`mp` with no subcommand lists only the commands you have permission for. If a command is missing from that list, you lack its permission.
+
+### The config or the Maps and Schematics folders are missing
+
+**Cause:** the server hasn't been restarted since you installed MER, or MER failed to load.
+
+**Fix:** restart the server. On start MER creates the folders and logs `Maps directory does not exist. Creating...` and `Schematics directory does not exist. Creating...`. If you don't see those lines or the folders, check the console for MER errors (see [MER shows errors when the server starts](#mer-shows-errors-when-the-server-starts)).
+
+The config is not next to the maps. It is in `LabAPI/configs/<port>/MER/config.yml`, while maps and schematics are in `LabAPI/configs/MER`. See [Config and folders](/getting-started/configs/).
+
+## Maps
+
+### A map doesn't load
+
+`mp load <name>` prints one of these:
+
+- `Failed to load map data: File <name>.yml does not exist!`: the file isn't in `LabAPI/configs/MER/Maps`, or the name doesn't match. Type the name without `.yml`.
+- `Failed to load map data: File <name>.yml has YAML errors!`: the file isn't valid. The next line of the message points at the problem.
+
+### My changes are gone after a restart
+
+**Cause:** the map wasn't saved. New objects go into an unsaved map called `Untitled`.
+
+**Fix:** run `mp save <name>` before the restart. `mp list` marks maps with unsaved changes as `(loaded, not saved)`. See [Your first map](/getting-started/first-map/).

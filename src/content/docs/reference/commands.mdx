@@ -1,0 +1,20 @@
+---
+title: Commands
+description: Every MER Remote Admin command with its aliases and permission.
+sidebar:
+  order: 1
+---
+
+import CommandTable from '@/components/CommandTable.astro';
+
+Type MER commands in the Remote Admin console. They all start with `mapeditor`, or the shorter `mer` or `mp`, so `mp save MyMap` and `mapeditor save MyMap` do the same.
+
+Typing `mp` alone lists the commands you have permission for. Each command checks its own permission, and the subcommands of `position`, `rotation` and `scale` use the permission of their parent. To grant everything at once, use `mpr.*`. See [Permissions](/getting-started/permissions/).
+
+Commands marked *In game only* need a player, for example to give the tool gun or to change the object you selected, so they don't work from the server console.
+
+<CommandTable />
+
+## Selecting objects
+
+`position`, `rotation`, `scale` and `modify` change the selected object. Select one by looking at it and running `mp select`, or with the tool gun. See [Your first map](/getting-started/first-map/).

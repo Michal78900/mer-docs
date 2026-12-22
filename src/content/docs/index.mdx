@@ -1,0 +1,38 @@
+---
+title: MapEditorReborn
+description: "Documentation for MER, the map editor plugin for SCP: Secret Laboratory"
+template: splash
+editUrl: false
+lastUpdated: false
+hero:
+  tagline: 'A <a href="https://store.steampowered.com/app/700330/SCP_Secret_Laboratory/">SCP: Secret Laboratory</a> plugin allowing to spawn and modify various objects.'
+  image:
+    file: "../../assets/SLMer5.png"
+---
+
+import { CardGrid } from '@astrojs/starlight/components';
+import IconLinkCard from '@/components/IconLinkCard.astro';
+import { links } from '@/data/versions';
+
+## Getting started
+
+<CardGrid>
+	<IconLinkCard
+		title="I want to install the plugin" icon="download"
+		description="Install MER, give yourself permissions and load your first map."
+		href="/getting-started/server-install/"
+	/>
+	<IconLinkCard
+		title="I want to create a schematic" icon="puzzle"
+		description="Get SL-CustomObjects and build schematics: structures made of primitives, lights and more."
+		href="/getting-started/unity-setup/"
+	/>
+</CardGrid>
+
+## Community
+
+<CardGrid>
+	<IconLinkCard title="Discord" icon="discord" description="Ask questions and show what you've built." href={links.discord} />
+	<IconLinkCard title="Report a bug" icon="github" description="Open an issue on the MapEditorReborn GitHub." href={links.merIssues} />
+	<IconLinkCard title="Improve these docs" icon="pencil" description="Every page has an Edit page link. Pull requests are welcome." href={links.docsRepo} />
+</CardGrid>

@@ -1,0 +1,38 @@
+---
+title: Config
+description: Every setting in MER's config.yml, with its default value.
+sidebar:
+  order: 2
+---
+
+import { Code } from '@astrojs/starlight/components';
+import ConfigTable from '@/components/ConfigTable.astro';
+import config from '@/data/generated/mer-config.json';
+
+MER's settings are in `LabAPI/configs/<port>/MER/config.yml`. See [Config and folders](/getting-started/configs/) for where the file is. Restart the server after changing it.
+
+## Settings
+
+<ConfigTable kind="settings" />
+
+## Actions on event
+
+Each of these keys holds a list of actions that MER runs when the event happens. Actions load or unload maps, or run a console command. The syntax and examples are in [Loading maps on events](/guides/loading-maps-on-events/).
+
+<ConfigTable
+	kind="events"
+	when={{
+		on_waiting_for_players: 'The server is waiting for players, before the round starts.',
+		on_round_started: 'The round starts.',
+		on_lcz_decontamination_started: 'Light Containment Zone decontamination starts.',
+		on_warhead_started: 'The Alpha Warhead countdown starts.',
+		on_warhead_stopped: 'The Alpha Warhead countdown is cancelled.',
+		on_warhead_detonated: 'The Alpha Warhead detonates.',
+	}}
+/>
+
+## Default config.yml
+
+This is the file MER creates on first start.
+
+<Code code={config.yaml} lang="yaml" title="config.yml" />

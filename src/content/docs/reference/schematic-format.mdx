@@ -1,0 +1,79 @@
+---
+title: Schematic format
+description: What a compiled schematic folder contains and how MER reads it.
+sidebar:
+  order: 4
+---
+
+import { FileTree } from '@astrojs/starlight/components';
+
+You don't need this page to build schematics: SL-CustomObjects writes these files for you. It is for people who generate or edit schematics with their own tools.
+
+## Folder layout
+
+Exporting (F6 in Unity) produces one folder per schematic. Copy the whole folder into `LabAPI/configs/MER/Schematics/`.
+
+<FileTree>
+- MySchematic
+  - **MySchematic.json** the blocks
+  - MySchematic-Rigidbodies.json optional
+  - MyAnimatorController one AssetBundle per Animator controller, no extension
+</FileTree>
+
+## `<name>.json`
+
+```json
+{
+  "RootObjectId": 12345,
+  "Blocks": [
+    {
+      "Name": "Wall",
+      "ObjectId": 12346,
+      "ParentId": 12345,
+      "AnimatorName": "",
+      "Position": { "x": 0, "y": 1, "z": 0 },
+      "Rotation": { "x": 0, "y": 0, "z": 0 },
+      "Scale": { "x": 4, "y": 2, "z": 0.1 },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "FF0000FF",
+        "PrimitiveFlags": 3
+      }
+    }
+  ]
+}
+```
+
+- `ParentId` points at another block's `ObjectId`, or at `RootObjectId`. This rebuilds the Unity hierarchy.
+- `BlockType` is a number; see [BlockType values](/reference/enums/block-type/).
+- `AnimatorName` names an AssetBundle file in the same folder.
+- `Properties` depend on the block type.
+
+### Properties by block type
+
+| Block | Properties |
+|---|---|
+| Primitive | `PrimitiveType`, `Color` (RGBA hex, e.g. `FF0000FF`), `PrimitiveFlags` |
+| Pickup | `ItemType`, `Chance` and other item settings; a `Locked` key makes the pickup act as a button. The current exporter doesn't write `Locked`, see [Pickups as buttons](/guides/interactive-blocks/#pickups-as-buttons) |
+| Teleport | `Id` (8-character ID), `Targets` (list of teleport IDs), `Cooldown` |
+
+Blocks that spawn an admin toy (primitives, lights, text and so on) can have `Static: true`. The object is then static on the network: cheaper for the server, but it can't move or animate.
+
+### Teleports
+
+Teleports are ordinary blocks. Map teleports and schematic teleports share one ID space. When a player enters a teleport, MER looks for the target first in the same schematic instance, then in the same room, then anywhere.
+
+:::caution
+Schematics exported with SL-CustomObjects `20240608` or older keep teleports in a separate `<name>-Teleports.json`. MER no longer reads that file: those schematics load without their teleports. Re-export them with a current SL-CustomObjects.
+:::
+
+## `<name>-Rigidbodies.json`
+
+Optional. Maps an `ObjectId` to its physics settings:
+
+```json
+{
+  "12346": { "IsKinematic": false, "UseGravity": true, "Constraints": 0, "Mass": 1 }
+}
+```

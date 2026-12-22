@@ -1,0 +1,111 @@
+---
+// Starlight's LinkCard with an icon tile in front of the title. The whole card
+// is the link; on hover the border and the arrow take the accent color.
+import { Icon } from '@astrojs/starlight/components';
+import type { ComponentProps } from 'astro/types';
+import type { HTMLAttributes } from 'astro/types';
+
+type IconName = ComponentProps<typeof Icon>['name'];
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'title'> {
+	title: string;
+	description?: string;
+	icon: IconName;
+}
+
+const { title, description, icon, ...attributes } = Astro.props;
+---
+
+<div class="icon-link-card not-content">
+	<span class="tile"><Icon name={icon} size="1.5rem" /></span>
+	<span class="stack">
+		<a {...attributes}><span class="title" set:html={title} /></a>
+		{description && <span class="description" set:html={description} />}
+	</span>
+	<Icon name="right-arrow" size="1.25rem" class="arrow rtl:flip" />
+</div>
+
+<style>
+	.icon-link-card {
+		position: relative;
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		align-items: center;
+		gap: 1rem;
+		padding: 1rem 1.25rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background-color: var(--sl-color-black);
+		transition:
+			border-color 150ms ease,
+			background-color 150ms ease;
+	}
+
+	.tile {
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.5rem;
+		background-color: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+	}
+
+	.stack {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	a {
+		text-decoration: none;
+		line-height: var(--sl-line-height-headings);
+	}
+
+	/* The whole card is clickable. */
+	a::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+	}
+
+	a:focus-visible {
+		outline: none;
+	}
+
+	.icon-link-card:has(a:focus-visible) {
+		outline: 2px solid var(--sl-color-accent);
+		outline-offset: 2px;
+	}
+
+	.title {
+		color: var(--sl-color-white);
+		font-weight: 600;
+		font-size: var(--sl-text-lg);
+	}
+
+	.description {
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+		line-height: 1.5;
+	}
+
+	.arrow {
+		color: var(--sl-color-gray-3);
+		transition:
+			color 150ms ease,
+			transform 150ms ease;
+	}
+
+	.icon-link-card:hover {
+		border-color: var(--sl-color-accent);
+		background-color: var(--sl-color-gray-7, var(--sl-color-gray-6));
+	}
+
+	.icon-link-card:hover .arrow {
+		color: var(--sl-color-accent-high);
+		transform: translateX(2px);
+	}
+</style>

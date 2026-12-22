@@ -1,0 +1,158 @@
+---
+title: Loading maps on events
+description: Load, unload or pick random maps, and run console commands, when a round or the warhead reaches a certain point.
+sidebar:
+  order: 11
+---
+
+import { FileTree } from '@astrojs/starlight/components';
+
+Saved maps stay on disk until something loads them. When the round restarts, MER unloads every map. To have your maps in every round, tell MER to load them in `config.yml`.
+
+The same lists can unload maps, pick a random map, or run a console command when something happens in the round.
+
+## Where to set it
+
+The lists are at the end of the plugin config. See [Config and folders](/getting-started/configs/) for where it lives.
+
+<FileTree>
+- SCP Secret Laboratory
+  - LabAPI
+    - configs
+      - 7777
+        - MER
+          - **config.yml**
+</FileTree>
+
+Each event has its own list: `on_waiting_for_players`, `on_round_started`, `on_lcz_decontamination_started`, `on_warhead_started`, `on_warhead_stopped` and `on_warhead_detonated`. [Config](/reference/config/#actions-on-event) says when each one runs. The actions in a list run from top to bottom.
+
+Use `on_waiting_for_players` for maps that should be there for the whole round. MER runs it 0.1 s after the event, once it has cleared the previous round.
+
+```yaml title="config.yml"
+on_waiting_for_players:
+- load:MyMap
+on_round_started: []
+on_lcz_decontamination_started: []
+on_warhead_started: []
+on_warhead_stopped: []
+on_warhead_detonated: []
+```
+
+Save the file and restart the server to apply the changes.
+
+## Actions
+
+Every entry is written as `action:argument`.
+
+| Action | Short form | What it does |
+|---|---|---|
+| `load:<maps>` | `l:` | Loads maps from the `Maps` folder. A map that is already loaded is reloaded. |
+| `unload:<maps>` | `unl:` | Unloads loaded maps. A map that isn't loaded is skipped. |
+| `console:<command>` | `cs:` | Runs a command in the server console. Remote Admin commands need a `/` in front, for example `console:/bc 10 Hello`. |
+
+The action name is not case sensitive. An entry with no `:` or with an unknown action logs an error in the server console and is skipped. The rest of the list still runs.
+
+## Choosing maps
+
+The `<maps>` part of `load:` and `unload:` is a list of map names, without `.yml`.
+
+| Syntax | Meaning | Example |
+|---|---|---|
+| `A` | the map named `A` | `load:CoolMap` |
+| `A,B` | every map in the list | `load:LczMap,HczMap,EzMap` |
+| `A\|\|B` | one map from the list, picked at random | `load:VariantA\|\|VariantB` |
+| `A\|\|B,C` | commas split the list into groups, and every group is used. Within a group, `\|\|` picks one map. | `load:LczA\|\|LczB,HczMap` loads `HczMap` and either `LczA` or `LczB` |
+| `*` | any number of characters | `load:*` loads every saved map |
+| `?` | exactly one character | `load:Event?` matches `Event1` and `EventA`, not `Event10` |
+
+Things to know:
+
+- Names are case sensitive. `load:coolmap` doesn't load `CoolMap.yml`.
+- In a `||` group every map has the same chance. List a map twice to double its chance: `load:Common||Common||Rare`.
+- A wildcard inside a `||` group is picked as a whole. `load:Lcz*||Hcz*` loads either every map starting with `Lcz`, or every map starting with `Hcz`.
+- `load:` looks at the files in the `Maps` folder. `unload:` looks at the maps that are loaded right now.
+- `unload:*` also unloads `Untitled`, the map that holds objects you haven't saved yet. Those objects are lost.
+- If no map matches, nothing happens and no message is logged. Check the spelling if a map doesn't appear.
+
+:::tip
+Put an entry in single quotes if it contains `: ` (a colon followed by a space) or starts with a special YAML character: `- 'console:/bc 10 Warhead: run'`.
+:::
+
+## Recipes
+
+### Load the same map every round
+
+```yaml title="config.yml"
+on_waiting_for_players:
+- load:MyMap
+```
+
+### Load one random map per round
+
+Each round loads one of the three maps.
+
+```yaml title="config.yml"
+on_waiting_for_players:
+- load:Office||Bunker||Garden
+```
+
+### Different maps per zone
+
+Keep one map per zone, and pick one variant for each zone. Here every round gets one Light Containment map, one Heavy Containment map and the Entrance map.
+
+```yaml title="config.yml"
+on_waiting_for_players:
+- load:LczDark||LczFlooded,HczPipes||HczBridge,EzMain
+```
+
+You can also write one entry per zone. It does the same thing and is easier to read:
+
+```yaml title="config.yml"
+on_waiting_for_players:
+- load:LczDark||LczFlooded
+- load:HczPipes||HczBridge
+- load:EzMain
+```
+
+### Unload Light Containment maps at decontamination
+
+If your Light Containment maps all start with `Lcz`, this removes them when decontamination starts:
+
+```yaml title="config.yml"
+on_lcz_decontamination_started:
+- unload:Lcz*
+```
+
+### Broadcast when the warhead starts
+
+`/bc <seconds> <text>` sends a broadcast to every player.
+
+```yaml title="config.yml"
+on_warhead_started:
+- 'console:/bc 10 The warhead has been started. Get to the surface.'
+on_warhead_stopped:
+- 'console:/bc 5 The warhead has been stopped.'
+```
+
+### Change the map when the warhead goes off
+
+Load a map with the warhead's aftermath, and unload the surface map that was there before.
+
+```yaml title="config.yml"
+on_warhead_detonated:
+- unload:Surface
+- load:SurfaceRuins
+```
+
+### Add a map only while the warhead counts down
+
+```yaml title="config.yml"
+on_warhead_started:
+- load:WarheadLights
+on_warhead_stopped:
+- unload:WarheadLights
+```
+
+## Load maps by hand
+
+You can also load and unload maps at any time with `mp load <name>` and `mp unload <name>`. Maps loaded this way are unloaded at the next round restart too. See [Commands](/reference/commands/).

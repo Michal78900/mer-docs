@@ -1,0 +1,72 @@
+---
+title: Colors and transparency
+description: Set a primitive's color, make it see-through, and choose whether players can see it or collide with it.
+sidebar:
+  order: 3
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Primitives are the basic shapes a schematic is built from. Each one has a color, and two switches: whether players can see it and whether it has collision. All three are on the **Primitive Component** in the Inspector.
+
+{/* Screenshot: Inspector of a Cube primitive showing Color, Collidable and Visible. */}
+
+## Primitive shapes
+
+Add primitives with **MER Blocks → Primitives**:
+
+- **Cube**, **Sphere**, **Capsule**, **Cylinder**, **Plane**, **Quad**
+- **Cone**, **Triangle**, **Triangle Solid**, **Triangle 90°**, **Triangle 90° Solid**
+
+The shapes in the second line came with SCP:SL 15.0. A server running an older game version can't show them.
+
+**Triangle** and **Triangle 90°** are one-sided: you see them from one side only. The **Solid** versions have both faces visible.
+
+:::caution
+The exporter reads the shape from the object's **Tag** (for example `Cube`). Don't change the tag of a primitive. With a wrong tag the export fails.
+:::
+
+## Set the color
+
+<Steps>
+1. Select the primitive.
+2. In **Primitive Component**, click the **Color** field.
+3. Pick a color. The **A** (alpha) value sets transparency: at its maximum the primitive is solid, lower values make it see-through, and zero makes it fully transparent.
+</Steps>
+
+The Scene view shows transparent primitives as transparent too, so you can check the result before exporting.
+
+In the schematic JSON the color is stored as RGBA hex, for example `FF000080` for half-transparent red. See [Schematic format](/reference/schematic-format/).
+
+### HDR colors
+
+The **Color** field is an HDR color picker. If you raise **Intensity** so that a channel goes above 1, the exporter can't use hex. It writes the color as `R:G:B:A` instead, with red, green and blue on a 0–255 scale (higher for HDR) and alpha from 0 to 1, for example `510:0:0:1`. MER reads both formats.
+
+:::tip
+A primitive that shows up bright magenta in game has a color MER couldn't read. This usually means the JSON was edited by hand.
+:::
+
+## Textures are not possible
+
+SCP:SL primitives have a single color and no texture. This is a game limitation. Materials and textures you assign in Unity are not exported; only **Color** is.
+
+## Visible and Collidable
+
+| Visible | Collidable | Result in game |
+|---|---|---|
+| on | on | A normal solid object. |
+| on | off | Players and items pass through it. Good for decoration, glass or light beams. |
+| off | on | An invisible wall. |
+| off | off | Nothing to see or touch. |
+
+In the Scene view an invisible primitive is drawn as a wireframe outline in its color.
+
+The JSON stores both switches as `PrimitiveFlags`: `0` none, `1` collidable, `2` visible, `3` both.
+
+:::note[Older schematics]
+Schematics exported before `PrimitiveFlags` existed are still supported. MER makes their primitives visible, and collidable unless the X scale is negative.
+:::
+
+:::tip[Keep helper objects out of the export]
+An invisible primitive is still spawned on the server. If an object should exist only in Unity, for example a reference model, set its **Tag** to `EditorOnly`. The exporter skips it.
+:::

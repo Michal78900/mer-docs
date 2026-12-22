@@ -1,0 +1,70 @@
+---
+title: Importing schematics
+description: Load an exported schematic back into Unity to edit it.
+sidebar:
+  order: 5
+---
+
+import { Steps, FileTree } from '@astrojs/starlight/components';
+
+SL-CustomObjects can rebuild a schematic in the scene from its exported files. Use this to edit a schematic when you no longer have the Unity scene it was built in, or to edit one made by someone else.
+
+There are two ways to import, both under **SchematicManager → Import Schematic**:
+
+| Menu item | You pick | What is restored |
+|---|---|---|
+| **Folder** | The schematic folder | Blocks, animations and rigidbodies |
+| **JSON** | Only the `<name>.json` file | Blocks only |
+
+Use **Folder** whenever you have the whole folder.
+
+## Import a schematic folder
+
+<Steps>
+1. If the schematic is a `.zip`, unzip it first. The importer can't read `.zip` files.
+2. Open **SchematicManager → Import Schematic → Folder**. The dialog starts in your output folder (see [Choose where schematics are exported](/getting-started/unity-setup/#choose-where-schematics-are-exported)).
+3. Select the schematic folder and confirm.
+4. The schematic appears in the **Hierarchy** with its root at the world origin. The **Console** shows how long the import took.
+</Steps>
+
+The folder name must match the JSON file name inside it:
+
+<FileTree>
+- MySchematic the folder you select
+  - **MySchematic.json** must have the folder's name
+  - MySchematic-Rigidbodies.json
+  - MyAnimatorController
+</FileTree>
+
+If they don't match, the Console shows "No json file found in the schematic directory!" and nothing is imported.
+
+{/* Screenshot: the SchematicManager → Import Schematic menu with JSON and Folder. */}
+
+## Import only the JSON
+
+**SchematicManager → Import Schematic → JSON** opens a file dialog for a single `.json` file. The schematic gets the file's name. Animators and rigidbodies are not restored, because they live in other files of the folder.
+
+## What is restored
+
+- The hierarchy, names, positions, rotations and scales of all blocks.
+- The **Static** checkbox of every block.
+- Block settings: primitive shape, color, **Visible** and **Collidable**; light settings; pickup fields; workstation, text, interactable and waypoint settings.
+- Teleports with their IDs, targets and cooldowns. Targets inside the same schematic are linked to the teleport objects again. Targets outside it, such as map teleports, stay as plain IDs.
+- With **Folder** only: Animators with their controllers, and Rigidbody components.
+
+Schematics exported by older versions of SL-CustomObjects import too. Primitives without the newer visibility and collision settings, and lights with the older on/off shadow setting, are converted the same way MER converts them.
+
+:::note[Animator controllers come from the bundle]
+An imported Animator gets its controller from the AssetBundle in the folder, not from an asset in your project. To change the animation itself, you need the original controller and clips.
+:::
+
+## Limitations
+
+- **Lockers.** Importing a schematic that contains a locker block fails with an error. The import stops halfway and can leave a partly built schematic and an object called `SchematicBuilder` in the scene. Delete both.
+- **Nested schematics** are not exported correctly, so they can't be restored by importing either. See [Not supported yet](/guides/interactive-blocks/#not-supported-yet).
+- **Old teleports.** Schematics from SL-CustomObjects `20240608` or older keep teleports in a separate `<name>-Teleports.json`. The importer doesn't read that file, so those teleports are missing. Add them again as Teleport blocks.
+- **New object IDs.** When you export the imported schematic again, its blocks get new `ObjectId` values. Teleport IDs stay the same.
+
+:::tip
+If you import a schematic to make a variant of it, the copy keeps the same teleport IDs as the original. If both will be on the server at the same time, give the copy's teleports new IDs: right-click the teleport component in the Inspector and choose **Regenerate Id**. See [Teleports](/guides/teleports/).
+:::

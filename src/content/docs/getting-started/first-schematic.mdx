@@ -1,0 +1,211 @@
+---
+title: Your first schematic
+description: Build a small structure in Unity, export it, spawn it on your server and save it into a map.
+sidebar:
+  order: 5
+---
+
+import { Steps, FileTree, Tabs, TabItem } from '@astrojs/starlight/components';
+
+In this tutorial you build a small shelter in Unity: a floor, a wall, a roof and a light. You export it, spawn it in game, move it, and save it into a map so it comes back later.
+
+Before you start, you need:
+
+- a server with MER installed and permissions for yourself. See [Installing the plugin](/getting-started/server-install/) and [Permissions](/getting-started/permissions/);
+- SL-CustomObjects open in Unity, with the `CustomObjects` scene loaded. See [Installing SL-CustomObjects](/getting-started/unity-setup/).
+
+## Create the schematic root
+
+Every schematic starts with a root object. Everything you put under the root becomes part of the schematic.
+
+<Steps>
+1. Click an empty spot in the **Hierarchy** window so that nothing is selected.
+2. Right-click the same empty spot and choose **MER Blocks → Empty (Schematic)**.
+3. Rename the new object to `FirstShelter`. The name of the root is the name of the schematic.
+</Steps>
+
+:::caution
+If an object is selected when you use **Empty (Schematic)**, you get a plain empty object under the selection instead of a new schematic root. Check that the new object sits at the top level of the hierarchy.
+:::
+
+The name has two rules:
+
+- **No spaces.** SL-CustomObjects removes them and logs an error.
+- **No `-` (hyphen).** MER can still spawn such a schematic, but `mp list` and the tool gun's schematic list skip any name that contains `-`.
+
+Leave the root's scale at `1, 1, 1`. SL-CustomObjects resets any other scale on the root and logs an error.
+
+{/* Screenshot: Hierarchy with the FirstShelter root selected, Inspector showing the Schematic component. */}
+
+## Add the blocks
+
+Every block you add under the root is exported. Positions are relative to the parent, so it doesn't matter where the root sits in the scene.
+
+When you spawn the schematic in game, MER puts the root on the spot you aim at. Build the floor at the root's height (Y = 0) so the structure stands on the ground instead of sinking into it.
+
+<Steps>
+1. Right-click `FirstShelter` and choose **MER Blocks → Primitives → Cube**. Rename it to `Floor`. In the **Inspector**, set its **Position** to `0, 0.1, 0` and its **Scale** to `4, 0.2, 4`.
+2. Add another cube under `FirstShelter` and name it `Wall`. Set **Position** to `0, 1.6, 1.9` and **Scale** to `4, 3, 0.2`.
+3. Add a third cube named `Roof`. Set **Position** to `0, 3.1, 0` and **Scale** to `4, 0.2, 4`.
+4. Pick a color for each cube in the **Color** field of its **Primitive Component**. The same component has **Collidable** (players can't walk through it) and **Visible** (players can see it). Leave both on.
+5. Right-click `FirstShelter` and choose **MER Blocks → Lights → Point**. Set its **Position** to `0, 2.5, 0`. Change **Color**, **Intensity** and **Range** in its **Light** component if you like.
+</Steps>
+
+Your hierarchy now looks like this:
+
+```
+FirstShelter
+├── Floor
+├── Wall
+├── Roof
+└── Point Light
+```
+
+{/* Screenshot: Scene view of the finished shelter with the hierarchy next to it. */}
+
+For more about colors and lights, see [Colors and transparency](/guides/colors-and-transparency/) and [Lights](/guides/lights/).
+
+## Export the schematic
+
+<Steps>
+1. Press **F6**, or choose **SchematicManager → Compile all**. This exports every active schematic in the open scene.
+2. The **Console** window shows `FirstShelter has been successfully compiled!`.
+3. Open your output folder (**SchematicManager → Open schematics directory**).
+</Steps>
+
+The export produced a folder named after the schematic:
+
+<FileTree>
+- MapEditorReborn_CompiledSchematics
+  - FirstShelter
+    - **FirstShelter.json** the blocks, their transforms and properties
+</FileTree>
+
+The `.json` file lists every block with its position, rotation, scale and properties. A schematic with rigidbodies or animations has more files in this folder. See [Schematic format](/reference/schematic-format/).
+
+Exporting again overwrites the folder with the same name.
+
+:::note
+If **Put compiled schematics directly into .zip archives** is on in **SchematicManager → Settings**, you get `FirstShelter.zip` instead. MER doesn't read `.zip` files, so unzip it before the next step.
+:::
+
+## Copy it to the server
+
+Copy the whole `FirstShelter` folder into the server's `Schematics` folder. If you set the output folder to the server's `Schematics` folder, it is already there.
+
+<FileTree>
+- SCP Secret Laboratory
+  - LabAPI
+    - configs
+      - MER
+        - Schematics
+          - **FirstShelter**
+            - FirstShelter.json
+</FileTree>
+
+You don't need to restart the server. MER reads the schematic file each time it spawns one.
+
+## Spawn it in game
+
+<Steps>
+1. Join your server, start the round and play as a human class.
+2. In the Remote Admin console, run `mp list`. `FirstShelter` appears under **List of schematics**.
+3. Look at the floor a few meters in front of you and spawn the schematic.
+
+   <Tabs>
+   <TabItem label="Command">
+   Run:
+
+   ```
+   mp create FirstShelter
+   ```
+
+   Type the name exactly as the folder is named.
+   </TabItem>
+   <TabItem label="Tool gun">
+   1. Run `mp tg` to get the tool gun.
+   2. Open the game settings. In the server-specific settings, under **MapEditorReborn**, pick `FirstShelter` in **Schematic Name**.
+   3. Hold the tool gun with its flashlight on and without aiming down sights. The tool gun starts on the schematic type, and the hint on your screen shows **CREATE** and the schematic name.
+   4. Shoot at the floor.
+
+   The schematic list is filled in when you get the tool gun. If you add schematics later, run `mp tg` twice to drop and take the tool gun again. If the dropdown doesn't show up, use the command instead.
+   </TabItem>
+   </Tabs>
+</Steps>
+
+The shelter appears where you aimed. It is now an object in the map called **Untitled**, the in-memory map where every new object goes.
+
+With **AutoSelect** on (the default), the new object is selected right away. A hint on your screen shows the selected object: its map (`Untitled`), its ID (8 characters) and its properties, such as `SchematicName`, `Position`, `Rotation`, `Scale`, `Room` and `Index`.
+
+{/* Screenshot: the shelter in game with the hint HUD showing the selected object. */}
+
+## Move it
+
+The commands below change the selected object. If nothing is selected, look at the shelter and run `mp select`.
+
+- `mp position add 0 0 1` moves it 1 meter along the Z axis.
+- `mp rotation set 0 90 0` turns it to 90 degrees around the vertical axis.
+- `mp position bring` moves it to where you stand.
+- `mp position grab` attaches it to your view. Walk and look around, then run `mp position grab` again to drop it.
+
+MER stores the position relative to the room the object is in, so `mp position set` takes room coordinates, not world coordinates. The `Room` property in the hint shows which room that is. See [Rooms](/guides/rooms/).
+
+More editing commands are in [Your first map](/getting-started/first-map/).
+
+## Save it into a map
+
+Objects in **Untitled** are lost when the round restarts. To keep them, save them into a named map:
+
+```
+mp save FirstMap
+```
+
+This writes the objects from **Untitled** to `FirstMap.yml`, then loads `FirstMap` in place of **Untitled**. Saving reloads the objects, so run `mp select` again before you edit further.
+
+<FileTree>
+- SCP Secret Laboratory
+  - LabAPI
+    - configs
+      - MER
+        - Maps
+          - **FirstMap.yml**
+</FileTree>
+
+The file stores the schematic by name, together with its position, rotation, scale and room. It looks roughly like this:
+
+```yaml title="FirstMap.yml"
+schematics:
+  3f9a1c2e:
+    schematic_name: FirstShelter
+    position: (-22.967, 0.000, -1.510)
+    rotation: (0.000, 90.000, 0.000)
+    scale: (1.000, 1.000, 1.000)
+    room: LightContainment_Endroom_LczClassDSpawn
+    index: 0
+```
+
+The map only refers to the schematic. The blocks stay in `Schematics/FirstShelter`, so the server needs both.
+
+## Load it again
+
+When the round restarts, MER unloads every map. To bring the shelter back, load the map:
+
+```
+mp load FirstMap
+```
+
+The shelter appears in the same room as before. Rooms are placed differently every round, and MER places the object relative to its room.
+
+To load a map automatically every round, see [Loading maps on events](/guides/loading-maps-on-events/).
+
+## Change the schematic
+
+<Steps>
+1. Change the shelter in Unity and press **F6** again.
+2. Copy the new `FirstShelter` folder to the server and replace the old one.
+3. Run `mp load FirstMap`. Loading a map that is already loaded reloads it, and the shelter is spawned again from the new file.
+</Steps>
+
+You don't need to save the map again: it stores only the schematic's name and placement.
+
+Next, learn the tool gun and how to manage several maps in [Your first map](/getting-started/first-map/).

@@ -1,0 +1,126 @@
+---
+title: Pickups, text and other blocks
+description: The blocks besides primitives and lights, what each one does in game, and what is not supported yet.
+sidebar:
+  order: 4
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Besides [primitives](/guides/colors-and-transparency/) and [lights](/guides/lights/), the **MER Blocks** menu has **Pickup**, **Workstation**, **Teleport**, **Text**, **Interactable** and **Waypoint**. Each block's settings are on its component in the Inspector. For the numbers behind each type, see [BlockType values](/reference/enums/block-type/).
+
+{/* Screenshot: the full MER Blocks right-click menu. */}
+
+## Pickup
+
+A pickup spawns an item lying in the schematic.
+
+| Inspector field | Used by MER |
+|---|---|
+| **Item Type** | Yes. The item to spawn. |
+| **Chance** | Yes. The chance in percent that the pickup spawns at all. |
+| **Custom Item** | No. |
+| **Attachments Code** | No. |
+| **Number Of Uses** | No. |
+
+The exporter writes all five, but MER currently reads only **Item Type** and **Chance** for pickups in schematics.
+
+### Pickups as buttons
+
+MER can turn a pickup into a button. When a player tries to pick it up, the pickup stays where it is and MER raises its `ButtonInteracted` event instead. Another plugin listens to that event and decides what happens, for example opening something or playing an [animation](/guides/animations/#control-animations-from-a-plugin).
+
+The Pickup component has no setting for this yet. You add a `Locked` key to the pickup's `Properties` in the exported JSON by hand:
+
+```json {8}
+"Properties": {
+  "ItemType": 14,
+  "CustomItem": "",
+  "AttachmentsCode": "-1",
+  "Chance": 100.0,
+  "Uses": 1,
+  "Static": false,
+  "Locked": true
+}
+```
+
+In this example the item is a medkit (`ItemType` 14). MER only checks that `Locked` exists, so the value doesn't matter. Exporting the schematic again overwrites the JSON, so add the key again after each export.
+
+A plugin handles the event like this:
+
+```csharp
+using MER.Events.Arguments;
+using SchematicEvents = MER.Events.Handlers.Schematic;
+
+public void Register() => SchematicEvents.ButtonInteracted += OnButtonInteracted;
+
+private void OnButtonInteracted(ButtonInteractedEventArgs ev)
+{
+	if (ev.Schematic.Name != "MyControlPanel")
+		return;
+
+	ev.Player.SendBroadcast("Button pressed", 3);
+}
+```
+
+`ev.Button` is the pickup, `ev.Player` the player who pressed it and `ev.Schematic` the schematic it belongs to.
+
+## Workstation
+
+A weapon workstation. Its **Is Interactable** field controls whether players can use it. When it is off, the workstation is there but doesn't work.
+
+## Teleport
+
+A teleport moves players who walk into it to one of its targets. A target can be another teleport in the same schematic, in another schematic, or on a map. Set the targets and the cooldown on the teleport's component. See [Teleports](/guides/teleports/).
+
+## Text
+
+A text block shows text in the world.
+
+- The text comes from the **Text Input** of the TextMeshPro component.
+- The size of the text area comes from **Width** and **Height** on the Rect Transform.
+
+Other TextMeshPro settings, such as font, font size or alignment, are not exported.
+
+{/* Screenshot: a Text block in the Scene view with its TextMeshPro and Rect Transform settings. */}
+
+## Interactable
+
+An interactable is an invisible area that players can interact with. It has three settings:
+
+- **Shape**: Box, Sphere or Capsule. The Scene view shows its collider. Scale the block to change its size.
+- **Interaction Duration**: how long a player has to interact, in seconds. `0` is instant.
+- **Is Locked**: passed to the game's toy as its locked state.
+
+:::note
+MER spawns the interactable but has no event of its own for it. Nothing happens when a player uses it unless another plugin handles it, for example with LabAPI's `OnPlayerSearchingToy` and `OnPlayerSearchedToy` in a `CustomEventsHandler`.
+:::
+
+## Waypoint
+
+A waypoint is the game's waypoint toy. Its area is a box set by the block's **Scale**: MER uses the scale as the size of the area, not as the object's scale. MER gives every schematic waypoint the highest priority.
+
+In SCP:SL, waypoints let players stand on objects that move. Put a waypoint around a moving platform or elevator that you [animate](/guides/animations/). This is untested with the current MER.
+
+## Rigidbodies
+
+Add a Unity **Rigidbody** component to any block, or to the root, to give it physics on the server. The exporter writes these settings to `<name>-Rigidbodies.json`:
+
+- **Is Kinematic**
+- **Use Gravity**
+- **Constraints** (frozen position and rotation axes)
+- **Mass**
+
+Other Rigidbody settings, such as drag, are not exported. The file is only written when at least one block has a Rigidbody. Physics in game is untested with the current MER.
+
+## Static objects
+
+Every block exports the **Static** checkbox at the top of the Inspector. For blocks that spawn an admin toy (primitives, lights, text, interactables, waypoints, teleports and empties), MER then marks the toy as static on the network. That is cheaper for the server, but the object can't move or animate in game. Pickups and workstations ignore **Static**.
+
+Tick **Static** for walls, floors and other parts that never move. Leave it off for anything that is animated, has a Rigidbody, or sits under something that moves.
+
+## Not supported yet
+
+- **Nested schematics.** A schematic inside another schematic is not exported correctly. Build one flat schematic, or spawn the parts as separate schematics on a map.
+- **Lockers.** There is no locker block in the **MER Blocks** menu. If a schematic contains a locker block anyway, MER spawns an empty object in its place and logs that the block type is not yet implemented.
+- **Doors and cameras.** There are no door or camera blocks. Place doors on a map instead; see [Your first map](/getting-started/first-map/).
+- **Custom items, attachments and number of uses** on schematic pickups, as described above.

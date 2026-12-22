@@ -1,0 +1,102 @@
+---
+title: FAQ
+description: Short answers to common questions about MER and SL-CustomObjects.
+sidebar:
+  order: 1
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import { versions, links } from '@/data/versions';
+
+Short answers to the questions that come up most often. Each one links to the page with the full steps. If something doesn't work, see [Troubleshooting](/help/troubleshooting/).
+
+## The plugin
+
+### How do I install MER on my server?
+
+Put `0Harmony.dll` into `LabAPI/dependencies/global` and `MER.dll` into `LabAPI/plugins/global`, then restart the server. MER runs on LabAPI, which ships with the game. See [Installing the plugin](/getting-started/server-install/).
+
+### Which permission do I need?
+
+Every command checks a permission named `mpr.<command>`, for example `mpr.save` or `mpr.create`. `mpr.*` grants all of them. The `position`, `rotation` and `scale` subcommands (`set`, `add`, `bring`, `grab`) use the permission of their parent command, for example `mpr.position`. See [Permissions](/getting-started/permissions/).
+
+### Where do schematics and maps go?
+
+- Schematics: `LabAPI/configs/MER/Schematics/<name>/`, one folder per schematic, copied whole from the export.
+- Maps: `LabAPI/configs/MER/Maps/<name>.yml`.
+
+The plugin's `config.yml` is elsewhere, in `LabAPI/configs/<port>/MER/`. See [Config and folders](/getting-started/configs/).
+
+### How do I load a map automatically?
+
+Add a `load:` entry to one of the event lists in `config.yml`. This loads `MyMap` every time the server waits for players:
+
+```yaml title="LabAPI/configs/7777/MER/config.yml"
+on_waiting_for_players:
+- load:MyMap
+```
+
+You can load several maps, pick one at random, or unload maps on other events. See [Loading maps on events](/guides/loading-maps-on-events/).
+
+### How do I update MER?
+
+<Steps>
+1. Download `MER.dll` from the <a href={links.merReleases}>latest release</a>.
+2. Replace the old `MER.dll` in `LabAPI/plugins/global` (or `LabAPI/plugins/<port>`).
+3. Read the release notes. They say if you need a newer Harmony or a newer SL-CustomObjects.
+4. Restart the server.
+</Steps>
+
+Your maps and schematics are in `LabAPI/configs/MER` and stay where they are.
+
+## SL-CustomObjects and Unity
+
+### Which Unity version should I use?
+
+Unity {versions.unity}. The project opens in other versions too, but animations exported from them may not work in game. See [Installing SL-CustomObjects](/getting-started/unity-setup/).
+
+### How do I install SL-CustomObjects?
+
+Download **Source code (zip)** from the <a href={links.slcoReleases}>latest SL-CustomObjects release</a>, unzip it and add the folder to Unity Hub. Don't use old packages shared on Discord or Google Drive. See [Installing SL-CustomObjects](/getting-started/unity-setup/).
+
+On Arch-based Linux the editor may not start or may hang. See [Unity on Linux](/help/unity-on-linux/).
+
+### How do I update SL-CustomObjects?
+
+Download the new release into a new folder and open it as a new project. Keep the old project until you've moved your work. To bring a schematic across, import its exported folder with **SchematicManager → Import Schematic**. See [Importing schematics](/guides/importing-schematics/).
+
+### What is the root object?
+
+The object at the top of the schematic's hierarchy, the one with the `Schematic` component. Create it with **MER Blocks → Empty (Schematic)**. Its name becomes the schematic's name, so it can't contain spaces, and its scale must stay at 1. Everything you want to export goes under it.
+
+### Can I use textures?
+
+No. SCP:SL primitives have only a shape and a color, so textures and materials are not exported.
+
+### How do I change the color or transparency of an object?
+
+Select the primitive and change **Color** in its `PrimitiveComponent`. The alpha channel sets transparency. See [Colors and transparency](/guides/colors-and-transparency/).
+
+### Where do I put the Animator?
+
+Not on the root object. The exporter skips the root, so an Animator there is lost. Put the Animator on a block below the root, for example an **Empty** block that holds the parts you want to move. Make the animation loop, or it plays once and stops. See [Animations](/guides/animations/).
+
+### Do I need to unpack light prefabs?
+
+No. The exporter reads the light's components, not its prefab link. Create lights with **MER Blocks → Lights**. Lights added from Unity's own **GameObject → Light** menu are not exported. See [Lights](/guides/lights/).
+
+### How do I make teleports?
+
+In a schematic, add **MER Blocks → Teleport** and pick its targets in the inspector. On a map, spawn a `Teleport` object in game. Map teleports and schematic teleports can target each other. Old schematics that stored teleports in a `-Teleports.json` file need to be rebuilt. See [Teleports](/guides/teleports/).
+
+### Can I put doors in a schematic?
+
+No. SL-CustomObjects can't export doors. You can place doors as map objects in game instead, with `mp create Door` or the tool gun. See [Commands](/reference/commands/).
+
+### Can I change things in the base game, like Gate A?
+
+No. MER adds new objects to the facility. It can't change the game's own models.
+
+### Can I keep a helper object out of the export?
+
+Yes. Set its tag to `EditorOnly`. The exporter skips every block with that tag.

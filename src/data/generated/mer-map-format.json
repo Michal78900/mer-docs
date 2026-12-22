@@ -1,0 +1,787 @@
+{
+	"sections": [
+		{
+			"name": "Primitives",
+			"key": "primitives",
+			"class": "SerializablePrimitive",
+			"properties": [
+				{
+					"name": "PrimitiveType",
+					"key": "primitive_type",
+					"type": "PrimitiveToyType",
+					"default": "Cube"
+				},
+				{
+					"name": "Color",
+					"key": "color",
+					"type": "string",
+					"default": "#FF0000"
+				},
+				{
+					"name": "PrimitiveFlags",
+					"key": "primitive_flags",
+					"type": "PrimitiveFlags",
+					"default": "Collidable, Visible"
+				},
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Scale",
+					"key": "scale",
+					"type": "Vector3",
+					"default": "(1.000, 1.000, 1.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		},
+		{
+			"name": "Lights",
+			"key": "lights",
+			"class": "SerializableLight",
+			"properties": [
+				{
+					"name": "Color",
+					"key": "color",
+					"type": "string",
+					"default": "white"
+				},
+				{
+					"name": "Intensity",
+					"key": "intensity",
+					"type": "float",
+					"default": "1"
+				},
+				{
+					"name": "Range",
+					"key": "range",
+					"type": "float",
+					"default": "1"
+				},
+				{
+					"name": "Shadows",
+					"key": "shadows",
+					"type": "LightShadows",
+					"default": "Hard"
+				},
+				{
+					"name": "Strength",
+					"key": "strength",
+					"type": "float",
+					"default": "0"
+				},
+				{
+					"name": "LightType",
+					"key": "light_type",
+					"type": "LightType",
+					"default": "Point"
+				},
+				{
+					"name": "Shape",
+					"key": "shape",
+					"type": "LightShape",
+					"default": "Cone"
+				},
+				{
+					"name": "SpotAngle",
+					"key": "spot_angle",
+					"type": "float",
+					"default": "30"
+				},
+				{
+					"name": "InnerSpotAngle",
+					"key": "inner_spot_angle",
+					"type": "float",
+					"default": "0"
+				},
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		},
+		{
+			"name": "Doors",
+			"key": "doors",
+			"class": "SerializableDoor",
+			"properties": [
+				{
+					"name": "DoorType",
+					"key": "door_type",
+					"type": "DoorType",
+					"default": "Lcz"
+				},
+				{
+					"name": "IsOpen",
+					"key": "is_open",
+					"type": "bool",
+					"default": "false"
+				},
+				{
+					"name": "IsLocked",
+					"key": "is_locked",
+					"type": "bool",
+					"default": "false"
+				},
+				{
+					"name": "RequiredPermissions",
+					"key": "required_permissions",
+					"type": "DoorPermissionFlags",
+					"default": "None"
+				},
+				{
+					"name": "RequireAll",
+					"key": "require_all",
+					"type": "bool",
+					"default": "true"
+				},
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Scale",
+					"key": "scale",
+					"type": "Vector3",
+					"default": "(1.000, 1.000, 1.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		},
+		{
+			"name": "Workstations",
+			"key": "workstations",
+			"class": "SerializableWorkstation",
+			"properties": [
+				{
+					"name": "IsInteractable",
+					"key": "is_interactable",
+					"type": "bool",
+					"default": "true"
+				},
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Scale",
+					"key": "scale",
+					"type": "Vector3",
+					"default": "(1.000, 1.000, 1.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		},
+		{
+			"name": "ItemSpawnpoints",
+			"key": "item_spawnpoints",
+			"class": "SerializableItemSpawnpoint",
+			"properties": [
+				{
+					"name": "ItemType",
+					"key": "item_type",
+					"type": "ItemType",
+					"default": "Lantern"
+				},
+				{
+					"name": "Weight",
+					"key": "weight",
+					"type": "float",
+					"default": "-1"
+				},
+				{
+					"name": "AttachmentsCode",
+					"key": "attachments_code",
+					"type": "string",
+					"default": "-1"
+				},
+				{
+					"name": "NumberOfItems",
+					"key": "number_of_items",
+					"type": "uint",
+					"default": "1"
+				},
+				{
+					"name": "NumberOfUses",
+					"key": "number_of_uses",
+					"type": "int",
+					"default": "1"
+				},
+				{
+					"name": "UseGravity",
+					"key": "use_gravity",
+					"type": "bool",
+					"default": "true"
+				},
+				{
+					"name": "CanBePickedUp",
+					"key": "can_be_picked_up",
+					"type": "bool",
+					"default": "true"
+				},
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Scale",
+					"key": "scale",
+					"type": "Vector3",
+					"default": "(1.000, 1.000, 1.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		},
+		{
+			"name": "PlayerSpawnpoints",
+			"key": "player_spawnpoints",
+			"class": "SerializablePlayerSpawnpoint",
+			"properties": [
+				{
+					"name": "Roles",
+					"key": "roles",
+					"type": "List<RoleTypeId>",
+					"default": "[]"
+				},
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		},
+		{
+			"name": "Capybaras",
+			"key": "capybaras",
+			"class": "SerializableCapybara",
+			"properties": [
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Scale",
+					"key": "scale",
+					"type": "Vector3",
+					"default": "(1.000, 1.000, 1.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		},
+		{
+			"name": "Texts",
+			"key": "texts",
+			"class": "SerializableText",
+			"properties": [
+				{
+					"name": "Text",
+					"key": "text",
+					"type": "string",
+					"default": "Custom Text"
+				},
+				{
+					"name": "DisplaySize",
+					"key": "display_size",
+					"type": "Vector3",
+					"default": "game default"
+				},
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Scale",
+					"key": "scale",
+					"type": "Vector3",
+					"default": "(1.000, 1.000, 1.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		},
+		{
+			"name": "Interactables",
+			"key": "interactables",
+			"class": "SerializableInteractable",
+			"properties": [
+				{
+					"name": "ColliderShape",
+					"key": "collider_shape",
+					"type": "ColliderShape",
+					"default": "Box"
+				},
+				{
+					"name": "InteractionDuration",
+					"key": "interaction_duration",
+					"type": "float",
+					"default": "0"
+				},
+				{
+					"name": "IsLocked",
+					"key": "is_locked",
+					"type": "bool",
+					"default": "false"
+				},
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Scale",
+					"key": "scale",
+					"type": "Vector3",
+					"default": "(1.000, 1.000, 1.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		},
+		{
+			"name": "Scp079Cameras",
+			"key": "scp079_cameras",
+			"class": "SerializableScp079Camera",
+			"properties": [
+				{
+					"name": "CameraType",
+					"key": "camera_type",
+					"type": "CameraType",
+					"default": "Lcz"
+				},
+				{
+					"name": "Label",
+					"key": "label",
+					"type": "string",
+					"default": "CustomCamera"
+				},
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Scale",
+					"key": "scale",
+					"type": "Vector3",
+					"default": "(1.000, 1.000, 1.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		},
+		{
+			"name": "ShootingTargets",
+			"key": "shooting_targets",
+			"class": "SerializableShootingTarget",
+			"properties": [
+				{
+					"name": "TargetType",
+					"key": "target_type",
+					"type": "TargetType",
+					"default": "ClassD"
+				},
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Scale",
+					"key": "scale",
+					"type": "Vector3",
+					"default": "(1.000, 1.000, 1.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		},
+		{
+			"name": "Schematics",
+			"key": "schematics",
+			"class": "SerializableSchematic",
+			"properties": [
+				{
+					"name": "SchematicName",
+					"key": "schematic_name",
+					"type": "string",
+					"default": "None"
+				},
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Scale",
+					"key": "scale",
+					"type": "Vector3",
+					"default": "(1.000, 1.000, 1.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		},
+		{
+			"name": "Teleports",
+			"key": "teleports",
+			"class": "SerializableTeleport",
+			"properties": [
+				{
+					"name": "Targets",
+					"key": "targets",
+					"type": "List<string>",
+					"default": "[]"
+				},
+				{
+					"name": "Cooldown",
+					"key": "cooldown",
+					"type": "float",
+					"default": "5"
+				},
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Scale",
+					"key": "scale",
+					"type": "Vector3",
+					"default": "(1.000, 1.000, 1.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		},
+		{
+			"name": "Lockers",
+			"key": "lockers",
+			"class": "SerializableLocker",
+			"properties": [
+				{
+					"name": "LockerType",
+					"key": "locker_type",
+					"type": "LockerType",
+					"default": "PedestalScp500"
+				},
+				{
+					"name": "Loot",
+					"key": "loot",
+					"type": "List<SerializableLockerLoot>",
+					"default": "[]"
+				},
+				{
+					"name": "Chambers",
+					"key": "chambers",
+					"type": "List<SerializableLockerChamber>",
+					"default": "[]"
+				},
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Scale",
+					"key": "scale",
+					"type": "Vector3",
+					"default": "(1.000, 1.000, 1.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		},
+		{
+			"name": "Waypoints",
+			"key": "waypoints",
+			"class": "SerializableWaypoint",
+			"properties": [
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Rotation",
+					"key": "rotation",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Scale",
+					"key": "scale",
+					"type": "Vector3",
+					"default": "(1.000, 1.000, 1.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				}
+			]
+		}
+	]
+}

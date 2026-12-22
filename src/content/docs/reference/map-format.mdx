@@ -1,0 +1,52 @@
+---
+title: Map file format
+description: What a MER map file contains, with every key, type and default value.
+sidebar:
+  order: 3
+---
+
+import MapFormat from '@/components/MapFormat.astro';
+
+You don't need this page to make maps: `mp save` writes the file for you. It's useful when you edit a map in a text editor, for example with `enable_file_system_watcher` turned on (see [Config](/reference/config/)).
+
+## The file
+
+A map is a YAML file in `LabAPI/configs/MER/Maps/`, named after the map: `mp save MyMap` writes `MyMap.yml`.
+
+```yaml title="MyMap.yml"
+primitives:
+  63c3759b:
+    primitive_type: Cube
+    color: '#FF0000'
+    primitive_flags: Collidable, Visible
+    position: (2.000, 0.500, -1.000)
+    rotation: (0.000, 90.000, 0.000)
+    scale: (1.000, 1.000, 1.000)
+    room: LightContainment_Endroom_LczClassDSpawn
+    index: 0
+lights: {}
+doors: {}
+# ... one section per object type
+```
+
+- The file has one section per object type. An empty section is written as `{}`.
+- Inside a section, every object is stored under its ID: 8 characters, like `63c3759b`. IDs must be unique within the map.
+- Vectors are written as `(x, y, z)` with three decimals.
+- `room` is written as `Zone_Shape_Name`. `position` and `rotation` are relative to that room. `index` says which copy of that room the object belongs to; `-1` puts a copy in every room of that type. See [Rooms](/guides/rooms/).
+- Keys MER doesn't know are ignored, and missing keys get their default value. A typo in a key name therefore doesn't cause an error: the value is silently ignored.
+
+## Colors
+
+Primitive and light colors accept:
+
+- hex: `'#FF0000'`, or with alpha `'#FF000080'`. Primitives also accept eight hex digits without `#`, like `FF000080`.
+- color names Unity knows, like `red`, `white` or `yellow`.
+- for primitives, `R:G:B:A`, with red, green and blue from 0 to 255 and alpha from 0 to 1, like `255:0:0:0.5`.
+
+Put hex colors in quotes, because `#` starts a comment in YAML. A color MER can't read shows up magenta in game.
+
+## Object types
+
+The tables are generated from the MER source code. The enum values are listed under [Reference → Enums](/reference/enums/block-type/).
+
+<MapFormat />

@@ -1,0 +1,296 @@
+{
+	"root": {
+		"name": "mapeditor",
+		"aliases": [
+			"mer",
+			"mp"
+		]
+	},
+	"commands": [
+		{
+			"name": "save",
+			"aliases": [
+				"s"
+			],
+			"description": "Saves a map",
+			"permission": "mpr.save",
+			"usage": [],
+			"isParent": false,
+			"playerOnly": false,
+			"file": "MER/Commands/Map/Save.cs",
+			"subcommands": []
+		},
+		{
+			"name": "load",
+			"aliases": [
+				"l"
+			],
+			"description": "Loads a map",
+			"permission": "mpr.load",
+			"usage": [],
+			"isParent": false,
+			"playerOnly": false,
+			"file": "MER/Commands/Map/Load.cs",
+			"subcommands": []
+		},
+		{
+			"name": "unload",
+			"aliases": [
+				"unl"
+			],
+			"description": "Unloads a map",
+			"permission": "mpr.unload",
+			"usage": [],
+			"isParent": false,
+			"playerOnly": false,
+			"file": "MER/Commands/Map/Unload.cs",
+			"subcommands": []
+		},
+		{
+			"name": "toolgun",
+			"aliases": [
+				"tg"
+			],
+			"description": "Tool gun for spawning and editing objects.",
+			"permission": "mpr.toolgun",
+			"usage": [],
+			"isParent": false,
+			"playerOnly": true,
+			"file": "MER/Commands/Utility/ToggleToolGun.cs",
+			"subcommands": []
+		},
+		{
+			"name": "list",
+			"aliases": [
+				"li",
+				"ls"
+			],
+			"description": "Shows the list of all available maps.",
+			"permission": "mpr.list",
+			"usage": [],
+			"isParent": false,
+			"playerOnly": false,
+			"file": "MER/Commands/Utility/List.cs",
+			"subcommands": []
+		},
+		{
+			"name": "indicators",
+			"aliases": [
+				"i",
+				"si"
+			],
+			"description": "Shows indicators for invisible objects.",
+			"permission": "mpr.indicators",
+			"usage": [],
+			"isParent": false,
+			"playerOnly": false,
+			"file": "MER/Commands/Utility/Indicators.cs",
+			"subcommands": []
+		},
+		{
+			"name": "merge",
+			"aliases": [],
+			"description": "Merges two or more maps into one.",
+			"permission": "mpr.merge",
+			"usage": [
+				"mp merge outputMapName inputMap1 inputMap2 [inputMap3 ...]"
+			],
+			"isParent": false,
+			"playerOnly": false,
+			"file": "MER/Commands/Utility/Merge.cs",
+			"subcommands": []
+		},
+		{
+			"name": "position",
+			"aliases": [
+				"pos"
+			],
+			"description": "Modifies object's posistion.",
+			"permission": "mpr.position",
+			"usage": [
+				"mp position set (x) (y) (z)",
+				"mp position add (x) (y) (z)",
+				"mp position bring",
+				"mp position grab"
+			],
+			"isParent": true,
+			"playerOnly": true,
+			"file": "MER/Commands/Modifying/Position/Position.cs",
+			"subcommands": [
+				{
+					"name": "add",
+					"aliases": [],
+					"description": "",
+					"permission": "mpr.position",
+					"usage": [],
+					"isParent": false,
+					"playerOnly": true,
+					"file": "MER/Commands/Modifying/Position/SubCommands/Add.cs"
+				},
+				{
+					"name": "set",
+					"aliases": [],
+					"description": "",
+					"permission": "mpr.position",
+					"usage": [],
+					"isParent": false,
+					"playerOnly": true,
+					"file": "MER/Commands/Modifying/Position/SubCommands/Set.cs"
+				},
+				{
+					"name": "bring",
+					"aliases": [],
+					"description": "Brings an object to player's position.",
+					"permission": "mpr.position",
+					"usage": [],
+					"isParent": false,
+					"playerOnly": true,
+					"file": "MER/Commands/Modifying/Position/SubCommands/Bring.cs"
+				},
+				{
+					"name": "grab",
+					"aliases": [],
+					"description": "Grabs an object.",
+					"permission": "mpr.position",
+					"usage": [],
+					"isParent": false,
+					"playerOnly": true,
+					"file": "MER/Commands/Modifying/Position/SubCommands/Grab.cs"
+				}
+			]
+		},
+		{
+			"name": "rotation",
+			"aliases": [
+				"rot"
+			],
+			"description": "Modifies object's rotation.",
+			"permission": "mpr.rotation",
+			"usage": [
+				"mp rotation set (x) (y) (z)",
+				"mp rotation add (x) (y) (z)"
+			],
+			"isParent": true,
+			"playerOnly": true,
+			"file": "MER/Commands/Modifying/Rotation/Rotation.cs",
+			"subcommands": [
+				{
+					"name": "add",
+					"aliases": [],
+					"description": "",
+					"permission": "mpr.rotation",
+					"usage": [],
+					"isParent": false,
+					"playerOnly": true,
+					"file": "MER/Commands/Modifying/Rotation/SubCommands/Add.cs"
+				},
+				{
+					"name": "set",
+					"aliases": [],
+					"description": "",
+					"permission": "mpr.rotation",
+					"usage": [],
+					"isParent": false,
+					"playerOnly": true,
+					"file": "MER/Commands/Modifying/Rotation/SubCommands/Set.cs"
+				}
+			]
+		},
+		{
+			"name": "scale",
+			"aliases": [
+				"scl"
+			],
+			"description": "Modifies object's scale.",
+			"permission": "mpr.scale",
+			"usage": [
+				"mp scale set (x) (y) (z)",
+				"mp scale add (x) (y) (z)"
+			],
+			"isParent": true,
+			"playerOnly": true,
+			"file": "MER/Commands/Modifying/Scale/Scale.cs",
+			"subcommands": [
+				{
+					"name": "add",
+					"aliases": [],
+					"description": "",
+					"permission": "mpr.scale",
+					"usage": [],
+					"isParent": false,
+					"playerOnly": true,
+					"file": "MER/Commands/Modifying/Scale/SubCommands/Add.cs"
+				},
+				{
+					"name": "set",
+					"aliases": [],
+					"description": "",
+					"permission": "mpr.scale",
+					"usage": [],
+					"isParent": false,
+					"playerOnly": true,
+					"file": "MER/Commands/Modifying/Scale/SubCommands/Set.cs"
+				}
+			]
+		},
+		{
+			"name": "modify",
+			"aliases": [
+				"mod"
+			],
+			"description": "Allows modifying properties of the selected object.",
+			"permission": "mpr.modify",
+			"usage": [],
+			"isParent": false,
+			"playerOnly": true,
+			"file": "MER/Commands/Modifying/Modify.cs",
+			"subcommands": []
+		},
+		{
+			"name": "create",
+			"aliases": [
+				"cr",
+				"spawn"
+			],
+			"description": "Creates a selected object at the point you are looking at.",
+			"permission": "mpr.create",
+			"usage": [
+				"mp create <object> <posX> <posY> <posZ>",
+				"mp create <object> optionally: <posX> <posY> <posZ>"
+			],
+			"isParent": false,
+			"playerOnly": false,
+			"file": "MER/Commands/ToolGunLike/Create.cs",
+			"subcommands": []
+		},
+		{
+			"name": "delete",
+			"aliases": [
+				"del",
+				"remove",
+				"rm"
+			],
+			"description": "Deletes the object which you are looking at.",
+			"permission": "mpr.delete",
+			"usage": [],
+			"isParent": false,
+			"playerOnly": true,
+			"file": "MER/Commands/ToolGunLike/Delete.cs",
+			"subcommands": []
+		},
+		{
+			"name": "select",
+			"aliases": [
+				"sel",
+				"choose"
+			],
+			"description": "Selects the object which you are looking at.",
+			"permission": "mpr.select",
+			"usage": [],
+			"isParent": false,
+			"playerOnly": true,
+			"file": "MER/Commands/ToolGunLike/Select.cs",
+			"subcommands": []
+		}
+	]
+}

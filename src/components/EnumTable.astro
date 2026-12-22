@@ -1,0 +1,36 @@
+---
+// Renders the members of one enum. The data comes from
+// src/data/generated/mer-enums.json; descriptions are the /// <summary>
+// comments in MER's source, so improve them there.
+import type { EnumMember } from '@/lib/enums.mjs';
+
+interface Props {
+	members: EnumMember[];
+}
+
+const { members } = Astro.props;
+const hasDescriptions = members.some((m) => m.description);
+---
+
+<table>
+	<thead>
+		<tr>
+			<th>Name</th>
+			<th>Value</th>
+			{hasDescriptions && <th>Description</th>}
+		</tr>
+	</thead>
+	<tbody>
+		{
+			members.map((m) => (
+				<tr>
+					<td>
+						<code>{m.name}</code>
+					</td>
+					<td>{m.value}</td>
+					{hasDescriptions && <td>{m.description}</td>}
+				</tr>
+			))
+		}
+	</tbody>
+</table>

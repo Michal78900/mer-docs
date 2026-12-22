@@ -1,0 +1,201 @@
+---
+title: Your first map
+description: Place, select, edit and delete objects with the tool gun, then save, load and combine maps.
+sidebar:
+  order: 6
+---
+
+import { Steps, FileTree } from '@astrojs/starlight/components';
+
+A map is a set of objects you place in game: primitives, lights, doors, spawnpoints, schematics and more. MER saves each map as a `.yml` file in `LabAPI/configs/MER/Maps`. In this tutorial you place objects with the tool gun, edit them with commands and save them into a map.
+
+You need MER installed and permissions to use its commands. See [Installing the plugin](/getting-started/server-install/) and [Permissions](/getting-started/permissions/). Each command checks its own permission, for example `mpr.toolgun` for `mp tg`.
+
+## Get the tool gun
+
+<Steps>
+1. Join your server, start the round and play as a human class. The tool gun is an inventory item, so you need an inventory with a free slot.
+2. In the Remote Admin console, run `mp tg`. You get a COM-18 with no ammo in it: the tool gun.
+3. Take it out. A hint appears on your screen with the tool gun's mode, your position and the room you are in.
+</Steps>
+
+Run `mp tg` again to remove the tool gun.
+
+:::note
+The hint only runs after the round has started.
+:::
+
+## Tool gun modes
+
+The tool gun never fires real shots. Pulling the trigger runs the current mode, and the mode depends on the flashlight and on aiming down sights (ADS):
+
+| Flashlight | ADS | Mode | Shooting does |
+|---|---|---|---|
+| On | No | **CREATE** | Places the chosen object type where you aim. |
+| Off | No | **DELETE** | Deletes the object you aim at. |
+| On | Yes | **SELECT** | Selects the object you aim at. Aiming at nothing clears the selection. |
+| Off | Yes | none | Nothing. |
+
+The hint shows the mode in color: green **CREATE**, red **DELETE** or yellow **SELECT**. Below the mode it shows the object type you will create, or the name of the object you aim at.
+
+The tool gun reaches objects and surfaces up to 100 meters away.
+
+{/* Screenshot: tool gun in CREATE mode with the hint showing CREATE and PRIMITIVE. */}
+
+## Choose what to create
+
+The tool gun cycles through the object types in the order of [ToolGunObjectType](/reference/enums/tool-gun-object-type/), starting with **Schematic**:
+
+- **Reload** switches to the previous type.
+- **Dropping the tool gun** switches to the next type. MER cancels the drop, so the tool gun stays in your hand.
+
+The list wraps around at both ends.
+
+For the **Schematic** type, pick the schematic in the game settings, in the server-specific settings under **MapEditorReborn → Schematic Name**. The list is filled in when you get the tool gun, so run `mp tg` twice after adding new schematics. If the dropdown doesn't show up, spawn schematics with `mp create <name>` instead.
+
+## Create, select and delete
+
+<Steps>
+1. Switch to **Primitive**, turn the flashlight on and shoot at the floor. A red cube appears where you aimed.
+2. With **AutoSelect** on (the default), the cube is selected right away. Otherwise, aim at it with ADS and shoot to select it.
+3. Turn the flashlight off, aim at the cube without ADS and shoot. The cube is deleted.
+</Steps>
+
+Every action has a command too, which works without the tool gun:
+
+- `mp create` lists the object types. `mp create <type>` places one where you look, and `mp create <type> <x> <y> <z>` places it at those world coordinates. The type can be a name such as `Primitive` or its number. Any other name is treated as a schematic name.
+- `mp select` selects the object you look at. If you look at nothing, it clears the selection.
+- `mp delete` deletes the object you look at.
+- `mp select <id>` and `mp delete <id>` work on the object with that ID, wherever it is.
+
+Shooting or looking at any solid part of a schematic selects or deletes the whole schematic. A schematic with no collidable blocks can only be selected or deleted by ID.
+
+## The hint
+
+While you hold the tool gun or have an object selected, MER shows a hint that refreshes every 0.1 seconds.
+
+For the selected object it shows:
+
+- **MapName**: the map the object belongs to. **Untitled** is shown in grey. A map with unsaved changes is shown in italics. Every map name gets its own color.
+- **ID**: the object's 8-character ID.
+- every property of the object, such as `Position`, `Rotation`, `Scale`, `Room`, `Index` and the properties of its type.
+
+While you hold the tool gun it also shows:
+
+- the mode and the object type or the object you aim at;
+- your own position in world coordinates;
+- the room you are in, as `Zone_Shape_Name`. If the facility has several rooms of that kind, two numbers follow: the index of this room and how many there are.
+
+{/* Screenshot: hint with a selected primitive, its properties, and the tool gun lines below. */}
+
+## Edit the selected object
+
+These commands change the selected object. If nothing is selected, they ask you to select an object first.
+
+### Position, rotation and scale
+
+| Command | Does |
+|---|---|
+| `mp position set <x> <y> <z>` | Sets the position. |
+| `mp position add <x> <y> <z>` | Moves the object by that much. |
+| `mp position bring` | Moves the object to where you stand. |
+| `mp position grab` | Attaches the object to your view. Run it again to drop the object. |
+| `mp rotation set <x> <y> <z>` | Sets the rotation in degrees. |
+| `mp rotation add <x> <y> <z>` | Rotates the object by that many degrees. |
+| `mp scale set <x> <y> <z>` | Sets the scale. |
+| `mp scale add <x> <y> <z>` | Adds to the scale. |
+
+Each command replies with the new value. The short forms `pos`, `rot` and `scl` work too, for example `mp pos add 0 1 0`.
+
+Positions and rotations are stored relative to the object's room, so `set` takes room coordinates, not the world position shown in the hint. On the surface, they are world coordinates. See [Rooms](/guides/rooms/).
+
+### Other properties
+
+`mp modify` changes any other property of the selected object.
+
+- `mp modify` alone lists the properties and their values.
+- `mp modify <property> <value>` sets a property. You can type part of the name: `mp modify color #00FF00` changes a primitive's `Color`.
+- For a property with fixed values, run `mp modify <property>` without a value to list them. You can use a value's name or its number. For flags, add the numbers together.
+- For a list property, use `mp modify <property> add <values>` or `mp modify <property> remove <values>`.
+- `mp modify id <new id>` changes the object's ID. The new ID must not be in use.
+- `mp modify map <map name>` moves the object to another map. The target must be a loaded map or a new name. If the map exists as a file, load it first.
+
+## Show invisible objects
+
+Some objects have nothing you can see or aim at, for example lights, spawnpoints, teleports, interactables, waypoints and texts. MER shows them as **indicators**: small shapes you can aim at with the tool gun or `mp select`.
+
+- Objects you create or edit get an indicator right away.
+- Objects from a map you load don't. Run `mp indicators` to show indicators for every loaded map, including the teleports inside schematics.
+- If any indicators are shown, `mp indicators` hides them all. Run it once more to show them again.
+
+## Save the map
+
+New objects go into a map called **Untitled**. It lives only in memory and is lost when the round restarts. To keep your objects, save them:
+
+```
+mp save MyMap
+```
+
+This moves every object from **Untitled** into `MyMap`, writes `Maps/MyMap.yml` and loads `MyMap` in place of **Untitled**. If `MyMap.yml` already exists, the new objects are added to it, even if the map isn't loaded.
+
+<FileTree>
+- SCP Secret Laboratory
+  - LabAPI
+    - configs
+      - MER
+        - Maps
+          - **MyMap.yml**
+</FileTree>
+
+Saving reloads the map's objects, so select an object again before you edit it.
+
+You can't save a map named **Untitled**; the name is reserved.
+
+:::caution
+`mp save <name>` always takes the objects from **Untitled** too. If you placed new objects and only want to save changes to another map, move the new objects first with `mp modify map`, or delete them.
+:::
+
+The file format is described in [Map format](/reference/map-format/).
+
+## List, load and unload
+
+- `mp list` shows every map with its state, then every schematic on the server:
+  - **loaded, saved** (green): the map is loaded and matches its file;
+  - **loaded, not saved** (red): the map has changes that `mp save` would write;
+  - **unloaded** (grey): the file exists but the map isn't loaded.
+- `mp load MyMap` spawns the objects from `MyMap.yml`. If the map is already loaded, it reloads it from the file and drops any unsaved changes to it.
+- `mp unload MyMap` removes the map's objects from the game. The file stays.
+- `mp unload` without a name unloads every map, **Untitled** included, so unsaved objects are lost.
+
+When the round restarts, MER unloads all maps, **Untitled** included. Load your maps again with `mp load`, or let MER do it every round: see [Loading maps on events](/guides/loading-maps-on-events/).
+
+## Work with several maps
+
+Several maps can be loaded at once. Each object belongs to one map, shown as **MapName** in the hint.
+
+- Editing or deleting an object changes its own map. `mp list` then shows that map as **loaded, not saved**.
+- Save each changed map with `mp save <its name>`.
+- New objects always go into **Untitled** until you save or move them.
+
+To split the work, for example one map per zone, place objects, then save them into the map they belong to before you place the next batch.
+
+### Merge maps
+
+`mp merge` combines saved maps into a new file:
+
+```
+mp merge AllZones LczMap HczMap EzMap
+```
+
+The first name is the output map. List at least two input maps after it. MER reads the input maps from their files, so unsaved changes are not included. It writes `Maps/AllZones.yml` and doesn't load it. Run `mp load AllZones` to see the result.
+
+## Config options
+
+Two options in `config.yml` change how editing works. See [Config and folders](/getting-started/configs/) for where the file is, and [Config reference](/reference/config/) for every option.
+
+- `auto_select` (default `true`): selects each new object as soon as you create it, with the tool gun or `mp create`.
+- `enable_file_system_watcher` (default `false`): watches the `Maps` folder. When you save a `.yml` file of a map that is loaded, MER reloads that map in game. This lets you edit a map in a text editor and see the result without running `mp load`. Restart the server after you turn it on.
+
+:::caution
+With the watcher on, a reload from the file drops unsaved changes you made in game to that map. Edit a map either in game or in the file, not both at once.
+:::

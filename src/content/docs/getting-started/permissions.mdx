@@ -1,0 +1,47 @@
+---
+title: Permissions
+description: Grant access to MER commands through LabAPI's permissions.yml.
+sidebar:
+  order: 2
+---
+
+import { FileTree } from '@astrojs/starlight/components';
+
+Nobody can use MER commands until you give them permission. Permissions are set in `permissions.yml`.
+
+<FileTree>
+- SCP Secret Laboratory
+  - LabAPI
+    - configs
+      - **permissions.yml**
+</FileTree>
+
+:::note
+If another plugin replaces the default permission system (for example CedMod), set the permissions there instead.
+:::
+
+Permissions are given to **groups**. The group names are listed in `SCP Secret Laboratory/config/<port>/config_remoteadmin.txt`.
+
+:::caution
+Group names are **case sensitive**. If the group is called `owner`, write `owner` in the permissions file, not `Owner`.
+:::
+
+## Permission names
+
+- `mpr.*` grants every MER command.
+- `mpr.<command>` grants one command, for example `mpr.save`.
+- `.*` grants every command of every plugin, MER included.
+
+## Example
+
+```yaml title="permissions.yml"
+default:
+  inherited_groups: []
+  permissions: []
+owner:
+  inherited_groups: []
+  permissions:
+  - mpr.*
+```
+
+With this config, players in the `owner` group can use all MER commands.

@@ -1,0 +1,69 @@
+{
+	"settings": [
+		{
+			"name": "EnableFileSystemWatcher",
+			"key": "enable_file_system_watcher",
+			"type": "bool",
+			"default": "false",
+			"description": "Enables FileSystemWatcher in this plugin. What it does is when you manually change values in a currently loaded map file, after saving the file the plugin will automatically reload the map in-game with the new changes so you won't need to do it yourself.",
+			"text": "Enables FileSystemWatcher in this plugin. What it does is when you manually change values in a currently loaded map file, after saving the file the plugin will automatically reload the map in-game with the new changes so you won't need to do it yourself."
+		},
+		{
+			"name": "AutoSelect",
+			"key": "auto_select",
+			"type": "bool",
+			"default": "true",
+			"description": "Whether the object will be auto selected when spawning it.",
+			"text": "Whether the object will be auto selected when spawning it."
+		},
+		{
+			"name": "OnWaitingForPlayers",
+			"key": "on_waiting_for_players",
+			"type": "List<string>",
+			"default": "[]",
+			"description": "\n# ------------------------------Actions on event------------------------------\n# Below is the list of in-game events that you can use to call certain action.\n# ----------------------------------------------------------------------------\n# \n# Map loading/unloading\n# You can use it to load or unload a map on demand. It supports basic pattern matching, loading/unloading multiple maps or loading/unloading a random map from a list. Loading the same map again reloads it. Unloading the already unloaded map won't do anything.\n# \n# - 'load:CoolMap'\n#   Loads a map that is called CoolMap\n# \n# - 'unload:CoolMap'\n#   Unloads a map that is called CoolMap\n# \n# - 'load:LczMap,HczMap,EzMap'\n#   Loads ALL of the maps listed. You can also just load them individualy with multiple loads.\n# \n# - 'load:VariantA||VariantB||VariantC'\n#   Loads ONE of the maps listed, chances are equal, you can increase them by typing same map name multiple times\n# \n# - 'load:LczA||LczB,HczMap'\n#   Commas split the list into groups and every group is used. Within a group, || picks one map at random. This loads HczMap and either LczA or LczB\n# \n# - 'load:*'\n#   Loads all saved maps\n# \n# - 'unload:*'\n#   Unloads all loaded maps, including the Untitled one\n# \n# Console command\n# You can use it to run a custom console command. Remote Admin commands must be prefixed with \"/\"\n# \n# - 'console:buildinfo'\n#   Prints a buildinfo of the server\n# \n# - 'console:/bc 10 MER is cool'\n#   Sends a broadcast to all players\n",
+			"text": "------------------------------Actions on event------------------------------\nBelow is the list of in-game events that you can use to call certain action.\n----------------------------------------------------------------------------\n\nMap loading/unloading\nYou can use it to load or unload a map on demand. It supports basic pattern matching, loading/unloading multiple maps or loading/unloading a random map from a list. Loading the same map again reloads it. Unloading the already unloaded map won't do anything.\n\n- 'load:CoolMap'\n  Loads a map that is called CoolMap\n\n- 'unload:CoolMap'\n  Unloads a map that is called CoolMap\n\n- 'load:LczMap,HczMap,EzMap'\n  Loads ALL of the maps listed. You can also just load them individualy with multiple loads.\n\n- 'load:VariantA||VariantB||VariantC'\n  Loads ONE of the maps listed, chances are equal, you can increase them by typing same map name multiple times\n\n- 'load:LczA||LczB,HczMap'\n  Commas split the list into groups and every group is used. Within a group, || picks one map at random. This loads HczMap and either LczA or LczB\n\n- 'load:*'\n  Loads all saved maps\n\n- 'unload:*'\n  Unloads all loaded maps, including the Untitled one\n\nConsole command\nYou can use it to run a custom console command. Remote Admin commands must be prefixed with \"/\"\n\n- 'console:buildinfo'\n  Prints a buildinfo of the server\n\n- 'console:/bc 10 MER is cool'\n  Sends a broadcast to all players"
+		},
+		{
+			"name": "OnRoundStarted",
+			"key": "on_round_started",
+			"type": "List<string>",
+			"default": "[]",
+			"description": "",
+			"text": ""
+		},
+		{
+			"name": "OnLczDecontaminationStarted",
+			"key": "on_lcz_decontamination_started",
+			"type": "List<string>",
+			"default": "[]",
+			"description": "",
+			"text": ""
+		},
+		{
+			"name": "OnWarheadStarted",
+			"key": "on_warhead_started",
+			"type": "List<string>",
+			"default": "[]",
+			"description": "",
+			"text": ""
+		},
+		{
+			"name": "OnWarheadStopped",
+			"key": "on_warhead_stopped",
+			"type": "List<string>",
+			"default": "[]",
+			"description": "",
+			"text": ""
+		},
+		{
+			"name": "OnWarheadDetonated",
+			"key": "on_warhead_detonated",
+			"type": "List<string>",
+			"default": "[]",
+			"description": "",
+			"text": ""
+		}
+	],
+	"yaml": "# Enables FileSystemWatcher in this plugin. What it does is when you manually change values in a currently loaded map file, after saving the file the plugin will automatically reload the map in-game with the new changes so you won't need to do it yourself.\nenable_file_system_watcher: false\n# Whether the object will be auto selected when spawning it.\nauto_select: true\n# \n# ------------------------------Actions on event------------------------------\n# Below is the list of in-game events that you can use to call certain action.\n# ----------------------------------------------------------------------------\n# \n# Map loading/unloading\n# You can use it to load or unload a map on demand. It supports basic pattern matching, loading/unloading multiple maps or loading/unloading a random map from a list. Loading the same map again reloads it. Unloading the already unloaded map won't do anything.\n# \n# - 'load:CoolMap'\n#   Loads a map that is called CoolMap\n# \n# - 'unload:CoolMap'\n#   Unloads a map that is called CoolMap\n# \n# - 'load:LczMap,HczMap,EzMap'\n#   Loads ALL of the maps listed. You can also just load them individualy with multiple loads.\n# \n# - 'load:VariantA||VariantB||VariantC'\n#   Loads ONE of the maps listed, chances are equal, you can increase them by typing same map name multiple times\n# \n# - 'load:LczA||LczB,HczMap'\n#   Commas split the list into groups and every group is used. Within a group, || picks one map at random. This loads HczMap and either LczA or LczB\n# \n# - 'load:*'\n#   Loads all saved maps\n# \n# - 'unload:*'\n#   Unloads all loaded maps, including the Untitled one\n# \n# Console command\n# You can use it to run a custom console command. Remote Admin commands must be prefixed with \"/\"\n# \n# - 'console:buildinfo'\n#   Prints a buildinfo of the server\n# \n# - 'console:/bc 10 MER is cool'\n#   Sends a broadcast to all players\n\non_waiting_for_players: []\non_round_started: []\non_lcz_decontamination_started: []\non_warhead_started: []\non_warhead_stopped: []\non_warhead_detonated: []\n"
+}

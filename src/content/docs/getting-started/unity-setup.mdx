@@ -1,0 +1,91 @@
+---
+title: Installing SL-CustomObjects
+description: Set up Unity and the SL-CustomObjects project to build schematics for MER.
+sidebar:
+  order: 4
+---
+
+import { Steps, FileTree } from '@astrojs/starlight/components';
+import { versions, links } from '@/data/versions';
+
+SL-CustomObjects is a Unity project for building schematics: structures made of primitives, lights, text, pickups, teleports and more. You build them in the Unity editor, export them, and MER spawns them on your server.
+
+You only need this on the computer where you build schematics. The server doesn't need Unity.
+
+## Install Unity
+
+Use **Unity {versions.unity}**. The project opens in other versions too, but animations exported from them may not work in game. If your schematics use animations, stick to {versions.unity}.
+
+<Steps>
+1. Download and install <a href={links.unityHub}>Unity Hub</a>, then sign in. A free Unity Personal license is enough.
+2. Install Unity {versions.unity}. With Unity Hub installed, <a href={links.unityHubInstall}>this link</a> opens it and starts the install. If the link does nothing, open the <a href={links.unityArchive}>{versions.unity} release page</a> and click **Install**.
+3. Wait for the install to finish in Unity Hub, under **Installs**.
+</Steps>
+
+## Download SL-CustomObjects
+
+<Steps>
+1. Open the <a href={links.slcoReleases}>latest SL-CustomObjects release</a>.
+2. Under **Assets**, download **Source code (zip)**.
+3. Unzip it to a folder you'll keep, for example `Documents/SL-CustomObjects`. Avoid the Downloads folder and paths synced by OneDrive or similar tools.
+</Steps>
+
+:::tip
+Use an SL-CustomObjects release with the same date as your MER release, or a newer one. The release notes say which MER version they need.
+:::
+
+## Open the project
+
+<Steps>
+1. In Unity Hub, go to **Projects**, click **Add** and choose **Add project from disk**.
+2. Select the unzipped folder, the one that contains `Assets`, `Packages` and `ProjectSettings`.
+3. Click the project to open it. The first start takes several minutes while Unity imports everything.
+4. In the **Project** window, open `Assets/Resources/Scenes/CustomObjects.unity`. Build your schematics in this scene.
+</Steps>
+
+<FileTree>
+- SL-CustomObjects
+  - Assets
+    - DONT TOUCH the exporter, don't change anything here
+    - Resources
+      - Blocks
+      - Scenes
+        - **CustomObjects.unity** open this scene
+  - Packages
+  - ProjectSettings
+</FileTree>
+
+:::caution
+Don't move, rename or edit anything in `Assets/DONT TOUCH`. The project stops compiling if you do. If that already happened, download the project again.
+:::
+
+## Choose where schematics are exported
+
+When you export, every schematic becomes a folder. By default the folders go to `MapEditorReborn_CompiledSchematics` on your desktop.
+
+<Steps>
+1. Open **SchematicManager → Settings** in the top menu.
+2. Click **Change output directory** and pick a folder.
+3. **Reset output directory** brings back the desktop default.
+</Steps>
+
+If you test on a server on the same computer, pick its schematics folder. Exported schematics then appear there right away:
+
+- Windows: `%AppData%\SCP Secret Laboratory\LabAPI\configs\MER\Schematics`
+- Linux: `~/.config/SCP Secret Laboratory/LabAPI/configs/MER/Schematics`
+
+The same window has two options:
+
+- **Open schematics directory after compiling** opens the folder after each export.
+- **Put compiled schematics directly into .zip archives** exports a `.zip` instead of a folder.
+
+## Check that it works
+
+<Steps>
+1. Right-click an empty spot in the **Hierarchy** window and choose **MER Blocks → Empty (Schematic)**. This creates the root of a new schematic. Its name becomes the schematic's name.
+2. Right-click the new object and add **MER Blocks → Primitives → Cube**.
+3. Press **F6**, or choose **SchematicManager → Compile all**.
+4. Open your output folder. It now contains a folder with the schematic's name and a `.json` file inside.
+</Steps>
+
+If the folder is there, SL-CustomObjects is ready. Copy the folder to `LabAPI/configs/MER/Schematics` on your server (unless you export there directly) and spawn it with the tool gun or `mp create`.

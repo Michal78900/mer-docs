@@ -1,0 +1,63 @@
+---
+// MER's config.yml settings, from src/data/generated/mer-config.json
+// (scripts/generate-mer-config.mjs). Descriptions are the [Description]
+// attributes in MER's Configs/Config.cs, so improve them there.
+import config from '@/data/generated/mer-config.json';
+
+interface Props {
+	/** `settings`: plain options. `events`: the actions-on-event lists. */
+	kind: 'settings' | 'events';
+	/** For `events`: when each list runs, by YAML key. */
+	when?: Record<string, string>;
+}
+
+const { kind, when = {} } = Astro.props;
+const isList = (type: string) => type.startsWith('List<');
+const rows = config.settings.filter((s) => (kind === 'events') === isList(s.type));
+---
+
+{
+	kind === 'settings' ? (
+		<table>
+			<thead>
+				<tr>
+					<th>Key</th>
+					<th>Default</th>
+					<th>Description</th>
+				</tr>
+			</thead>
+			<tbody>
+				{rows.map((s) => (
+					<tr>
+						<td>
+							<code>{s.key}</code>
+						</td>
+						<td>
+							<code>{s.default}</code>
+						</td>
+						<td>{s.text}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+	) : (
+		<table>
+			<thead>
+				<tr>
+					<th>Key</th>
+					<th>Runs when</th>
+				</tr>
+			</thead>
+			<tbody>
+				{rows.map((s) => (
+					<tr>
+						<td>
+							<code>{s.key}</code>
+						</td>
+						<td>{when[s.key] ?? '–'}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+	)
+}

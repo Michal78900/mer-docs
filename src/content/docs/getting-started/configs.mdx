@@ -1,0 +1,44 @@
+---
+title: Config and folders
+description: Where MER keeps its config, maps and schematics.
+sidebar:
+  order: 3
+---
+
+import { FileTree } from '@astrojs/starlight/components';
+
+## Plugin config
+
+The plugin settings are in `config.yml`, in a folder named after the server port.
+
+<FileTree>
+- SCP Secret Laboratory
+  - LabAPI
+    - configs
+      - 7777
+        - MER
+          - **config.yml**
+</FileTree>
+
+## Maps and schematics
+
+Maps and schematics are shared by every server on the machine. They live in `LabAPI/configs/MER`:
+
+- **Maps** holds the map files (`.yml`) saved with `mp save`.
+- **Schematics** holds one folder per schematic, exactly as exported from SL-CustomObjects.
+
+<FileTree>
+- SCP Secret Laboratory
+  - LabAPI
+    - configs
+      - MER
+        - **Maps**
+          - ExampleMap.yml
+        - **Schematics**
+          - ExampleSchematic
+            - ExampleSchematic.json
+</FileTree>
+
+:::note
+If you don't see these folders, restart the server after installing the plugin.
+:::

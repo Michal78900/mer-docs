@@ -1,0 +1,62 @@
+---
+title: Lights
+description: Add light sources to a schematic and choose which settings carry over to the game.
+sidebar:
+  order: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A light block becomes a light source toy in game. You set it up with Unity's normal **Light** component, and the exporter copies its settings.
+
+## Add a light
+
+<Steps>
+1. Select an object of your schematic in the **Hierarchy**.
+2. Right-click it and choose **MER Blocks → Lights**, then **Directional**, **Point**, **Spot** or **Area**.
+3. Select the new light and change its settings in the **Light** component.
+4. Export with **F6**.
+</Steps>
+
+{/* Screenshot: the MER Blocks → Lights submenu and the Light component of a Point light in the Inspector. */}
+
+:::caution[Only MER light blocks are exported]
+A light made with Unity's own **GameObject → Light** menu, or a **Light** component added to another block, is not exported. Always create lights from **MER Blocks → Lights**.
+:::
+
+## Settings that reach the game
+
+The exporter reads these values from the **Light** component, and MER applies them to the light in game:
+
+| Setting | Notes |
+|---|---|
+| Type | Directional, Point, Spot or Area. You can also change it on an existing light block. |
+| Color | Includes alpha. |
+| Intensity | |
+| Range | |
+| Spot angle and inner spot angle | Used by Spot lights. |
+| Shadow type | No shadows, hard or soft. |
+| Shadow strength | |
+| Shape | Unity's light shape value. |
+
+Any other **Light** setting is ignored. That includes **Use Color Temperature**: only **Color** is exported, so set the color you want directly.
+
+:::note
+Unity draws Area lights only in baked lighting, so the editor preview of an Area light may not match what you see in game. Area lights in game are untested.
+:::
+
+Lights exported by older versions of SL-CustomObjects have a single on/off shadow setting. MER still reads it: on means soft shadows.
+
+## Moving and animated lights
+
+MER doesn't attach an Animator to a light block. To move a light, put it under an Empty block and animate the Empty. See [Animations](/guides/animations/).
+
+If a light never moves, you can tick **Static** at the top of the Inspector. MER then spawns it as a static object, which is cheaper for the server. Leave **Static** off for lights that move or sit under something that moves.
+
+## If the lights are missing in game
+
+- Check that every light was created from **MER Blocks → Lights**.
+- Check that the light is not under a plain Unity object (made with **GameObject → Create Empty**). Blocks under such an object are not spawned. Use **MER Blocks → Empty (Schematic)** for helper objects instead.
+- Check that the light's object isn't tagged `EditorOnly`. The exporter skips those.
+
+For other problems see [Troubleshooting](/help/troubleshooting/).

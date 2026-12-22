@@ -1,0 +1,41 @@
+---
+// One table per object type in a map file, from
+// src/data/generated/mer-map-format.json (scripts/generate-mer-map-format.mjs).
+import data from '@/data/generated/mer-map-format.json';
+
+/** `ItemSpawnpoints` → `Item spawnpoints` */
+const label = (name: string) =>
+	name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^(\w)(.*)$/, (_, a, b) => a + b.toLowerCase());
+---
+
+{
+	data.sections.map((section) => (
+		<>
+			<h3 id={section.key}>
+				{label(section.name)} <code>{section.key}</code>
+			</h3>
+			<table>
+				<thead>
+					<tr>
+						<th>Key</th>
+						<th>Type</th>
+						<th>Default</th>
+					</tr>
+				</thead>
+				<tbody>
+					{section.properties.map((p) => (
+						<tr>
+							<td>
+								<code>{p.key}</code>
+							</td>
+							<td>
+								<code>{p.type}</code>
+							</td>
+							<td>{p.default === null ? '–' : <code>{p.default}</code>}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</>
+	))
+}

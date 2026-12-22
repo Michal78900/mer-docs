@@ -1,0 +1,79 @@
+---
+// Every MER Remote Admin command, from src/data/generated/mer-commands.json
+// (scripts/generate-mer-commands.mjs). Descriptions and usage lines come from
+// the command classes in MER, so improve them there.
+import data from '@/data/generated/mer-commands.json';
+
+interface Command {
+	name: string;
+	aliases: string[];
+	description: string;
+	permission: string | null;
+	usage: string[];
+	playerOnly: boolean;
+	subcommands?: Command[];
+}
+
+const prefix = 'mp';
+const commands: Command[] = data.commands;
+const rows = commands.flatMap((c) => [
+	{ ...c, full: `${prefix} ${c.name}`, isSub: false },
+	...(c.subcommands ?? []).map((s) => ({ ...s, full: `${prefix} ${c.name} ${s.name}`, isSub: true })),
+]);
+---
+
+<table class="commands">
+	<thead>
+		<tr>
+			<th>Command</th>
+			<th>Aliases</th>
+			<th>Permission</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		{
+			rows.map((c) => (
+				<tr class:list={{ sub: c.isSub }}>
+					<td>
+						<code>{c.full}</code>
+					</td>
+					<td>{c.aliases.length ? c.aliases.map((a, i) => [i > 0 && ', ', <code>{a}</code>]) : '–'}</td>
+					<td>
+						<code>{c.permission}</code>
+					</td>
+					<td>
+						{c.description}
+						{c.playerOnly && <span class="note"> In game only.</span>}
+						{c.usage.length > 0 && (
+							<span class="usage">
+								{c.usage.map((u) => (
+									<code>{u}</code>
+								))}
+							</span>
+						)}
+					</td>
+				</tr>
+			))
+		}
+	</tbody>
+</table>
+
+<style>
+	.commands td {
+		vertical-align: top;
+	}
+	.sub td:first-child {
+		padding-inline-start: 1.5rem;
+	}
+	.note {
+		color: var(--sl-color-gray-3);
+	}
+	.usage {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.25rem;
+		margin-top: 0.5rem;
+	}
+</style>

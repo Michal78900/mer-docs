@@ -1,0 +1,332 @@
+{
+	"BlockType": {
+		"description": "All available blocks for schematic object.",
+		"members": [
+			{
+				"name": "Empty",
+				"value": 0,
+				"description": "Represents an empty transform."
+			},
+			{
+				"name": "Primitive",
+				"value": 1,
+				"description": "Represents a primitive."
+			},
+			{
+				"name": "Light",
+				"value": 2,
+				"description": "Represents a light."
+			},
+			{
+				"name": "Pickup",
+				"value": 3,
+				"description": "Represents a pickup."
+			},
+			{
+				"name": "Workstation",
+				"value": 4,
+				"description": "Represents a workstation."
+			},
+			{
+				"name": "Schematic",
+				"value": 5,
+				"description": "Represents a sub-schematic."
+			},
+			{
+				"name": "Teleport",
+				"value": 6,
+				"description": "Represents a teleporter."
+			},
+			{
+				"name": "Locker",
+				"value": 7,
+				"description": "Represents a locker."
+			},
+			{
+				"name": "Text",
+				"value": 8,
+				"description": ""
+			},
+			{
+				"name": "Interactable",
+				"value": 9,
+				"description": ""
+			},
+			{
+				"name": "Waypoint",
+				"value": 10,
+				"description": ""
+			}
+		]
+	},
+	"CameraType": {
+		"description": "",
+		"members": [
+			{
+				"name": "Lcz",
+				"value": 0,
+				"description": ""
+			},
+			{
+				"name": "Hcz",
+				"value": 1,
+				"description": ""
+			},
+			{
+				"name": "Ez",
+				"value": 2,
+				"description": ""
+			},
+			{
+				"name": "EzArm",
+				"value": 3,
+				"description": ""
+			},
+			{
+				"name": "Sz",
+				"value": 4,
+				"description": ""
+			}
+		]
+	},
+	"DoorType": {
+		"description": "",
+		"members": [
+			{
+				"name": "Lcz",
+				"value": 0,
+				"description": ""
+			},
+			{
+				"name": "LightContainmentDoor",
+				"value": 0,
+				"description": ""
+			},
+			{
+				"name": "Hcz",
+				"value": 1,
+				"description": ""
+			},
+			{
+				"name": "HeavyContainmentDoor",
+				"value": 1,
+				"description": ""
+			},
+			{
+				"name": "Ez",
+				"value": 2,
+				"description": ""
+			},
+			{
+				"name": "EntranceDoor",
+				"value": 2,
+				"description": ""
+			},
+			{
+				"name": "Bulkdoor",
+				"value": 3,
+				"description": ""
+			},
+			{
+				"name": "HeavyBulkDoor",
+				"value": 3,
+				"description": ""
+			},
+			{
+				"name": "Gate",
+				"value": 4,
+				"description": ""
+			}
+		]
+	},
+	"LockerType": {
+		"description": "",
+		"members": [
+			{
+				"name": "None",
+				"value": -1,
+				"description": ""
+			},
+			{
+				"name": "PedestalScp500",
+				"value": 0,
+				"description": ""
+			},
+			{
+				"name": "LargeGun",
+				"value": 1,
+				"description": ""
+			},
+			{
+				"name": "RifleRack",
+				"value": 2,
+				"description": ""
+			},
+			{
+				"name": "Misc",
+				"value": 3,
+				"description": ""
+			},
+			{
+				"name": "Medkit",
+				"value": 4,
+				"description": ""
+			},
+			{
+				"name": "Adrenaline",
+				"value": 5,
+				"description": ""
+			},
+			{
+				"name": "PedestalScp018",
+				"value": 6,
+				"description": ""
+			},
+			{
+				"name": "PedestalScp207",
+				"value": 7,
+				"description": ""
+			},
+			{
+				"name": "PedestalScp244",
+				"value": 8,
+				"description": ""
+			},
+			{
+				"name": "PedestalScp268",
+				"value": 9,
+				"description": ""
+			},
+			{
+				"name": "PedestalScp1853",
+				"value": 10,
+				"description": ""
+			},
+			{
+				"name": "PedestalScp2176",
+				"value": 11,
+				"description": ""
+			},
+			{
+				"name": "PedestalScpScp1576",
+				"value": 12,
+				"description": ""
+			},
+			{
+				"name": "PedestalAntiScp207",
+				"value": 13,
+				"description": ""
+			},
+			{
+				"name": "PedestalScp1344",
+				"value": 14,
+				"description": ""
+			},
+			{
+				"name": "ExperimentalWeapon",
+				"value": 15,
+				"description": ""
+			}
+		]
+	},
+	"TargetType": {
+		"description": "",
+		"members": [
+			{
+				"name": "Sport",
+				"value": 0,
+				"description": ""
+			},
+			{
+				"name": "ClassD",
+				"value": 1,
+				"description": ""
+			},
+			{
+				"name": "Binary",
+				"value": 2,
+				"description": ""
+			}
+		]
+	},
+	"ToolGunObjectType": {
+		"description": "",
+		"members": [
+			{
+				"name": "Schematic",
+				"value": 0,
+				"description": ""
+			},
+			{
+				"name": "Primitive",
+				"value": 1,
+				"description": ""
+			},
+			{
+				"name": "Light",
+				"value": 2,
+				"description": ""
+			},
+			{
+				"name": "Door",
+				"value": 3,
+				"description": ""
+			},
+			{
+				"name": "Workstation",
+				"value": 4,
+				"description": ""
+			},
+			{
+				"name": "ItemSpawnpoint",
+				"value": 5,
+				"description": ""
+			},
+			{
+				"name": "PlayerSpawnpoint",
+				"value": 6,
+				"description": ""
+			},
+			{
+				"name": "Capybara",
+				"value": 7,
+				"description": ""
+			},
+			{
+				"name": "Text",
+				"value": 8,
+				"description": ""
+			},
+			{
+				"name": "Scp079Camera",
+				"value": 9,
+				"description": ""
+			},
+			{
+				"name": "ShootingTarget",
+				"value": 10,
+				"description": ""
+			},
+			{
+				"name": "Locker",
+				"value": 11,
+				"description": ""
+			},
+			{
+				"name": "Teleport",
+				"value": 12,
+				"description": ""
+			},
+			{
+				"name": "Interactable",
+				"value": 13,
+				"description": ""
+			},
+			{
+				"name": "Waypoint",
+				"value": 14,
+				"description": ""
+			}
+		]
+	}
+}
