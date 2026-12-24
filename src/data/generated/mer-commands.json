@@ -256,7 +256,8 @@
 			"permission": "mpr.create",
 			"usage": [
 				"mp create <object> <posX> <posY> <posZ>",
-				"mp create <object> optionally: <posX> <posY> <posZ>"
+				"mp create <object> optionally: <posX> <posY> <posZ>",
+				"mp create <schematicName>"
 			],
 			"isParent": false,
 			"playerOnly": false,
