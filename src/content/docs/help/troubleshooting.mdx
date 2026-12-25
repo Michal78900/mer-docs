@@ -120,6 +120,16 @@ Check these in order. See [Animations](/guides/animations/) for the full setup.
 
 **Fix:** add the item to both lists, or clear **Acceptable Items** to accept everything. See [Lockers](/guides/lockers/#chambers).
 
+### A door in the schematic doesn't spawn
+
+**Cause:** the server console shows `11 is not yet implemented. Object will be an empty GameObject instead.` Your MER is older than doors in schematics.
+
+**Fix:** update MER to the <a href={links.merReleases}>latest release</a>.
+
+**Cause:** the server console shows `Door "<block>" in schematic "<name>" has an unknown type (<number>). It will not be spawned.` The schematic uses a door that your MER doesn't know.
+
+**Fix:** update MER, or choose another **Door Type** and export the schematic again. See [Doors](/guides/doors/).
+
 ### Old schematics have no teleports
 
 **Cause:** schematics exported before teleports became blocks stored them in a separate `<name>-Teleports.json` file. MER doesn't read that file, so the schematic spawns without its teleports, with no warning.

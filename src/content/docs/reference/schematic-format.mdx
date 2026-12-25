@@ -57,6 +57,7 @@ Exporting (F6 in Unity) produces one folder per schematic. Copy the whole folder
 | Primitive | `PrimitiveType`, `Color` (RGBA hex, e.g. `FF0000FF`), `PrimitiveFlags` |
 | Pickup | `ItemType`, `Chance` and other item settings; a `Locked` key makes the pickup act as a button. The current exporter doesn't write `Locked`, see [Pickups as buttons](/guides/interactive-blocks/#pickups-as-buttons) |
 | Locker | `LockerType`, `Chance` and optional custom settings, see [Lockers](#lockers) |
+| Door | `DoorType`, `IsOpen`, `IsLocked`, `RequiredPermissions`, `RequireAll`, see [Doors](#doors) |
 | Teleport | `Id` (8-character ID), `Targets` (list of teleport IDs), `Cooldown` |
 
 Blocks that spawn an admin toy (primitives, lights, text and so on) can have `Static: true`. The object is then static on the network: cheaper for the server, but it can't move or animate.
@@ -90,6 +91,24 @@ The fields are explained in [Lockers](/guides/lockers/#change-the-items-and-perm
 :::caution
 SL-CustomObjects `2026.12.20` and older wrote `Chambers` as an object instead of a list. MER doesn't spawn such lockers and logs a warning. Export the schematic again with a current SL-CustomObjects.
 :::
+
+### Doors
+
+```json
+"Properties": {
+  "DoorType": 5,
+  "IsOpen": false,
+  "IsLocked": false,
+  "RequiredPermissions": 48,
+  "RequireAll": true,
+  "Static": false
+}
+```
+
+- `DoorType` is a number; see [DoorType values](/reference/enums/door-type/). MER doesn't spawn a door with an unknown number and logs a warning.
+- `RequiredPermissions` is a sum of the same flags as in [Lockers](#lockers). `0` lets everyone open the door.
+
+The fields are explained in [Doors](/guides/doors/).
 
 ### Teleports
 
