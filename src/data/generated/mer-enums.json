@@ -291,6 +291,21 @@
 				"name": "ExperimentalWeapon",
 				"value": 15,
 				"description": ""
+			},
+			{
+				"name": "PedestalScp1509",
+				"value": 16,
+				"description": ""
+			},
+			{
+				"name": "Pedestal",
+				"value": 17,
+				"description": ""
+			},
+			{
+				"name": "PedestalRounded",
+				"value": 18,
+				"description": ""
 			}
 		]
 	},

@@ -7,7 +7,7 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-Besides [primitives](/guides/colors-and-transparency/) and [lights](/guides/lights/), the **MER Blocks** menu has **Pickup**, **Workstation**, **Teleport**, **Text**, **Interactable** and **Waypoint**. Each block's settings are on its component in the Inspector. For the numbers behind each type, see [BlockType values](/reference/enums/block-type/).
+Besides [primitives](/guides/colors-and-transparency/) and [lights](/guides/lights/), the **MER Blocks** menu has **Pickup**, **Workstation**, **Lockers**, **Teleport**, **Text**, **Interactable** and **Waypoint**. Each block's settings are on its component in the Inspector. For the numbers behind each type, see [BlockType values](/reference/enums/block-type/).
 
 {/* Screenshot: the full MER Blocks right-click menu. */}
 
@@ -68,6 +68,10 @@ private void OnButtonInteracted(ButtonInteractedEventArgs ev)
 
 A weapon workstation. Its **Is Interactable** field controls whether players can use it. When it is off, the workstation is there but doesn't work.
 
+## Lockers
+
+Gun lockers, medkit cabinets, SCP pedestals and other item containers from the game. You can change their items, permissions and which doors are open from the start. See [Lockers](/guides/lockers/).
+
 ## Teleport
 
 A teleport moves players who walk into it to one of its targets. A target can be another teleport in the same schematic, in another schematic, or on a map. Set the targets and the cooldown on the teleport's component. See [Teleports](/guides/teleports/).
@@ -114,13 +118,12 @@ Other Rigidbody settings, such as drag, are not exported. The file is only writt
 
 ## Static objects
 
-Every block exports the **Static** checkbox at the top of the Inspector. For blocks that spawn an admin toy (primitives, lights, text, interactables, waypoints, teleports and empties), MER then marks the toy as static on the network. That is cheaper for the server, but the object can't move or animate in game. Pickups and workstations ignore **Static**.
+Every block exports the **Static** checkbox at the top of the Inspector. For blocks that spawn an admin toy (primitives, lights, text, interactables, waypoints, teleports and empties), MER then marks the toy as static on the network. That is cheaper for the server, but the object can't move or animate in game. Pickups, workstations and lockers ignore **Static**.
 
 Tick **Static** for walls, floors and other parts that never move. Leave it off for anything that is animated, has a Rigidbody, or sits under something that moves.
 
 ## Not supported yet
 
 - **Nested schematics.** A schematic inside another schematic is not exported correctly. Build one flat schematic, or spawn the parts as separate schematics on a map.
-- **Lockers.** There is no locker block in the **MER Blocks** menu. If a schematic contains a locker block anyway, MER spawns an empty object in its place and logs that the block type is not yet implemented.
 - **Doors and cameras.** There are no door or camera blocks. Place doors on a map instead; see [Your first map](/getting-started/first-map/).
 - **Custom items, attachments and number of uses** on schematic pickups, as described above.

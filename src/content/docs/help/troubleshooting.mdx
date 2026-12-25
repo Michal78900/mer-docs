@@ -106,6 +106,20 @@ Check these in order. See [Animations](/guides/animations/) for the full setup.
 5. **The animation doesn't loop.** It plays once right after the schematic spawns and then stops. Turn on **Loop Time** on the animation clip.
 6. **The schematic was exported from another Unity version.** Export it again from Unity {versions.unity}.
 
+### A locker in the schematic doesn't spawn
+
+**Cause:** the server console shows `Locker "<block>" in schematic "<name>" uses an old format. Export the schematic again with a newer version of SL-CustomObjects.` The schematic was exported with SL-CustomObjects `2026.12.20` or older, which saved lockers in a different format.
+
+**Fix:** open or [import](/guides/importing-schematics/) the schematic in a current SL-CustomObjects, set the items of its lockers again and export it.
+
+**Cause:** **Chance** on the locker is below 100, so it doesn't spawn every time.
+
+### A locker is empty
+
+**Cause:** none of the items in **Loot** can appear in the chamber, or their **Remaining Uses** ran out. A chamber only gets items that are both in **Loot** and in its **Acceptable Items**.
+
+**Fix:** add the item to both lists, or clear **Acceptable Items** to accept everything. See [Lockers](/guides/lockers/#chambers).
+
 ### Old schematics have no teleports
 
 **Cause:** schematics exported before teleports became blocks stored them in a separate `<name>-Teleports.json` file. MER doesn't read that file, so the schematic spawns without its teleports, with no warning.

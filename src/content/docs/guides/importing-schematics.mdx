@@ -2,7 +2,7 @@
 title: Importing schematics
 description: Load an exported schematic back into Unity to edit it.
 sidebar:
-  order: 5
+  order: 6
 ---
 
 import { Steps, FileTree } from '@astrojs/starlight/components';
@@ -48,7 +48,7 @@ If they don't match, the Console shows "No json file found in the schematic dire
 
 - The hierarchy, names, positions, rotations and scales of all blocks.
 - The **Static** checkbox of every block.
-- Block settings: primitive shape, color, **Visible** and **Collidable**; light settings; pickup fields; workstation, text, interactable and waypoint settings.
+- Block settings: primitive shape, color, **Visible** and **Collidable**; light settings; pickup fields; [locker](/guides/lockers/) items, chambers and permissions; workstation, text, interactable and waypoint settings.
 - Teleports with their IDs, targets and cooldowns. Targets inside the same schematic are linked to the teleport objects again. Targets outside it, such as map teleports, stay as plain IDs.
 - With **Folder** only: Animators with their controllers, and Rigidbody components.
 
@@ -60,7 +60,7 @@ An imported Animator gets its controller from the AssetBundle in the folder, not
 
 ## Limitations
 
-- **Lockers.** Importing a schematic that contains a locker block fails with an error. The import stops halfway and can leave a partly built schematic and an object called `SchematicBuilder` in the scene. Delete both.
+- **Old lockers.** Lockers exported with SL-CustomObjects `2026.12.20` or older are imported with the default items and permissions of their type, and the Console shows a warning. Set their items again before you export.
 - **Nested schematics** are not exported correctly, so they can't be restored by importing either. See [Not supported yet](/guides/interactive-blocks/#not-supported-yet).
 - **Old teleports.** Schematics from SL-CustomObjects `20240608` or older keep teleports in a separate `<name>-Teleports.json`. The importer doesn't read that file, so those teleports are missing. Add them again as Teleport blocks.
 - **New object IDs.** When you export the imported schematic again, its blocks get new `ObjectId` values. Teleport IDs stay the same.
