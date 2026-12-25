@@ -715,6 +715,18 @@
 					"default": "[]"
 				},
 				{
+					"name": "MinChambersToFill",
+					"key": "min_chambers_to_fill",
+					"type": "int",
+					"default": "-1"
+				},
+				{
+					"name": "MaxChambersToFill",
+					"key": "max_chambers_to_fill",
+					"type": "int",
+					"default": "-1"
+				},
+				{
 					"name": "Position",
 					"key": "position",
 					"type": "Vector3",

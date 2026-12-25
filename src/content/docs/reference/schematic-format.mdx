@@ -56,9 +56,40 @@ Exporting (F6 in Unity) produces one folder per schematic. Copy the whole folder
 |---|---|
 | Primitive | `PrimitiveType`, `Color` (RGBA hex, e.g. `FF0000FF`), `PrimitiveFlags` |
 | Pickup | `ItemType`, `Chance` and other item settings; a `Locked` key makes the pickup act as a button. The current exporter doesn't write `Locked`, see [Pickups as buttons](/guides/interactive-blocks/#pickups-as-buttons) |
+| Locker | `LockerType`, `Chance` and optional custom settings, see [Lockers](#lockers) |
 | Teleport | `Id` (8-character ID), `Targets` (list of teleport IDs), `Cooldown` |
 
 Blocks that spawn an admin toy (primitives, lights, text and so on) can have `Static: true`. The object is then static on the network: cheaper for the server, but it can't move or animate.
+
+### Lockers
+
+```json
+"Properties": {
+  "LockerType": 0,
+  "Chance": 100.0,
+  "Loot": [
+    { "TargetItem": 14, "RemainingUses": 1, "MinPerChamber": 1, "MaxPerChamber": 1, "ProbabilityPoints": 0 }
+  ],
+  "Chambers": [
+    { "AcceptableItems": [], "RequiredPermissions": 33, "IsOpen": false }
+  ],
+  "MinChambersToFill": 0,
+  "MaxChambersToFill": 0,
+  "Static": false
+}
+```
+
+- `LockerType` is a number; see [LockerType values](/reference/enums/locker-type/).
+- Without `Chambers`, the locker keeps the items and permissions it has in the game. SL-CustomObjects writes `Loot`, `Chambers` and the two `ChambersToFill` keys only when **Custom Settings** is on.
+- `Chambers` are in the order from [Locker types](/guides/lockers/#locker-types).
+- `RequiredPermissions` is a sum of flags: `1` Checkpoints, `2` ExitGates, `4` Intercom, `8` AlphaWarhead, `16`, `32`, `64` ContainmentLevelOne to Three, `128`, `256`, `512` ArmoryLevelOne to Three, `1024` ScpOverride.
+- `MinChambersToFill` set to `0` fills all chambers.
+
+The fields are explained in [Lockers](/guides/lockers/#change-the-items-and-permissions).
+
+:::caution
+SL-CustomObjects `2026.12.20` and older wrote `Chambers` as an object instead of a list. MER doesn't spawn such lockers and logs a warning. Export the schematic again with a current SL-CustomObjects.
+:::
 
 ### Teleports
 

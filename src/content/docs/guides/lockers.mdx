@@ -1,0 +1,136 @@
+---
+title: Lockers
+description: Add lockers and SCP pedestals to a schematic or a map, and choose their items, permissions and open doors.
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import { links } from '@/data/versions';
+
+Lockers are the game's own item containers: gun lockers, medkit cabinets, SCP pedestals and so on. You can build them into a schematic in SL-CustomObjects or place them on a map. Both use the same settings.
+
+## Add a locker to a schematic
+
+<Steps>
+1. Right-click the schematic's root, or an **Empty** block inside it, and choose a locker from **MER Blocks → Lockers**.
+2. Move and rotate it like any other block. The model in the Scene view stands where the locker will stand in game.
+3. For a pedestal, choose which one you want in **Pedestal Type**.
+4. Export the schematic (F6) and copy it to the server.
+</Steps>
+
+{/* Screenshot: the MER Blocks → Lockers menu and a pedestal selected in the Scene view. */}
+
+Without any other changes, the locker has the same items and permissions as in the game.
+
+**Chance** is the chance in percent that the locker spawns at all.
+
+## Locker types
+
+| Menu item | Chambers, in order |
+|---|---|
+| **Pedestal** | Item |
+| **Large Gun Locker** | 5 large doors, 4 small doors, drawer |
+| **Rifle Rack** | Rifle, 4 ammo slots, 2 grenade slots |
+| **Misc Locker** | 2 doors, 4 shelves |
+| **Experimental Weapon Locker** | Weapon |
+| **Medkit Cabinet** | Medkit, adrenaline, painkillers |
+| **Adrenaline Cabinet** | Medkit, adrenaline, painkillers |
+
+A chamber is one place in the locker that holds items. All values are listed under [LockerType values](/reference/enums/locker-type/).
+
+Every **Pedestal Type** uses the same model in Unity. In game some of them look slightly different, for example the ones with a holder for a round item. The two **Empty** types have no item of their own.
+
+## Change the items and permissions
+
+Turn on **Custom Settings** on the locker's component. The fields below appear, filled in with the values from the game. **Reset to default settings** brings those values back.
+
+### Loot
+
+**Loot** is the list of items the whole locker can contain. Every chamber that gets filled picks one entry from it.
+
+| Field | Meaning |
+|---|---|
+| **Target Item** | The item to spawn. `None` leaves the chamber empty when it is picked. |
+| **Remaining Uses** | How many chambers can get this item. With `0` it never appears. |
+| **Min Per Chamber**, **Max Per Chamber** | How many of the item appear in one chamber. |
+| **Probability Points** | The higher the number, the more often the item is picked. |
+
+An item with `0` probability points can still be picked, because the game adds one to every item's points. An item with `1` point is picked twice as often as an item with `0`. To turn an item off, set **Remaining Uses** to `0` or remove it from the list.
+
+### Chambers
+
+Every chamber has its own settings:
+
+| Field | Meaning |
+|---|---|
+| **Acceptable Items** | Which items from **Loot** can appear here. An empty list accepts all of them. |
+| **Required Permissions** | The keycard permissions needed to open the chamber. The player needs all of the selected ones. |
+| **Is Open** | Whether the chamber is open from the start. |
+
+An item appears only if it is in **Loot** and the chamber accepts it. When you add a new item to **Loot**, check that **Acceptable Items** of at least one chamber is empty or contains that item. The Inspector tells you when a chamber will always be empty.
+
+### Fill only some chambers
+
+Lockers with more than one chamber have **Fill All Chambers**. Turn it off to fill only some random chambers, and set **Min Chambers To Fill** and **Max Chambers To Fill**. The misc locker does this by default: it fills 2 to 5 of its 6 chambers.
+
+### Example: a pedestal with a medkit
+
+A pedestal can hold any item, not only SCPs.
+
+<Steps>
+1. Add **MER Blocks → Lockers → Pedestal** and turn on **Custom Settings**.
+2. In **Loot**, set **Target Item** to `Medkit`.
+3. Set **Required Permissions** to `None` if everyone should be able to open it.
+4. Export the schematic.
+</Steps>
+
+## Moving and scaling lockers
+
+- **Scale:** the locker gets the scale of its block. Items inside keep their normal size, so a small locker may not fit them.
+- **Moving:** a locker doesn't move smoothly. When the schematic or an [animation](/guides/animations/) moves it, it stays where it was and jumps to the new place about half a second after the movement ends. Don't put lockers on parts that move all the time.
+- **Static:** this checkbox changes nothing for lockers.
+
+When the schematic is destroyed, its lockers and the items still in them disappear too.
+
+:::note[Other guns in the rifle rack]
+The rifle rack is made for the E-11. A different gun, such as the Logicer, can slide out of place inside the rack, because the game's physics move it.
+:::
+
+## Lockers on a map
+
+Place a locker with the tool gun or `mp create Locker`, and select its type with `mp modify LockerType <type>`. Changing the type also loads the default items and permissions of the new type, so choose the type first.
+
+It is easiest to edit the items and chambers in the map file. Save the map, then open it in a text editor:
+
+```yaml title="MyMap.yml"
+lockers:
+  4f1c2a9e:
+    locker_type: PedestalScp500
+    loot:
+    - target_item: Medkit
+      remaining_uses: 1
+      max_per_chamber: 1
+      probability_points: 0
+      min_per_chamber: 1
+    chambers:
+    - acceptable_items: []
+      is_open: false
+      required_permissions: Checkpoints, ContainmentLevelTwo
+    min_chambers_to_fill: 0
+    max_chambers_to_fill: 0
+    # ... position, rotation, scale, room, index
+```
+
+- The fields mean the same as in Unity. `chambers` are in the order from [Locker types](#locker-types).
+- `min_chambers_to_fill: 0` fills all chambers. `-1` in either key loads the default value of that locker type.
+- Keep `acceptable_items` in every chamber. Write `[]` to accept all items.
+- Editing `locker_type` in the file does not change the items. Only `mp modify` does that.
+
+See [Map file format](/reference/map-format/#object-types) for all keys.
+
+## Lockers from older schematics
+
+SL-CustomObjects `2026.12.20` and older saved lockers in a different format, which MER does not read. The locker is not spawned, and the server console shows a warning.
+
+To fix such a schematic, get the <a href={links.slcoReleases}>latest SL-CustomObjects</a>, bring the schematic into it (see [Importing schematics](/guides/importing-schematics/)), set the items and permissions again and export it.
