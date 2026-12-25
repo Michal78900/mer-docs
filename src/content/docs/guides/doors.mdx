@@ -1,0 +1,85 @@
+---
+title: Doors
+description: Add doors, gates and checkpoints to a schematic or a map, and choose their state, lock and permissions.
+sidebar:
+  order: 6
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Doors are the game's own working doors, gates and checkpoints. You can build them into a schematic in SL-CustomObjects or place them on a map. Both use the same settings.
+
+## Add a door to a schematic
+
+<Steps>
+1. Right-click the schematic's root, or an **Empty** block inside it, and choose a door from **MER Blocks → Doors**.
+2. Move and rotate it like any other block. The model in the Scene view stands where the door will stand in game.
+3. Set the fields below on the door's component.
+4. Export the schematic (F6) and copy it to the server.
+</Steps>
+
+{/* Screenshot: the MER Blocks → Doors menu and a door selected in the Scene view. */}
+
+| Field | Meaning |
+|---|---|
+| **Door Type** | Which door from the game to use. You can change it at any time, and the model changes with it. |
+| **Is Open** | Whether the door is open from the start. In the Scene view, an open door shows only its frame and a blue outline. |
+| **Is Locked** | Whether the door is locked. Players can't open or close a locked door. In the Scene view, it has a red outline. |
+| **Required Permissions** | The keycard permissions needed to open the door. `None` lets everyone open it. |
+| **Require All** | On: the player needs all of the selected permissions. Off: any one of them is enough. Shown only when some permissions are selected. |
+
+You can select several doors and change them together.
+
+## Door types
+
+| Menu item | Notes |
+|---|---|
+| **LCZ Door**, **HCZ Door**, **EZ Door**, **Prison Door** | Normal doors with buttons. |
+| **LCZ Keycard Door**, **EZ Keycard Door** | The same doors with card readers. |
+| **HCZ Bulk Door** | Wide door with a concrete arch around it. |
+| **Gate**, **Keycard Gate** | Large gates without a frame. **Gate** has no buttons: players use the gate itself to open it. |
+| **Checkpoint**, **Checkpoint Gate** | Close by themselves, see [Checkpoints](#checkpoints). **Checkpoint Gate** is two doors next to each other. They stand to the side of the block's center. |
+| **Surface Exterior Door**, **Surface Exterior Double Door**, **Surface Interior Door** | Doors from the Surface zone. |
+| **Yellow Garage Door**, **White Garage Door**, **Tall White Garage Door** | Their rails need space behind the door, or above it for the tall one. |
+| **SCP-914 Door** | Players can't open it. Use **Is Open** to choose its state. |
+
+All values are listed under [DoorType values](/reference/enums/door-type/).
+
+## Permissions
+
+The door type and the permissions are separate settings:
+
+- A door with card readers and **Required Permissions** set to `None` opens for everyone, without a card.
+- A door with buttons can need permissions too.
+- The card reader always shows the default level from the game, not the permissions you set.
+
+## Checkpoints
+
+A checkpoint closes by itself some time after it opens, also when **Is Open** is on. To keep it open, turn on both **Is Open** and **Is Locked**.
+
+## Moving and scaling doors
+
+- **Scale:** the door gets the scale of its block.
+- **Moving:** a door doesn't move smoothly. When the schematic or an [animation](/guides/animations/) moves it, it stays where it was and jumps to the new place about half a second after the movement ends. Don't put doors on parts that move all the time.
+- **Static:** this checkbox changes nothing for doors.
+
+When the schematic is destroyed, its doors disappear too.
+
+## Doors on a map
+
+Place a door with the tool gun or `mp create Door`, and select its type with `mp modify DoorType <type>`. The other settings have the same names as in Unity, without spaces, for example `mp modify IsLocked true`.
+
+In a saved map file, a door looks like this:
+
+```yaml title="MyMap.yml"
+doors:
+  7b0d3f5a:
+    door_type: LczKeycard
+    is_open: false
+    is_locked: false
+    required_permissions: ContainmentLevelOne, ContainmentLevelTwo
+    require_all: true
+    # ... position, rotation, scale, room, index
+```
+
+See [Map file format](/reference/map-format/#object-types) for all keys.
