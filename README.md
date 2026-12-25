@@ -24,3 +24,7 @@ npm run check    # type-checks pages and config
 ## Deployment
 
 Every push to `main` is built and published to GitHub Pages by `.github/workflows/deploy.yml`.
+
+## License
+
+The documentation and the code of the site are available under the [MIT License](LICENSE).
