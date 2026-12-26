@@ -15,15 +15,19 @@ Besides [primitives](/guides/colors-and-transparency/) and [lights](/guides/ligh
 
 A pickup spawns an item lying in the schematic.
 
-| Inspector field | Used by MER |
+| Inspector field | What it does |
 |---|---|
-| **Item Type** | Yes. The item to spawn. |
-| **Chance** | Yes. The chance in percent that the pickup spawns at all. |
-| **Custom Item** | No. |
-| **Attachments Code** | No. |
-| **Number Of Uses** | No. |
+| **Item Type** | The item to spawn. |
+| **Attachments Code** | The attachments of a firearm. `-1` picks random attachments every time the schematic spawns. Other items ignore it. |
+| **Chance** | The chance in percent that the pickup spawns at all. |
+| **Number Of Uses** | How many times players can take the item before the pickup disappears. `-1` means no limit. |
+| **Custom Item** | Not used by MER. |
 
-The exporter writes all five, but MER currently reads only **Item Type** and **Chance** for pickups in schematics.
+Firearms spawn with a full magazine.
+
+To get an attachments code, hold the firearm with the attachments you want in game and use the `forceatt` command in the Remote Admin console.
+
+With more than one use, every player who takes the item gets a new copy and the pickup stays in place. A firearm keeps the same attachments and a full magazine each time.
 
 ### Pickups as buttons
 
@@ -43,7 +47,7 @@ The Pickup component has no setting for this yet. You add a `Locked` key to the 
 }
 ```
 
-In this example the item is a medkit (`ItemType` 14). MER only checks that `Locked` exists, so the value doesn't matter. Exporting the schematic again overwrites the JSON, so add the key again after each export.
+In this example the item is a medkit (`ItemType` 14). MER only checks that `Locked` exists, so the value doesn't matter. **Number Of Uses** has no effect on a button. Exporting the schematic again overwrites the JSON, so add the key again after each export.
 
 A plugin handles the event like this:
 
@@ -130,4 +134,4 @@ Tick **Static** for walls, floors and other parts that never move. Leave it off 
 
 - **Nested schematics.** A schematic inside another schematic is not exported correctly. Build one flat schematic, or spawn the parts as separate schematics on a map.
 - **Cameras.** There is no camera block. Place cameras on a map instead; see [Your first map](/getting-started/first-map/).
-- **Custom items, attachments and number of uses** on schematic pickups, as described above.
+- **Custom items.** MER ignores the **Custom Item** field of a pickup.
