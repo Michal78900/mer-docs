@@ -68,6 +68,20 @@ private void OnButtonInteracted(ButtonInteractedEventArgs ev)
 
 `ev.Button` is the pickup, `ev.Player` the player who pressed it and `ev.Schematic` the schematic it belongs to.
 
+If several plugins handle the same MER event, LabAPI's `[EventPriority]` attribute sets the order. Handlers with a higher priority run first, and the default is `Medium`:
+
+```csharp
+using LabApi.Events.Attributes;
+using LabApi.Loader.Features.Plugins.Enums;
+
+[EventPriority(LoadPriority.High)]
+private void OnButtonInteracted(ButtonInteractedEventArgs ev)
+```
+
+:::caution[Recompile older plugins]
+A plugin that uses MER events and was built against MER `2026.12.26.1` or older fails with a `MissingMethodException` on newer versions. Build it again with the new `MER.dll`. Code that subscribes with `+=` and `-=` doesn't need changes.
+:::
+
 ## Workstation
 
 A weapon workstation. Its **Is Interactable** field controls whether players can use it. When it is off, the workstation is there but doesn't work.
