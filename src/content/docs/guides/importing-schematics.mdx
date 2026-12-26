@@ -54,13 +54,20 @@ If they don't match, the Console shows "No json file found in the schematic dire
 
 Schematics exported by older versions of SL-CustomObjects import too. Primitives without the newer visibility and collision settings, and lights with the older on/off shadow setting, are converted the same way MER converts them.
 
-:::note[Animator controllers come from the bundle]
-An imported Animator gets its controller from the AssetBundle in the folder, not from an asset in your project. To change the animation itself, you need the original controller and clips.
-:::
+### Animations
+
+The exported schematic also carries the original Animator controllers and animation clips. The importer saves them in `Assets/ImportedAnimations/<schematic>/<controller>/`, where you can edit them like any other animation.
+
+Files you already have are never overwritten:
+
+- If your project has the same controller and clips, the importer uses them and adds nothing.
+- If your versions are different, the importer saves the ones from the schematic as a separate copy.
 
 ## Limitations
 
 - **Old lockers.** Lockers exported with SL-CustomObjects `2026.12.20` or older are imported with the default items and permissions of their type, and the Console shows a warning. Set their items again before you export.
+- **Old animations.** Schematics exported with SL-CustomObjects `2026.12.25.2` or older don't carry the original files, so the importer rebuilds the clips and controllers from the exported animation. Blend trees, animation events, synced layers and avatar masks are lost. Every import of such a schematic adds a new copy of its animations to your project, until you export it again.
+- **Clips from model files.** Controllers that use animation clips from a model, such as an `.fbx`, are rebuilt the same way. The Console shows a warning about them when you export.
 - **Nested schematics** are not exported correctly, so they can't be restored by importing either. See [Not supported yet](/guides/interactive-blocks/#not-supported-yet).
 - **Old teleports.** Schematics from SL-CustomObjects `20240608` or older keep teleports in a separate `<name>-Teleports.json`. The importer doesn't read that file, so those teleports are missing. Add them again as Teleport blocks.
 - **New object IDs.** When you export the imported schematic again, its blocks get new `ObjectId` values. Teleport IDs stay the same.

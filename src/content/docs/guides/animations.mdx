@@ -73,6 +73,8 @@ The exporter writes one AssetBundle for each Animator controller. The file has n
 
 Copy the whole folder to the server, including the bundle files. If a bundle is missing, MER logs a warning that the block should have the animator attached but the file does not exist, and spawns the schematic without that animation.
 
+The bundle also contains the original controller and clips, so anyone who [imports the schematic](/guides/importing-schematics/#animations) can edit its animations.
+
 :::tip
 Give each controller in a schematic its own name. Two different controllers with the same name write to the same file, so one of them is lost.
 :::
