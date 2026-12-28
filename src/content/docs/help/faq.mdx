@@ -22,7 +22,7 @@ Every command checks a permission named `mpr.<command>`, for example `mpr.save` 
 
 ### Where do schematics and maps go?
 
-- Schematics: `LabAPI/configs/MER/Schematics/<name>/`, one folder per schematic, copied whole from the export.
+- Schematics: `LabAPI/configs/MER/Schematics/<name>/`, one folder per schematic, copied whole from the export. A `.zip` file works too, MER unpacks it.
 - Maps: `LabAPI/configs/MER/Maps/<name>.yml`.
 
 The plugin's `config.yml` is elsewhere, in `LabAPI/configs/<port>/MER/`. See [Config and folders](/getting-started/configs/).
@@ -63,7 +63,7 @@ On Arch-based Linux the editor may not start or may hang. See [Unity on Linux](/
 
 ### How do I update SL-CustomObjects?
 
-Download the new release into a new folder and open it as a new project. Keep the old project until you've moved your work. To bring a schematic across, import its exported folder with **SchematicManager → Import Schematic**. See [Importing schematics](/guides/importing-schematics/).
+Download the new release into a new folder and open it as a new project. Keep the old project until you've moved your work. To bring a schematic across, import its exported folder with **SchematicManager → Import Schematic → Choose from list**. See [Importing schematics](/guides/importing-schematics/).
 
 ### What is the root object?
 

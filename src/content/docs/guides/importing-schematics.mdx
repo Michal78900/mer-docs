@@ -2,30 +2,32 @@
 title: Importing schematics
 description: Load an exported schematic back into Unity to edit it.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 import { Steps, FileTree } from '@astrojs/starlight/components';
 
 SL-CustomObjects can rebuild a schematic in the scene from its exported files. Use this to edit a schematic when you no longer have the Unity scene it was built in, or to edit one made by someone else.
 
-There are two ways to import, both under **SchematicManager → Import Schematic**:
-
-| Menu item | You pick | What is restored |
-|---|---|---|
-| **Folder** | The schematic folder | Blocks, animations and rigidbodies |
-| **JSON** | Only the `<name>.json` file | Blocks only |
-
-Use **Folder** whenever you have the whole folder.
-
-## Import a schematic folder
+## Choose a schematic from the list
 
 <Steps>
-1. If the schematic is a `.zip`, unzip it first. The importer can't read `.zip` files.
-2. Open **SchematicManager → Import Schematic → Folder**. The dialog starts in your output folder (see [Choose where schematics are exported](/getting-started/unity-setup/#choose-where-schematics-are-exported)).
-3. Select the schematic folder and confirm.
-4. The schematic appears in the **Hierarchy** with its root at the world origin. The **Console** shows how long the import took.
+1. Open **SchematicManager → Import Schematic → Choose from list**. The list shows the schematics in your output folder (see [Choose where schematics are exported](/getting-started/unity-setup/#choose-where-schematics-are-exported)), both folders and `.zip` files.
+2. Double-click a schematic, or select it and click **Import** below the list. Type in the search field to find it faster, or click a column header to sort.
+3. The schematic appears in the **Hierarchy** with its root at the world origin. The **Console** shows how long the import took.
 </Steps>
+
+{/* Screenshot: the Import tab with the path field and the list. */}
+
+If you entered your server's SFTP details in Settings, you can switch the list to **Server** and import straight from there. See [Schematics on a remote server](/guides/schematics-on-a-server/#import-from-the-server).
+
+## Import from another place
+
+For a schematic that isn't in your output folder, use the field above the list. Paste the path to one of these and click **Import**, or drop the file or folder on the window:
+
+- **The schematic folder.** Everything is imported.
+- **A `.zip` file.** You don't need to unzip it. If it has several schematics, all of them are imported.
+- **The `.json` file.** Everything is imported if the file is still in its schematic folder. A `.json` file on its own has only the blocks, because animations and rigidbodies are in the other files.
 
 The folder name must match the JSON file name inside it:
 
@@ -36,13 +38,9 @@ The folder name must match the JSON file name inside it:
   - MyAnimatorController
 </FileTree>
 
-If they don't match, the Console shows "No json file found in the schematic directory!" and nothing is imported.
+If they don't match, the Console shows `No json file found in the schematic directory!` and nothing is imported.
 
-{/* Screenshot: the SchematicManager → Import Schematic menu with JSON and Folder. */}
-
-## Import only the JSON
-
-**SchematicManager → Import Schematic → JSON** opens a file dialog for a single `.json` file. The schematic gets the file's name. Animators and rigidbodies are not restored, because they live in other files of the folder.
+**SchematicManager → Import Schematic** also has **Folder** and **JSON**, which open a normal file dialog. **JSON** always imports only the blocks.
 
 ## What is restored
 
@@ -50,7 +48,7 @@ If they don't match, the Console shows "No json file found in the schematic dire
 - The **Static** checkbox of every block.
 - Block settings: primitive shape, color, **Visible** and **Collidable**; light settings; pickup fields; [locker](/guides/lockers/) items, chambers and permissions; [door](/guides/doors/) type, state and permissions; workstation, text, interactable and waypoint settings.
 - Teleports with their IDs, targets and cooldowns. Targets inside the same schematic are linked to the teleport objects again. Targets outside it, such as map teleports, stay as plain IDs.
-- With **Folder** only: Animators with their controllers, and Rigidbody components.
+- Animators with their controllers, and Rigidbody components, unless you import only the `.json` file.
 
 Schematics exported by older versions of SL-CustomObjects import too. Primitives without the newer visibility and collision settings, and lights with the older on/off shadow setting, are converted the same way MER converts them.
 

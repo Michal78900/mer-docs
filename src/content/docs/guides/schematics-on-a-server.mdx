@@ -1,0 +1,79 @@
+---
+title: Schematics on a remote server
+description: Upload schematics from Unity to your server with SFTP, import them back, or copy them as .zip files.
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+If your server runs on another computer or at a hosting company, SL-CustomObjects can send schematics to it straight from Unity. It connects with SFTP, the same way as programs like FileZilla. Plain FTP is not supported.
+
+If you can't use SFTP, [copy the files yourself](#copy-the-files-yourself).
+
+## Connect to the server
+
+You need the SFTP address, port, username and password. Hosting companies show them in the server's panel, usually near the file manager.
+
+<Steps>
+1. Open **SchematicManager → Settings** and find **Server (SFTP)**.
+2. Enter the **Address**, **Port** and **Username**. You can paste a whole link such as `sftp://user@example.com:2022` into **Address**, and the other two fields fill in.
+3. Enter the **Password**, or choose a [private key](#log-in-with-a-key).
+4. Leave **Directory** empty. SL-CustomObjects looks for `MER/Schematics` in the usual places.
+5. Click **Test connection**.
+6. On the first connection, Unity shows the server's fingerprint. If your hosting panel shows one too, compare them. Click **Trust and connect**.
+</Steps>
+
+When it works, a message shows the folder it found, and **Directory** is filled in. If the folder isn't found, start the server with MER installed at least once, because MER creates it. If it is in an unusual place, enter its path yourself.
+
+{/* Screenshot: the Server (SFTP) section in the Settings tab. */}
+
+:::note[What is saved]
+The password is never saved. Unity forgets it when you close it, so enter it again next time. The other fields are saved on your computer, outside the project, so they aren't shared when you send the project to someone.
+:::
+
+### Log in with a key
+
+Click **Browse** next to **Private key** and select your key file. The password field changes to **Key password**; leave it empty if the key has none.
+
+- Use an Ed25519 or RSA key. ECDSA keys are not supported.
+- Select the private key, not the `.pub` file.
+- Export PuTTY keys (`.ppk`) to the OpenSSH format first, with PuTTYgen.
+
+Only the path to the key is saved.
+
+## Upload schematics
+
+<Steps>
+1. Open **SchematicManager → Export** and check the schematics you want to send.
+2. Click **Export and upload to the server**. The button appears after you enter the address and the username in Settings.
+3. In game, spawn the schematic, or reload the map that uses it with `mp load <map>`. You don't need to restart the server.
+</Steps>
+
+A schematic with the same name on the server is replaced, but only after all the new files are sent. If you cancel or lose the connection, the old version stays.
+
+F6 only exports. It never uploads anything.
+
+## Import from the server
+
+<Steps>
+1. Open **SchematicManager → Import Schematic → Choose from list**.
+2. Click **Server** above the list. The list shows the schematics on the server.
+3. Double-click a schematic. It is downloaded and appears in the open scene.
+</Steps>
+
+The files on the server don't change. See [Importing schematics](/guides/importing-schematics/) for what is restored.
+
+## Copy the files yourself
+
+Copy the exported folder to `LabAPI/configs/MER/Schematics` on the server, with any program or the file manager in your hosting panel.
+
+You can also put a `.zip` file there, which is easier if the panel only uploads single files. To export a `.zip`, turn on **Put compiled schematics directly into .zip archives** in **SchematicManager → Settings**.
+
+MER unpacks the `.zip` when the server starts, when you run `mp list` and when a schematic is spawned. After that:
+
+- The schematic is in its own folder and the `.zip` is deleted.
+- A folder with the same name is replaced if the `.zip` is newer. If the folder is newer, MER leaves both and shows a warning in the server console.
+- The schematic gets the name of its `.json` file, even if the `.zip` has another name.
+
+If a `.zip` isn't unpacked, see [Troubleshooting](/help/troubleshooting/#a-zip-file-isnt-unpacked).

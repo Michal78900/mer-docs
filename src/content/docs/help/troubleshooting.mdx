@@ -29,9 +29,17 @@ If the editor doesn't start, or hangs on "Importing" or "Loading Initial Domain"
 
 ### F6 exports nothing
 
-**Cause:** no object in the scene has the `Schematic` component. F6 (**SchematicManager → Compile all**) exports every active object with that component and nothing else.
+**Cause:** the Console shows `Nothing was exported, because there are no active schematics in the scene.` F6 (**SchematicManager → Compile all**) exports only active objects with the `Schematic` component.
 
 **Fix:** create the root with **MER Blocks → Empty (Schematic)** and put your blocks under it. Make sure the root is active (its checkbox in the inspector is ticked).
+
+**Cause:** the Console shows `Nothing was exported, because all schematics are unchecked.`
+
+**Fix:** open **SchematicManager → Export** and check the schematics you want to export.
+
+**Cause:** the Console shows `<name> was not exported!` with the reason.
+
+**Fix:** open **SchematicManager → Export** and click the problem to select the object. See [Problems found before the export](/guides/exporting-schematics/#problems-found-before-the-export).
 
 **Cause:** you're looking in the wrong folder.
 
@@ -41,7 +49,17 @@ If the editor doesn't start, or hangs on "Importing" or "Loading Initial Domain"
 
 - `Schematic name cannot contain spaces!`: the exporter removed the spaces from the root's name. Check the new name; it is also the schematic's name in game.
 - `Do not change the scale of the root object!`: the exporter set the root's scale back to 1. Scale a child object instead.
-- `Teleports <A> and <B> have the same Id (<id>). Use "Regenerate Id" on one of them.`: two teleports in the schematic share an ID, usually because one was duplicated. Right-click the `TeleportComponent` header of one of them and choose **Regenerate Id**.
+- `<name> was not exported! 2 teleports have the same Id (<id>).`: two teleports in the schematic share an ID, usually because one was duplicated. Right-click the `TeleportComponent` header of one of them and choose **Regenerate Id**.
+
+### Unity can't connect to the server
+
+These messages appear when you use the server in the [Schematic Manager](/guides/schematics-on-a-server/). The full error is in the **Console**.
+
+- `The address <address> doesn't exist.`: check the address for typos. Enter only the address, or a whole `sftp://` link.
+- `Couldn't connect to <address>:<port>`: the port is usually wrong. Hosting companies often use a port other than 22 for SFTP. Make sure it's the port for SFTP, not for FTP or the game.
+- `The server didn't accept the username or the password.`: copy both from the hosting panel again. The username for SFTP is often different from your login to the panel.
+- `The directory MER/Schematics wasn't found on the server.`: install MER and start the server once, or enter the path in **Directory**.
+- `This user doesn't have access to the directory with schematics.`: the account can't write there. Check its permissions in the panel.
 
 ## Schematics in game
 
@@ -68,7 +86,7 @@ LabAPI/configs/MER/Schematics/
 Common mistakes:
 
 - **An extra folder.** Extracting a zip often creates `Schematics/MySchematic/MySchematic/MySchematic.json`. Move the inner folder up one level.
-- **A zip file.** MER doesn't read `.zip` files. Extract the zip inside `Schematics`. It already contains the `MySchematic` folder.
+- **A zip file that is still there.** MER unpacks `.zip` files and deletes them. If yours stays, see [A .zip file isn't unpacked](#a-zip-file-isnt-unpacked).
 - **Only the `.json` file.** If you put `Schematics/MySchematic.json` there, MER moves it into a `MySchematic` folder the first time it loads the schematic. Animations and rigidbodies are separate files, so copy the whole folder instead.
 
 **Cause:** the name contains `-`. `mp list` and the tool gun's schematic list hide every name with `-`, because MER uses it to skip files like `<name>-Rigidbodies.json`.
@@ -76,6 +94,24 @@ Common mistakes:
 **Fix:** `mp create <name>` still works with the full name. To see the schematic in the lists, rename the root object in Unity without `-` and export again.
 
 `File <name>.json has JSON errors!` means the file is damaged or was edited by hand. Export it again.
+
+### A .zip file isn't unpacked
+
+MER unpacks `.zip` files in `LabAPI/configs/MER/Schematics` when the server starts, when you run `mp list` and when a schematic is spawned.
+
+**Cause:** the server console shows nothing about the file. Your MER is older than this feature, or the file is in a subfolder.
+
+**Fix:** update MER to the <a href={links.merReleases}>latest release</a> and put the file directly in `Schematics`.
+
+**Cause:** the server console shows `<name> from <file>.zip was not unpacked, because the <name> directory is newer.` MER doesn't replace a newer schematic with an older one.
+
+**Fix:** delete the `.zip` to keep the folder. To use the `.zip`, delete the folder and restart the server.
+
+**Cause:** the server console shows `Failed to unpack <file>.zip:` and one of these reasons:
+
+- `The file is damaged or is still being uploaded.`: if the upload is still running, wait for it to end and run `mp list`. Otherwise upload the file again.
+- `There is no schematic inside.`: the archive has no schematic `.json` file.
+- `Every schematic has to be in its own directory.`: the archive has several `.json` files next to each other. Put each schematic in its own folder.
 
 ### Parts of the schematic are missing
 
