@@ -1,6 +1,6 @@
 ---
 title: Speakers
-description: Play your own music and sounds on a map with .wav files.
+description: Play your own music and sounds on a map from .wav, .ogg and .mp3 files.
 sidebar:
   order: 11
 ---
@@ -13,17 +13,25 @@ Speakers are map objects only. You can't build them into a schematic.
 
 ## Prepare the file
 
-MER plays `.wav` files from `LabAPI/configs/MER/Audio/`. MER creates the folder when the server starts.
+Put your sound in `LabAPI/configs/MER/Audio/`. MER creates the folder when the server starts. You don't have to restart the server after you add a file.
 
-Other formats, such as `.mp3` and `.ogg`, have to be converted first. Changing the extension isn't enough. You can convert a file with [Audacity](https://www.audacityteam.org/) (export it as WAV, 16-bit PCM) or with [FFmpeg](https://ffmpeg.org/):
+MER plays these formats:
+
+| Format | Notes |
+|---|---|
+| `.wav` | Uncompressed (PCM, 8 to 32 bits). The files are big. |
+| `.ogg` | Ogg Vorbis. Ogg Opus isn't supported. The best choice for loops. |
+| `.mp3` | Usually has a bit of silence at the start and the end, which you may hear in a loop. |
+
+Other formats, such as `.m4a` and `.flac`, have to be converted first. Changing the extension isn't enough. You can convert a file with [Audacity](https://www.audacityteam.org/) or with [FFmpeg](https://ffmpeg.org/):
 
 ```
-ffmpeg -i music.mp3 -c:a pcm_s16le music.wav
+ffmpeg -i music.m4a -vn -c:a libvorbis music.ogg
 ```
 
 The sample rate and the number of channels don't matter: MER converts the sound to mono, 48 kHz. Stereo is lost.
 
-A loaded sound uses about 11.5 MB of the server's memory per minute, so keep long tracks to a minimum.
+A loaded sound uses about 11.5 MB of the server's memory per minute, whatever its format, so keep long tracks to a minimum.
 
 ## Place a speaker
 
@@ -39,13 +47,15 @@ A loaded sound uses about 11.5 MB of the server's memory per minute, so keep lon
    </TabItem>
    </Tabs>
 
-2. Select the speaker, if it isn't selected yet, and choose the file. The `.wav` extension is optional:
+2. Select the speaker, if it isn't selected yet, and choose the file. The extension is optional:
 
    ```
    mp modify audiofile music
    ```
 
-   The sound starts right away.
+   The sound starts right away. A long file needs a moment to load first.
+
+   If there are files with the same name and different extensions, MER picks `.wav`, then `.ogg`, then `.mp3`. To play another one, type its extension too.
 
 3. Change the volume and the range if you need to. See [Settings](#settings).
 
@@ -60,7 +70,7 @@ Change them with `mp modify <property> <value>` on the selected speaker.
 
 | Property | Default | What it does |
 |---|---|---|
-| `AudioFile` | empty | The name of the file in the `Audio` folder. |
+| `AudioFile` | empty | The name of the file in the `Audio` folder, with or without the extension. |
 | `Volume` | `1` | How loud the sound is. `0.5` is half. |
 | `Loop` | `true` | Plays the sound over and over. With `false` it plays once. |
 | `IsSpatial` | `true` | The sound comes from the place where the speaker is. With `false` it is equally loud everywhere in range. |

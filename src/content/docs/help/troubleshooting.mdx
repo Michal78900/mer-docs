@@ -225,8 +225,9 @@ The config is not next to the maps. It is in `LabAPI/configs/<port>/MER/config.y
 
 **Cause:** the server console shows `Failed to play audio:` and one of these reasons:
 
-- `File <path> does not exist!`: the file isn't in `LabAPI/configs/MER/Audio`, or its name is different. On Linux, upper and lower case letters matter.
-- `It's not a .wav file.`: the file is in another format and only has the `.wav` extension. [Convert it](/guides/speakers/#prepare-the-file).
+- `File <name> (.wav, .ogg, .mp3) does not exist`: the file isn't in `LabAPI/configs/MER/Audio`, or its name is different. On Linux, upper and lower case letters matter.
+- `It's not a .wav, .ogg or .mp3 file.`: the file is in another format and only has one of these extensions. [Convert it](/guides/speakers/#prepare-the-file).
+- `This kind of .ogg is not supported.`: it's probably Ogg Opus. Save it as Ogg Vorbis.
 - `This kind of .wav is not supported`: the file is compressed. Save it as 16-bit PCM.
 - `There is no sound in the file.`: the file is empty or damaged.
 
