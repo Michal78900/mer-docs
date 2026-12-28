@@ -223,7 +223,7 @@ The config is not next to the maps. It is in `LabAPI/configs/<port>/MER/config.y
 
 ### A speaker doesn't play
 
-**Cause:** the server console shows `Failed to play audio:` and one of these reasons:
+**Cause:** MER can't play the file. The reason is shown in the reply to `mp load` and `mp modify audiofile`, and in the server console after `Failed to play audio:`.
 
 - `File <name> (.wav, .ogg, .mp3) does not exist`: the file isn't in `LabAPI/configs/MER/Audio`, or its name is different. On Linux, upper and lower case letters matter.
 - `It's not a .wav, .ogg or .mp3 file.`: the file is in another format and only has one of these extensions. [Convert it](/guides/speakers/#prepare-the-file).
@@ -233,6 +233,6 @@ The config is not next to the maps. It is in `LabAPI/configs/<port>/MER/config.y
 
 After you fix the file, load the map again.
 
-**Cause:** the console shows nothing. The speaker has no file, its volume is `0`, you are farther away than its `MaxDistance`, or it has `Loop` turned off and the sound has already ended.
+**Cause:** there is no error. The speaker has no file, its volume is `0`, you are farther away than its `MaxDistance`, or it has `Loop` turned off and the sound has already ended.
 
 **Fix:** run `mp indicators`. A white cube is a speaker without a file. Select the speaker and run `mp modify` to see its settings.
