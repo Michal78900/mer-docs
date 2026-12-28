@@ -52,6 +52,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		},
@@ -137,6 +143,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		},
@@ -204,6 +216,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		},
@@ -247,6 +265,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		},
@@ -326,6 +350,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		},
@@ -363,6 +393,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		},
@@ -400,6 +436,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		},
@@ -449,6 +491,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		},
@@ -504,6 +552,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		},
@@ -553,6 +607,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		},
@@ -596,6 +656,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		},
@@ -639,6 +705,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		},
@@ -688,6 +760,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		},
@@ -755,6 +833,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		},
@@ -792,6 +876,12 @@
 					"key": "index",
 					"type": "int",
 					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
 				}
 			]
 		}
