@@ -884,6 +884,73 @@
 					"default": null
 				}
 			]
+		},
+		{
+			"name": "Speakers",
+			"key": "speakers",
+			"class": "SerializableSpeaker",
+			"properties": [
+				{
+					"name": "AudioFile",
+					"key": "audio_file",
+					"type": "string",
+					"default": "''"
+				},
+				{
+					"name": "Volume",
+					"key": "volume",
+					"type": "float",
+					"default": "1"
+				},
+				{
+					"name": "Loop",
+					"key": "loop",
+					"type": "bool",
+					"default": "true"
+				},
+				{
+					"name": "IsSpatial",
+					"key": "is_spatial",
+					"type": "bool",
+					"default": "true"
+				},
+				{
+					"name": "MinDistance",
+					"key": "min_distance",
+					"type": "float",
+					"default": "1"
+				},
+				{
+					"name": "MaxDistance",
+					"key": "max_distance",
+					"type": "float",
+					"default": "15"
+				},
+				{
+					"name": "Position",
+					"key": "position",
+					"type": "Vector3",
+					"default": "(0.000, 0.000, 0.000)"
+				},
+				{
+					"name": "Room",
+					"key": "room",
+					"type": "string",
+					"default": "Unknown"
+				},
+				{
+					"name": "Index",
+					"key": "index",
+					"type": "int",
+					"default": "-1"
+				},
+				{
+					"name": "CustomData",
+					"key": "custom_data",
+					"type": "string?",
+					"default": null
+				}
+			]
 		}
 	]
 }

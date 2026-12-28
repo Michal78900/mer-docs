@@ -27,6 +27,7 @@ const sources = new Map(csFiles(serializableDir).map((f) => [basename(f, '.cs'),
 const knownDefaults = {
 	'(PrimitiveFlags)3': 'Collidable, Visible',
 	'TextToy.DefaultDisplaySize': 'game default',
+	'string.Empty': "''",
 };
 
 /** C# default value → how it looks in the map file. */

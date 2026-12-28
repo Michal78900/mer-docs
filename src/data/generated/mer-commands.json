@@ -240,7 +240,9 @@
 			],
 			"description": "Allows modifying properties of the selected object.",
 			"permission": "mpr.modify",
-			"usage": [],
+			"usage": [
+				"mp modify <property> <add/remove> <values>"
+			],
 			"isParent": false,
 			"playerOnly": true,
 			"file": "MER/Commands/Modifying/Modify.cs",

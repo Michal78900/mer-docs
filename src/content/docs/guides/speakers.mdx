@@ -1,0 +1,164 @@
+---
+title: Speakers
+description: Play your own music and sounds on a map or in a schematic from .wav, .ogg and .mp3 files.
+sidebar:
+  order: 11
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+A speaker is an invisible object that plays a sound file. Use it for music in a room, the hum of a machine or a sound that players hear in the whole area.
+
+You can place a speaker on a map in game, or [build it into a schematic](#speakers-in-schematics) in Unity.
+
+## Prepare the file
+
+For a speaker on a map, put your sound in `LabAPI/configs/MER/Audio/`. MER creates the folder when the server starts. You don't have to restart the server after you add a file.
+
+MER plays these formats:
+
+| Format | Notes |
+|---|---|
+| `.wav` | Uncompressed (PCM, 8 to 32 bits). The files are big. |
+| `.ogg` | Ogg Vorbis. Ogg Opus isn't supported. The best choice for loops. |
+| `.mp3` | Some files have a bit of silence at the start and the end, which you may hear in a loop. |
+
+Other formats, such as `.m4a` and `.flac`, have to be converted first. Changing the extension isn't enough. You can convert a file with [Audacity](https://www.audacityteam.org/) or with [FFmpeg](https://ffmpeg.org/):
+
+```
+ffmpeg -i music.m4a -vn -c:a libvorbis music.ogg
+```
+
+The sample rate and the number of channels don't matter: MER converts the sound to mono, 48 kHz. Stereo is lost.
+
+A loaded sound uses about 11.5 MB of the server's memory per minute, whatever its format, so keep long tracks to a minimum.
+
+## Place a speaker
+
+<Steps>
+1. Create a speaker.
+
+   <Tabs>
+   <TabItem label="Tool gun">
+   Get the tool gun with `mp tg`. Switch the object type to **Speaker** (the reload and drop keys cycle through the types), turn the flashlight on and shoot where you want the speaker.
+   </TabItem>
+   <TabItem label="Command">
+   Look at a surface and run `mp create speaker`. To place it at exact world coordinates, run `mp create speaker <x> <y> <z>`.
+   </TabItem>
+   </Tabs>
+
+2. Select the speaker, if it isn't selected yet, and choose the file. The extension is optional:
+
+   ```
+   mp modify audiofile music
+   ```
+
+   The sound starts right away. A long file needs a moment to load first.
+
+   If there are files with the same name and different extensions, MER picks `.wav`, then `.ogg`, then `.mp3`. To play another one, type its extension too.
+
+3. Change the volume and the range if you need to. See [Settings](#settings).
+
+4. Save the map with `mp save <name>`.
+</Steps>
+
+To silence a speaker without deleting it, run `mp modify audiofile ""`.
+
+## Settings
+
+Change them with `mp modify <property> <value>` on the selected speaker.
+
+| Property | Default | What it does |
+|---|---|---|
+| `AudioFile` | empty | The name of the file in the `Audio` folder, with or without the extension. |
+| `Volume` | `1` | How loud the sound is. `0.5` is half. |
+| `Loop` | `true` | Plays the sound over and over. With `false` it plays once. |
+| `IsSpatial` | `true` | The sound comes from the place where the speaker is. With `false` it is equally loud everywhere in range. |
+| `MinDistance` | `1` | The distance in meters from which the sound starts to get quieter. |
+| `MaxDistance` | `15` | The distance in meters from which the sound can't be heard. |
+
+In the map file, a speaker looks like this:
+
+```yaml title="LabAPI/configs/MER/Maps/MyMap.yml"
+speakers:
+  47dadd42:
+    audio_file: music
+    volume: 1
+    loop: true
+    is_spatial: true
+    min_distance: 1
+    max_distance: 15
+    position: (-15.483, 0.960, 0.402)
+    room: LightContainment_Endroom_LczClassDSpawn
+    index: 0
+```
+
+The map only has the name of the file. To use the map on another server, copy the file from the `Audio` folder too.
+
+## Speakers in schematics
+
+A schematic carries its own sounds, so you don't need the `Audio` folder for them.
+
+<Steps>
+1. Add the sound file to the Unity project: drag it into the **Project** window, or choose **Assets → Import New Asset...** if dragging doesn't work (for example on Linux). The [formats](#prepare-the-file) are the same as on maps.
+2. Right-click the schematic in the **Hierarchy** and choose **MER Blocks → Speaker**.
+3. Drag the sound from the **Project** window to the **AudioClip** field of the speaker's **Audio Source**.
+4. Set up the other settings below. The blue sphere in the Scene view shows the range.
+5. [Export the schematic](/guides/exporting-schematics/). The sound file is copied to the schematic's folder.
+</Steps>
+
+{/* Screenshot: a Speaker block with its Audio Source in the Inspector and the range in the Scene view */}
+
+MER uses only these settings of the Audio Source:
+
+| Audio Source | Same as on a map |
+|---|---|
+| **AudioClip** | `AudioFile` |
+| **Loop** | `Loop` |
+| **Volume** | `Volume` |
+| **Spatial Blend** | `IsSpatial`. From the middle towards **3D** the sound comes from the speaker, closer to **2D** it is equally loud everywhere in range. |
+| **Min Distance**, **Max Distance** (under **3D Sound Settings**) | `MinDistance`, `MaxDistance` |
+
+MER always plays the original file, so the import settings of the sound in Unity don't change anything in game. The volume in Unity's preview can fade differently than in the game.
+
+The sound starts when the schematic spawns. If the schematic has [animations](/guides/animations/), MER keeps the sound in time with them: it skips the part of the sound that should have played while the file was loading. A `.wav` file loads the fastest, so it loses the least. A long `.mp3` can lose more than a second.
+
+Two copies of the same schematic play their sounds in sync.
+
+Speakers in schematics need MER and SL-CustomObjects from the same release or newer. Older versions of MER load the schematic without the sound.
+
+## When the sound starts
+
+A sound starts when its speaker appears, so when the map is loaded. There is no setting that delays it. To play a sound at a certain moment, put the speaker on a separate map and [load that map on an event](/guides/loading-maps-on-events/). For example, this plays the speakers of the `WarheadMusic` map when the warhead countdown starts:
+
+```yaml title="LabAPI/configs/7777/MER/config.yml"
+on_warhead_started:
+- load:WarheadMusic
+on_warhead_stopped:
+- unload:WarheadMusic
+```
+
+A speaker with `loop: false` on a map loaded by `on_waiting_for_players` plays in the lobby, before the round starts.
+
+If you replace a file in the `Audio` folder, load the map again to hear the new sound.
+
+## Many speakers
+
+Speakers with the same file and the same `Loop` setting play in sync. Place several of them to cover a big area. This includes the copies of a speaker with `index: -1` (see [Rooms](/guides/rooms/)).
+
+A speaker that joins others plays from the current moment, not from the beginning.
+
+Every **different** sound is a separate stream from the server to the players. A stream uses up to 120 kb/s for each player who gets it. MER sends it to players near the speakers and to spectators and SCP-079, who can listen from another place. Many different sounds in one place use the most bandwidth.
+
+## See speakers in game
+
+Speakers are invisible. Run `mp indicators` to show a small cube for every speaker on a map, and run it again to hide them.
+
+- An **orange** cube has a file.
+- A **white** cube has no file.
+
+Speakers in schematics have no indicators.
+
+{/* Screenshot: an orange and a white speaker indicator in a room */}
+
+If a speaker is silent, see [A speaker doesn't play](/help/troubleshooting/#a-speaker-doesnt-play).

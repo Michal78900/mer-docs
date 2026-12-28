@@ -61,6 +61,11 @@
 				"name": "Door",
 				"value": 11,
 				"description": "Represents a door."
+			},
+			{
+				"name": "Speaker",
+				"value": 12,
+				"description": "Represents a speaker."
 			}
 		]
 	},
@@ -410,6 +415,11 @@
 			{
 				"name": "Waypoint",
 				"value": 14,
+				"description": ""
+			},
+			{
+				"name": "Speaker",
+				"value": 15,
 				"description": ""
 			}
 		]

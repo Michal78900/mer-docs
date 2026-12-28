@@ -20,10 +20,11 @@ Put `0Harmony.dll` into `LabAPI/dependencies/global` and `MER.dll` into `LabAPI/
 
 Every command checks a permission named `mpr.<command>`, for example `mpr.save` or `mpr.create`. `mpr.*` grants all of them. The `position`, `rotation` and `scale` subcommands (`set`, `add`, `bring`, `grab`) use the permission of their parent command, for example `mpr.position`. See [Permissions](/getting-started/permissions/).
 
-### Where do schematics and maps go?
+### Where do schematics, maps and sounds go?
 
 - Schematics: `LabAPI/configs/MER/Schematics/<name>/`, one folder per schematic, copied whole from the export. A `.zip` file works too, MER unpacks it.
 - Maps: `LabAPI/configs/MER/Maps/<name>.yml`.
+- Sounds for [speakers](/guides/speakers/): `LabAPI/configs/MER/Audio/`, as `.wav`, `.ogg` or `.mp3` files.
 
 The plugin's `config.yml` is elsewhere, in `LabAPI/configs/<port>/MER/`. See [Config and folders](/getting-started/configs/).
 
