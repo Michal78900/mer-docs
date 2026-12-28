@@ -65,8 +65,8 @@ When you export, every schematic becomes a folder. By default the folders go to 
 
 <Steps>
 1. Open **SchematicManager → Settings** in the top menu.
-2. Click **Change output directory** and pick a folder.
-3. **Reset output directory** brings back the desktop default.
+2. Paste a path into **Output directory**, or click **Browse** and pick a folder.
+3. To go back to the folder on your desktop, clear the field and press Enter.
 </Steps>
 
 If you test on a server on the same computer, pick its schematics folder. Exported schematics then appear there right away:
@@ -74,10 +74,13 @@ If you test on a server on the same computer, pick its schematics folder. Export
 - Windows: `%AppData%\SCP Secret Laboratory\LabAPI\configs\MER\Schematics`
 - Linux: `~/.config/SCP Secret Laboratory/LabAPI/configs/MER/Schematics`
 
-The same window has two options:
+If your server is somewhere else, keep the default folder. You can [upload schematics to the server](/guides/schematics-on-a-server/) from the same window.
 
-- **Open schematics directory after compiling** opens the folder after each export.
-- **Put compiled schematics directly into .zip archives** exports a `.zip` instead of a folder.
+There are three more options below it:
+
+- **Open the directory after exporting** opens the folder after each export.
+- **Export as .zip** saves each schematic as a `.zip` instead of a folder. MER unpacks it on the server.
+- **Show only MER Blocks in the GameObject menu** hides Unity's own objects, such as **3D Object → Cube**, there and in the right-click menu of the **Hierarchy**. It is on by default, because those objects are not exported. Turn it off if you need them for something else.
 
 ## Check that it works
 
@@ -88,4 +91,4 @@ The same window has two options:
 4. Open your output folder. It now contains a folder with the schematic's name and a `.json` file inside.
 </Steps>
 
-If the folder is there, SL-CustomObjects is ready. Copy the folder to `LabAPI/configs/MER/Schematics` on your server (unless you export there directly) and spawn it with the tool gun or `mp create`.
+If the folder is there, SL-CustomObjects is ready. Copy the folder to `LabAPI/configs/MER/Schematics` on your server (unless you export there directly) and spawn it with the tool gun or `mp create`. To export only some of the schematics in a scene, see [Exporting schematics](/guides/exporting-schematics/).

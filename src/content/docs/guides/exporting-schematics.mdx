@@ -1,0 +1,46 @@
+---
+title: Exporting schematics
+description: Choose which schematics to export, export only one of them and fix the problems that stop an export.
+sidebar:
+  order: 7
+---
+
+Press **F6** to export every active schematic in the open scene. For more control, open **SchematicManager → Export**. The window lists the schematics in the scene with their number of blocks and the date of the last export. Click a column header to sort by it.
+
+{/* Screenshot: the Export tab with a few schematics, one of them with a warning. */}
+
+## Export only some schematics
+
+- To export a single schematic, double-click it on the list.
+- To make F6 skip a schematic, clear its checkbox. The setting is saved with the scene.
+- To export all the checked ones, click **Export** at the bottom. It does the same as F6.
+
+A schematic whose root object is inactive is not on the list and is not exported.
+
+## Where the files go
+
+Every schematic becomes a folder in your output folder, or a `.zip` file if you turned that on in **SchematicManager → Settings**. See [Choose where schematics are exported](/getting-started/unity-setup/#choose-where-schematics-are-exported). **Open directory** opens the output folder.
+
+Exporting again replaces the previous version. The old files are replaced only after the new ones are ready, so a failed export doesn't damage them.
+
+To use the schematic in game, copy it to `LabAPI/configs/MER/Schematics` on the server, or [let the window upload it](/guides/schematics-on-a-server/).
+
+## Problems found before the export
+
+The Export tab checks the schematics that you left checked and lists what is wrong with them. Click a problem to select the object you need to fix. F6 makes the same checks and writes the problems to the **Console**.
+
+**Errors** stop the export of that schematic. The others are still exported.
+
+| Problem | How to fix it |
+|---|---|
+| Another schematic has the same name | Rename one of them, or clear its checkbox. Names that differ only in upper and lower case count as the same. |
+| Teleports have the same Id | Right-click the teleport component of one of them in the Inspector and choose **Regenerate Id**. |
+| The targets of a teleport are invalid | Remove targets that are empty or repeated, or that point to the same teleport. See [Teleports](/guides/teleports/). |
+| The controller is not saved in the project | Assign an Animator controller from the project, or remove the Animator. |
+
+**Warnings** don't stop the export:
+
+| Problem | What it means |
+|---|---|
+| Two different controllers with the same name | Only one of them is exported, so some blocks get the wrong animation. Rename one of them. |
+| The animations are very big | Unity may stop responding for a long time when you export or import the schematic. |
