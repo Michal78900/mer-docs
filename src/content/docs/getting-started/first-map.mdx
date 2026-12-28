@@ -117,6 +117,7 @@ Positions and rotations are stored relative to the object's room, so `set` takes
 - `mp modify <property> <value>` sets a property. You can type part of the name: `mp modify color #00FF00` changes a primitive's `Color`.
 - For a property with fixed values, run `mp modify <property>` without a value to list them. You can use a value's name or its number. For flags, add the numbers together.
 - For a list property, use `mp modify <property> add <values>` or `mp modify <property> remove <values>`.
+- `mp modify customdata <text>` stores any text for other plugins. See [Custom data for plugins](/reference/map-format/#custom-data-for-plugins).
 - `mp modify id <new id>` changes the object's ID. The new ID must not be in use.
 - `mp modify map <map name>` moves the object to another map. The target must be a loaded map or a new name. If the map exists as a file, load it first.
 

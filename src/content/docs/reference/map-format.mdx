@@ -45,6 +45,52 @@ Primitive and light colors accept:
 
 Put hex colors in quotes, because `#` starts a comment in YAML. A color MER can't read shows up magenta in game.
 
+## Custom data for plugins
+
+Every object can have a `custom_data` key with any text. MER doesn't use it: it is there for other plugins, for example to mark objects or to store extra settings. The key is only written when it isn't empty.
+
+```yaml title="MyMap.yml"
+schematics:
+  63c3759b:
+    schematic_name: MySchematic
+    custom_data: boss room
+```
+
+In game, set it on the selected object with `mp modify customdata <text>` and clear it with `mp modify customdata ""`. The console joins several spaces in a row into one, so write such text in the file instead.
+
+A plugin can read the text of a schematic when it spawns:
+
+```csharp
+using MER.Events.Arguments;
+
+// MER.Events.Handlers.Schematic.SchematicSpawned += OnSchematicSpawned;
+private void OnSchematicSpawned(SchematicSpawnedEventArgs ev)
+{
+	string? data = ev.Schematic.MapEditorObject?.Base.CustomData;
+	if (data == "boss room")
+		Logger.Info($"{ev.Schematic.Name} is the boss room");
+}
+```
+
+MER has no events for other objects yet. To find them, go through the loaded maps:
+
+```csharp
+using MER.Features;
+using MER.Features.Objects;
+using MER.Features.Serializable;
+
+foreach (MapSchematic map in MapUtils.LoadedMaps.Values)
+{
+	foreach (MapEditorObject mapObject in map.SpawnedObjects)
+	{
+		if (mapObject.Base.CustomData == "boss room")
+			Logger.Info($"Found {mapObject.Id} in {mapObject.MapName}");
+	}
+}
+```
+
+An object with `index: -1` is on this list once for every room, and all its copies share the same data.
+
 ## Object types
 
 The tables are generated from the MER source code. The enum values are listed under [Reference → Enums](/reference/enums/block-type/).
