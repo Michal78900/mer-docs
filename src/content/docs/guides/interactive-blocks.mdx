@@ -140,9 +140,9 @@ Other Rigidbody settings, such as drag, are not exported. The file is only writt
 
 ## Static objects
 
-Every block exports the **Static** checkbox at the top of the Inspector. For blocks that spawn an admin toy (primitives, lights, text, interactables, waypoints, teleports and empties), MER then marks the toy as static on the network. That is cheaper for the server, but the object can't move or animate in game. Pickups, workstations, lockers and doors ignore **Static**.
+Every block exports the **Static** checkbox at the top of the Inspector. For blocks that spawn an admin toy (primitives, lights, text, interactables, waypoints, teleports and empties), MER then marks the toy as static on the network. That is cheaper for the server, but the object can't move in game. Pickups, workstations, lockers and doors ignore **Static**.
 
-Tick **Static** for walls, floors and other parts that never move. Leave it off for anything that is animated, has a Rigidbody, or sits under something that moves.
+Tick **Static** for walls, floors and other parts that never move. Leave it off for anything that is moved by an animation, has a Rigidbody, or sits under something that moves.
 
 ## Not supported yet
 
