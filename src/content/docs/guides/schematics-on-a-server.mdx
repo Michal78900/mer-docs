@@ -16,9 +16,9 @@ If you can't use SFTP, [copy the files yourself](#copy-the-files-yourself).
 You need the SFTP address, port, username and password. Hosting companies show them in the server's panel, usually near the file manager.
 
 <Steps>
-1. Open **SchematicManager → Settings** and find **Server (SFTP)**.
+1. Open **SchematicManager → Settings** and click **Server (SFTP)** to show its fields.
 2. Enter the **Address**, **Port** and **Username**. You can paste a whole link such as `sftp://user@example.com:2022` into **Address**, and the other two fields fill in.
-3. Enter the **Password**, or choose a [private key](#log-in-with-a-key).
+3. Enter the **Password**, or [log in with a key](#log-in-with-a-key).
 4. Leave **Directory** empty. SL-CustomObjects looks for `MER/Schematics` in the usual places.
 5. Click **Test connection**.
 6. On the first connection, Unity shows the server's fingerprint. If your hosting panel shows one too, compare them. Click **Trust and connect**.
@@ -34,7 +34,7 @@ The password is never saved. Unity forgets it when you close it, so enter it aga
 
 ### Log in with a key
 
-Click **Browse** next to **Private key** and select your key file. The password field changes to **Key password**; leave it empty if the key has none.
+Check **Use a key instead of a password**. Then click **Browse** next to **Private key** and select your key file. The password field changes to **Key password**; leave it empty if the key has none.
 
 - Use an Ed25519 or RSA key. ECDSA keys are not supported.
 - Select the private key, not the `.pub` file.
@@ -46,7 +46,7 @@ Only the path to the key is saved.
 
 <Steps>
 1. Open **SchematicManager → Export** and check the schematics you want to send.
-2. Click **Export and upload to the server**. The button appears after you enter the address and the username in Settings.
+2. Click **Export and upload** at the bottom. The button appears after you enter the address and the username in Settings.
 3. In game, spawn the schematic, or reload the map that uses it with `mp load <map>`. You don't need to restart the server.
 </Steps>
 
@@ -68,7 +68,7 @@ The files on the server don't change. See [Importing schematics](/guides/importi
 
 Copy the exported folder to `LabAPI/configs/MER/Schematics` on the server, with any program or the file manager in your hosting panel.
 
-You can also put a `.zip` file there, which is easier if the panel only uploads single files. To export a `.zip`, turn on **Put compiled schematics directly into .zip archives** in **SchematicManager → Settings**.
+You can also put a `.zip` file there, which is easier if the panel only uploads single files. To export a `.zip`, turn on **Export as .zip** in **SchematicManager → Settings**.
 
 MER unpacks the `.zip` when the server starts, when you run `mp list` and when a schematic is spawned. After that:
 
