@@ -1,19 +1,19 @@
 ---
 title: Speakers
-description: Play your own music and sounds on a map from .wav, .ogg and .mp3 files.
+description: Play your own music and sounds on a map or in a schematic from .wav, .ogg and .mp3 files.
 sidebar:
   order: 11
 ---
 
 import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-A speaker is an invisible map object that plays a sound file. Use it for music in a room, the hum of a machine or a sound that players hear in the whole area.
+A speaker is an invisible object that plays a sound file. Use it for music in a room, the hum of a machine or a sound that players hear in the whole area.
 
-Speakers are map objects only. You can't build them into a schematic.
+You can place a speaker on a map in game, or [build it into a schematic](#speakers-in-schematics) in Unity.
 
 ## Prepare the file
 
-Put your sound in `LabAPI/configs/MER/Audio/`. MER creates the folder when the server starts. You don't have to restart the server after you add a file.
+For a speaker on a map, put your sound in `LabAPI/configs/MER/Audio/`. MER creates the folder when the server starts. You don't have to restart the server after you add a file.
 
 MER plays these formats:
 
@@ -95,6 +95,38 @@ speakers:
 
 The map only has the name of the file. To use the map on another server, copy the file from the `Audio` folder too.
 
+## Speakers in schematics
+
+A schematic carries its own sounds, so you don't need the `Audio` folder for them.
+
+<Steps>
+1. Add the sound file to the Unity project: drag it into the **Project** window, or choose **Assets → Import New Asset...** if dragging doesn't work (for example on Linux). The [formats](#prepare-the-file) are the same as on maps.
+2. Right-click the schematic in the **Hierarchy** and choose **MER Blocks → Speaker**.
+3. Drag the sound from the **Project** window to the **AudioClip** field of the speaker's **Audio Source**.
+4. Set up the other settings below. The blue sphere in the Scene view shows the range.
+5. [Export the schematic](/guides/exporting-schematics/). The sound file is copied to the schematic's folder.
+</Steps>
+
+{/* Screenshot: a Speaker block with its Audio Source in the Inspector and the range in the Scene view */}
+
+MER uses only these settings of the Audio Source:
+
+| Audio Source | Same as on a map |
+|---|---|
+| **AudioClip** | `AudioFile` |
+| **Loop** | `Loop` |
+| **Volume** | `Volume` |
+| **Spatial Blend** | `IsSpatial`. From the middle towards **3D** the sound comes from the speaker, closer to **2D** it is equally loud everywhere in range. |
+| **Min Distance**, **Max Distance** (under **3D Sound Settings**) | `MinDistance`, `MaxDistance` |
+
+MER always plays the original file, so the import settings of the sound in Unity don't change anything in game. The volume in Unity's preview can fade differently than in the game.
+
+The sound starts when the schematic spawns. If the schematic has [animations](/guides/animations/), MER keeps the sound in time with them: it skips the part of the sound that should have played while the file was loading. A `.wav` file loads the fastest, so it loses the least. A long `.mp3` can lose more than a second.
+
+Two copies of the same schematic play their sounds in sync.
+
+Speakers in schematics need MER and SL-CustomObjects from the same release or newer. Older versions of MER load the schematic without the sound.
+
 ## When the sound starts
 
 A sound starts when its speaker appears, so when the map is loaded. There is no setting that delays it. To play a sound at a certain moment, put the speaker on a separate map and [load that map on an event](/guides/loading-maps-on-events/). For example, this plays the speakers of the `WarheadMusic` map when the warhead countdown starts:
@@ -120,10 +152,12 @@ Every **different** sound is a separate stream from the server to the players. A
 
 ## See speakers in game
 
-Speakers are invisible. Run `mp indicators` to show a small cube for every speaker, and run it again to hide them.
+Speakers are invisible. Run `mp indicators` to show a small cube for every speaker on a map, and run it again to hide them.
 
 - An **orange** cube has a file.
 - A **white** cube has no file.
+
+Speakers in schematics have no indicators.
 
 {/* Screenshot: an orange and a white speaker indicator in a room */}
 

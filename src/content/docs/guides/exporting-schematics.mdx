@@ -37,10 +37,13 @@ The Export tab checks the schematics that you left checked and lists what is wro
 | Teleports have the same Id | Right-click the teleport component of one of them in the Inspector and choose **Regenerate Id**. |
 | The targets of a teleport are invalid | Remove targets that are empty or repeated, or that point to the same teleport. See [Teleports](/guides/teleports/). |
 | The controller is not saved in the project | Assign an Animator controller from the project, or remove the Animator. |
+| MER can't play the sound of a speaker | Use a `.wav`, `.ogg` or `.mp3` file from the project. See [Speakers](/guides/speakers/#speakers-in-schematics). |
+| Two different sounds with the same file name | Rename one of them. |
 
 **Warnings** don't stop the export:
 
 | Problem | What it means |
 |---|---|
 | Two different controllers with the same name | Only one of them is exported, so some blocks get the wrong animation. Rename one of them. |
+| The speaker has no sound | The speaker is exported, but it is silent. Set the **AudioClip** of its **Audio Source**. |
 | The animations are very big | Unity may stop responding for a long time when you export or import the schematic. |

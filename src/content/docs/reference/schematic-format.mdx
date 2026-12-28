@@ -18,6 +18,7 @@ Exporting (F6 in Unity) produces one folder per schematic. Copy the whole folder
   - **MySchematic.json** the blocks
   - MySchematic-Rigidbodies.json optional
   - MyAnimatorController one AssetBundle per Animator controller, no extension
+  - music.ogg sounds of speakers
 </FileTree>
 
 ## `<name>.json`
@@ -59,6 +60,7 @@ Exporting (F6 in Unity) produces one folder per schematic. Copy the whole folder
 | Locker | `LockerType`, `Chance` and optional custom settings, see [Lockers](#lockers) |
 | Door | `DoorType`, `IsOpen`, `IsLocked`, `RequiredPermissions`, `RequireAll`, see [Doors](#doors) |
 | Teleport | `Id` (8-character ID), `Targets` (list of teleport IDs), `Cooldown` |
+| Speaker | `AudioFile`, `Volume`, `Loop`, `IsSpatial`, `MinDistance`, `MaxDistance`, see [Speakers](#speakers) |
 
 Blocks that spawn an admin toy (primitives, lights, text and so on) can have `Static: true`. The object is then static on the network: cheaper for the server, but it can't move.
 
@@ -117,6 +119,22 @@ Teleports are ordinary blocks. Map teleports and schematic teleports share one I
 :::caution
 Schematics exported with SL-CustomObjects `20240608` or older keep teleports in a separate `<name>-Teleports.json`. MER no longer reads that file: those schematics load without their teleports. Re-export them with a current SL-CustomObjects.
 :::
+
+### Speakers
+
+```json
+"Properties": {
+  "Volume": 1.0,
+  "Loop": true,
+  "IsSpatial": true,
+  "MinDistance": 1.0,
+  "MaxDistance": 15.0,
+  "AudioFile": "music.ogg",
+  "Static": false
+}
+```
+
+`AudioFile` is the name of a `.wav`, `.ogg` or `.mp3` file in the schematic's folder. Without it, the speaker is silent. The other keys are required. The fields are explained in [Speakers](/guides/speakers/#settings).
 
 ## `<name>-Rigidbodies.json`
 

@@ -7,7 +7,7 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-Besides [primitives](/guides/colors-and-transparency/) and [lights](/guides/lights/), the **MER Blocks** menu has **Pickup**, **Workstation**, **Lockers**, **Doors**, **Teleport**, **Text**, **Interactable** and **Waypoint**. Each block's settings are on its component in the Inspector. For the numbers behind each type, see [BlockType values](/reference/enums/block-type/).
+Besides [primitives](/guides/colors-and-transparency/) and [lights](/guides/lights/), the **MER Blocks** menu has **Pickup**, **Workstation**, **Lockers**, **Doors**, **Teleport**, **Text**, **Interactable**, **Waypoint** and **Speaker**. Each block's settings are on its component in the Inspector. For the numbers behind each type, see [BlockType values](/reference/enums/block-type/).
 
 {/* Screenshot: the full MER Blocks right-click menu. */}
 
@@ -127,6 +127,10 @@ A waypoint is the game's waypoint toy. Its area is a box set by the block's **Sc
 
 In SCP:SL, waypoints let players stand on objects that move. Put a waypoint around a moving platform or elevator that you [animate](/guides/animations/). This is untested with the current MER.
 
+## Speaker
+
+A speaker plays a sound file. Set the sound, its volume and range on the block's **Audio Source**. See [Speakers](/guides/speakers/#speakers-in-schematics).
+
 ## Rigidbodies
 
 Add a Unity **Rigidbody** component to any block, or to the root, to give it physics on the server. The exporter writes these settings to `<name>-Rigidbodies.json`:
@@ -140,7 +144,7 @@ Other Rigidbody settings, such as drag, are not exported. The file is only writt
 
 ## Static objects
 
-Every block exports the **Static** checkbox at the top of the Inspector. For blocks that spawn an admin toy (primitives, lights, text, interactables, waypoints, teleports and empties), MER then marks the toy as static on the network. That is cheaper for the server, but the object can't move in game. Pickups, workstations, lockers and doors ignore **Static**.
+Every block exports the **Static** checkbox at the top of the Inspector. For blocks that spawn an admin toy (primitives, lights, text, interactables, waypoints, speakers, teleports and empties), MER then marks the toy as static on the network. That is cheaper for the server, but the object can't move in game. Pickups, workstations, lockers and doors ignore **Static**.
 
 Tick **Static** for walls, floors and other parts that never move. Leave it off for anything that is moved by an animation, has a Rigidbody, or sits under something that moves.
 

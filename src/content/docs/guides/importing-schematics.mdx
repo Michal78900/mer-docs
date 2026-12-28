@@ -27,7 +27,7 @@ For a schematic that isn't in your output folder, use the field at the bottom of
 
 - **The schematic folder.** Everything is imported.
 - **A `.zip` file.** You don't need to unzip it. If it has several schematics, all of them are imported.
-- **The `.json` file.** Everything is imported if the file is still in its schematic folder. A `.json` file on its own has only the blocks, because animations and rigidbodies are in the other files.
+- **The `.json` file.** Everything is imported if the file is still in its schematic folder. A `.json` file on its own has only the blocks, because animations, rigidbodies and sounds are in the other files.
 
 The folder name must match the JSON file name inside it:
 
@@ -46,7 +46,7 @@ If they don't match, the Console shows `No json file found in the schematic dire
 
 - The hierarchy, names, positions, rotations and scales of all blocks.
 - The **Static** checkbox of every block.
-- Block settings: primitive shape, color, **Visible** and **Collidable**; light settings; pickup fields; [locker](/guides/lockers/) items, chambers and permissions; [door](/guides/doors/) type, state and permissions; workstation, text, interactable and waypoint settings.
+- Block settings: primitive shape, color, **Visible** and **Collidable**; light settings; pickup fields; [locker](/guides/lockers/) items, chambers and permissions; [door](/guides/doors/) type, state and permissions; workstation, text, interactable, waypoint and [speaker](/guides/speakers/#speakers-in-schematics) settings.
 - Teleports with their IDs, targets and cooldowns. Targets inside the same schematic are linked to the teleport objects again. Targets outside it, such as map teleports, stay as plain IDs.
 - Animators with their controllers, and Rigidbody components, unless you import only the `.json` file.
 
@@ -60,6 +60,10 @@ Files you already have are never overwritten:
 
 - If your project has the same controller and clips, the importer uses them and adds nothing.
 - If your versions are different, the importer saves the ones from the schematic as a separate copy.
+
+### Sounds
+
+The importer saves the sounds of speakers in `Assets/ImportedSounds/<schematic>/`. If your project already has the same file with the same name, the importer uses it and adds nothing.
 
 ## Limitations
 
