@@ -1,6 +1,6 @@
 ---
 title: Animations
-description: Move, rotate and scale parts of a schematic with a Unity Animator.
+description: Move parts of a schematic and animate colors and lights with a Unity Animator.
 sidebar:
   order: 1
 ---
@@ -16,10 +16,9 @@ Build animated schematics in Unity {versions.unity}. The project opens in other 
 
 ## Where the Animator can go
 
-Put the Animator on an **Empty** block and place the parts you want to animate under it.
+Usually you put the Animator on an **Empty** block and place the parts you want to animate under it. To animate a single primitive or light, you can put the Animator directly on it.
 
 - **Not on the root object.** The root, the object with the `Schematic` component, is not exported as a block. An Animator on it is ignored.
-- **Not on a light block.** MER skips Animators on lights. To move a light, put it under an animated Empty.
 - **Only on MER blocks.** The exporter only sees objects created from **MER Blocks**. An Animator on a plain Unity object (**GameObject → Create Empty**) is not exported.
 
 :::danger[Plain Unity objects cut off everything under them]
@@ -34,7 +33,7 @@ A typical hierarchy:
   - Fan an Empty block with the Animator
     - Blade1
     - Blade2
-    - Point Light moves with the fan
+    - Point Light moves with the fan and can change its color
 </FileTree>
 
 {/* Screenshot: Hierarchy with a root, an animated Empty and its children, plus the Inspector showing the Animator on the Empty. */}
@@ -46,7 +45,7 @@ A typical hierarchy:
 2. Move the parts you want to animate under the Empty.
 3. Select the Empty and open **Window → Animation → Animation**.
 4. Click **Create** and save the clip. Unity adds an Animator to the Empty and creates an Animator controller for it.
-5. Click the record button and set keyframes by moving, rotating or scaling the children or the Empty itself.
+5. Click the record button and set keyframes by moving, rotating or scaling the children or the Empty itself. You can also change the [other properties that can be animated](#what-you-can-animate).
 6. Select the clip in the **Project** window and turn on **Loop Time** if the animation should repeat.
 7. Export with **F6**.
 </Steps>
@@ -57,9 +56,29 @@ A typical hierarchy:
 
 The default state of the controller plays once when the schematic spawns. If **Loop Time** is off, the animation stops on its last frame. A short animation that doesn't loop can look as if nothing moved at all.
 
-## Don't mark animated objects as Static
+## What you can animate
 
-Every block exports the **Static** checkbox from the top of the Inspector. MER makes static objects static on the network too, so their movement is not sent to players. Leave **Static** off on the animated Empty and everything under it.
+| Object | Properties |
+|---|---|
+| Any block in the animated hierarchy | Position, rotation and scale. [Lockers](/guides/lockers/) and [doors](/guides/doors/) don't move smoothly. |
+| Primitive | **Color** (with transparency and HDR), **Visible** and **Collidable** in **Primitive Component** |
+| Light | **Color**, **Intensity**, **Range**, spot angles and shadow strength in the **Light** component |
+
+Other properties, such as the shape of a primitive or the type of a light, keep the value they were exported with.
+
+**Visible** and **Collidable** are switches, so they change at once. To fade a primitive out, animate the alpha of its **Color**.
+
+:::note[Older schematics]
+Animations of **Color**, **Visible** and **Collidable** don't play in schematics exported with SL-CustomObjects `2026.12.26` or older. Export the schematic again with a current version.
+:::
+
+:::caution[Don't overuse smooth color animations of primitives]
+The game keeps every color it has shown on a primitive in the player's memory until the end of the round. A smooth color animation that loops for the whole round keeps adding new ones. Use only a few of them, or switch between a few fixed colors instead. This doesn't apply to lights.
+:::
+
+## Don't mark moving objects as Static
+
+Every block exports the **Static** checkbox from the top of the Inspector. MER makes static objects static on the network too, so their movement is not sent to players. Leave **Static** off on everything that moves, including the blocks under a moving Empty.
 
 ## What the export produces
 

@@ -49,7 +49,7 @@ Lights exported by older versions of SL-CustomObjects have a single on/off shado
 
 ## Moving and animated lights
 
-MER doesn't attach an Animator to a light block. To move a light, put it under an Empty block and animate the Empty. See [Animations](/guides/animations/).
+An animation can move a light and change its **Color**, **Intensity**, **Range**, spot angles and shadow strength. Put the Animator on the light itself or on an Empty block above it. See [Animations](/guides/animations/).
 
 If a light never moves, you can tick **Static** at the top of the Inspector. MER then spawns it as a static object, which is cheaper for the server. Leave **Static** off for lights that move or sit under something that moves.
 

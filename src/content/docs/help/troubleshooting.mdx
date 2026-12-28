@@ -101,7 +101,7 @@ Check these in order. See [Animations](/guides/animations/) for the full setup.
 
 1. **The Animator is on the root object.** The exporter skips the root, so its Animator is never exported. Move the Animator to a block below the root.
 2. **The Animator is on a plain Unity object.** Only blocks are exported. Put it on a **MER Blocks → Empty** block.
-3. **The Animator is on a light.** MER doesn't attach Animators to light blocks. Put the light under an **Empty** block and put the Animator there.
+3. **The animation moves, but the colors don't change.** Schematics exported with SL-CustomObjects `2026.12.26` or older don't support animated **Color**, **Visible** and **Collidable** of primitives. Update SL-CustomObjects and MER, then export the schematic again. See [What you can animate](/guides/animations/#what-you-can-animate).
 4. **The animation file wasn't copied.** The server console shows `CustomSchematic-<name> block of schematic should have a <controller> animator attached, but the file does not exist!`. Copy the whole schematic folder, including the file named after the Animator controller.
 5. **The animation doesn't loop.** It plays once right after the schematic spawns and then stops. Turn on **Loop Time** on the animation clip.
 6. **The schematic was exported from another Unity version.** Export it again from Unity {versions.unity}.
