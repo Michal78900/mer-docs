@@ -411,6 +411,11 @@
 				"name": "Waypoint",
 				"value": 14,
 				"description": ""
+			},
+			{
+				"name": "Speaker",
+				"value": 15,
+				"description": ""
 			}
 		]
 	}

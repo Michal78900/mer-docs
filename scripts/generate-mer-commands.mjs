@@ -34,7 +34,7 @@ function parseCommand(path) {
 	const permission = permRaw?.replace('{Command}', name) ?? null;
 
 	// Usage lines the command prints, e.g. "mp position set (x) (y) (z)".
-	const usage = [...source.matchAll(/"((?:\\n)*(?:[^"]*?Usage:\s*)?(mp [^"\\]+))/g)].map((m) => m[2].trim());
+	const usage = [...source.matchAll(/"((?:\\n)*(?:[^"]*?Usage:\s*)?(mp [^"\\]+))/g)].map((m) => m[2].trim().replace('{foundProperty.Name}', '<property>'));
 
 	return {
 		name,

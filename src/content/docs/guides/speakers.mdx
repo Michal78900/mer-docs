@@ -1,0 +1,120 @@
+---
+title: Speakers
+description: Play your own music and sounds on a map with .wav files.
+sidebar:
+  order: 11
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+A speaker is an invisible map object that plays a sound file. Use it for music in a room, the hum of a machine or a sound that players hear in the whole area.
+
+Speakers are map objects only. You can't build them into a schematic.
+
+## Prepare the file
+
+MER plays `.wav` files from `LabAPI/configs/MER/Audio/`. MER creates the folder when the server starts.
+
+Other formats, such as `.mp3` and `.ogg`, have to be converted first. Changing the extension isn't enough. You can convert a file with [Audacity](https://www.audacityteam.org/) (export it as WAV, 16-bit PCM) or with [FFmpeg](https://ffmpeg.org/):
+
+```
+ffmpeg -i music.mp3 -c:a pcm_s16le music.wav
+```
+
+The sample rate and the number of channels don't matter: MER converts the sound to mono, 48 kHz. Stereo is lost.
+
+A loaded sound uses about 11.5 MB of the server's memory per minute, so keep long tracks to a minimum.
+
+## Place a speaker
+
+<Steps>
+1. Create a speaker.
+
+   <Tabs>
+   <TabItem label="Tool gun">
+   Get the tool gun with `mp tg`. Switch the object type to **Speaker** (the reload and drop keys cycle through the types), turn the flashlight on and shoot where you want the speaker.
+   </TabItem>
+   <TabItem label="Command">
+   Look at a surface and run `mp create speaker`. To place it at exact world coordinates, run `mp create speaker <x> <y> <z>`.
+   </TabItem>
+   </Tabs>
+
+2. Select the speaker, if it isn't selected yet, and choose the file. The `.wav` extension is optional:
+
+   ```
+   mp modify audiofile music
+   ```
+
+   The sound starts right away.
+
+3. Change the volume and the range if you need to. See [Settings](#settings).
+
+4. Save the map with `mp save <name>`.
+</Steps>
+
+To silence a speaker without deleting it, run `mp modify audiofile ""`.
+
+## Settings
+
+Change them with `mp modify <property> <value>` on the selected speaker.
+
+| Property | Default | What it does |
+|---|---|---|
+| `AudioFile` | empty | The name of the file in the `Audio` folder. |
+| `Volume` | `1` | How loud the sound is. `0.5` is half. |
+| `Loop` | `true` | Plays the sound over and over. With `false` it plays once. |
+| `IsSpatial` | `true` | The sound comes from the place where the speaker is. With `false` it is equally loud everywhere in range. |
+| `MinDistance` | `1` | The distance in meters from which the sound starts to get quieter. |
+| `MaxDistance` | `15` | The distance in meters from which the sound can't be heard. |
+
+In the map file, a speaker looks like this:
+
+```yaml title="LabAPI/configs/MER/Maps/MyMap.yml"
+speakers:
+  47dadd42:
+    audio_file: music
+    volume: 1
+    loop: true
+    is_spatial: true
+    min_distance: 1
+    max_distance: 15
+    position: (-15.483, 0.960, 0.402)
+    room: LightContainment_Endroom_LczClassDSpawn
+    index: 0
+```
+
+The map only has the name of the file. To use the map on another server, copy the file from the `Audio` folder too.
+
+## When the sound starts
+
+A sound starts when its speaker appears, so when the map is loaded. There is no setting that delays it. To play a sound at a certain moment, put the speaker on a separate map and [load that map on an event](/guides/loading-maps-on-events/). For example, this plays the speakers of the `WarheadMusic` map when the warhead countdown starts:
+
+```yaml title="LabAPI/configs/7777/MER/config.yml"
+on_warhead_started:
+- load:WarheadMusic
+on_warhead_stopped:
+- unload:WarheadMusic
+```
+
+A speaker with `loop: false` on a map loaded by `on_waiting_for_players` plays in the lobby, before the round starts.
+
+If you replace a file in the `Audio` folder, load the map again to hear the new sound.
+
+## Many speakers
+
+Speakers with the same file and the same `Loop` setting play in sync. Place several of them to cover a big area. This includes the copies of a speaker with `index: -1` (see [Rooms](/guides/rooms/)).
+
+A speaker that joins others plays from the current moment, not from the beginning.
+
+Every **different** sound is a separate stream from the server to the players. A stream uses up to 120 kb/s for each player who gets it. MER sends it to players near the speakers and to spectators and SCP-079, who can listen from another place. Many different sounds in one place use the most bandwidth.
+
+## See speakers in game
+
+Speakers are invisible. Run `mp indicators` to show a small cube for every speaker, and run it again to hide them.
+
+- An **orange** cube has a file.
+- A **white** cube has no file.
+
+{/* Screenshot: an orange and a white speaker indicator in a room */}
+
+If a speaker is silent, see [A speaker doesn't play](/help/troubleshooting/#a-speaker-doesnt-play).
