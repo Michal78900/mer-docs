@@ -89,7 +89,7 @@ Common mistakes:
 - **A zip file that is still there.** MER unpacks `.zip` files and deletes them. If yours stays, see [A .zip file isn't unpacked](#a-zip-file-isnt-unpacked).
 - **Only the `.json` file.** If you put `Schematics/MySchematic.json` there, MER moves it into a `MySchematic` folder the first time it loads the schematic. Animations and rigidbodies are separate files, so copy the whole folder instead.
 
-**Cause:** the name contains `-`. `mp list` and the tool gun's schematic list hide every name with `-`, because MER uses it to skip files like `<name>-Rigidbodies.json`.
+**Cause:** the name contains `-`. `mp list` and `mp schematic` hide every name with `-`, because MER uses it to skip files like `<name>-Rigidbodies.json`.
 
 **Fix:** `mp create <name>` still works with the full name. To see the schematic in the lists, rename the root object in Unity without `-` and export again.
 

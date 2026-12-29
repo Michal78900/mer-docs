@@ -65,7 +65,7 @@
 				"li",
 				"ls"
 			],
-			"description": "Shows the list of all available maps.",
+			"description": "Shows the list of all available maps and schematics, or the objects nearest to you (near).",
 			"permission": "mpr.list",
 			"usage": [],
 			"isParent": false,
@@ -249,6 +249,22 @@
 			"subcommands": []
 		},
 		{
+			"name": "schematic",
+			"aliases": [
+				"sch",
+				"schem"
+			],
+			"description": "Chooses the schematic which your tool gun creates. Without a name, lists all schematics.",
+			"permission": "mpr.schematic",
+			"usage": [
+				"mp schematic (name)"
+			],
+			"isParent": false,
+			"playerOnly": true,
+			"file": "MER/Commands/ToolGunLike/Schematic.cs",
+			"subcommands": []
+		},
+		{
 			"name": "create",
 			"aliases": [
 				"cr",
@@ -273,7 +289,7 @@
 				"remove",
 				"rm"
 			],
-			"description": "Deletes the object which you are looking at.",
+			"description": "Deletes the object which you are looking at, the one with the given ID or the last one you created or selected (last).",
 			"permission": "mpr.delete",
 			"usage": [],
 			"isParent": false,
@@ -287,7 +303,7 @@
 				"sel",
 				"choose"
 			],
-			"description": "Selects the object which you are looking at.",
+			"description": "Selects the object which you are looking at, the one with the given ID or the last one you created or selected (last).",
 			"permission": "mpr.select",
 			"usage": [],
 			"isParent": false,

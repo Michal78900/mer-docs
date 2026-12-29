@@ -31,7 +31,7 @@ If an object is selected when you use **Empty (Schematic)**, you get a plain emp
 The name has two rules:
 
 - **No spaces.** SL-CustomObjects removes them and logs an error.
-- **No `-` (hyphen).** MER can still spawn such a schematic, but `mp list` and the tool gun's schematic list skip any name that contains `-`.
+- **No `-` (hyphen).** MER can still spawn such a schematic, but `mp list` and `mp schematic` skip any name that contains `-`.
 
 Leave the root's scale at `1, 1, 1`. SL-CustomObjects resets any other scale on the root and logs an error.
 
@@ -124,11 +124,9 @@ You don't need to restart the server. MER reads the schematic file each time it 
    </TabItem>
    <TabItem label="Tool gun">
    1. Run `mp tg` to get the tool gun.
-   2. Open the game settings. In the server-specific settings, under **MapEditorReborn**, pick `FirstShelter` in **Schematic Name**.
-   3. Hold the tool gun with its flashlight on and without aiming down sights. The tool gun starts on the schematic type, and the hint on your screen shows **CREATE** and the schematic name.
+   2. Run `mp schematic FirstShelter` to choose what the tool gun creates.
+   3. Hold the tool gun with its flashlight on and without aiming down sights. The hint on your screen shows **CREATE** and the schematic name.
    4. Shoot at the floor.
-
-   The schematic list is filled in when you get the tool gun. If you add schematics later, run `mp tg` twice to drop and take the tool gun again. If the dropdown doesn't show up, use the command instead.
    </TabItem>
    </Tabs>
 </Steps>
