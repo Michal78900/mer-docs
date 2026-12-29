@@ -66,9 +66,15 @@ Every action has a command too, which works without the tool gun:
 - `mp create` lists the object types. `mp create <type>` places one where you look, and `mp create <type> <x> <y> <z>` places it at those world coordinates. The type can be a name such as `Primitive` or its number. Any other name is treated as a schematic name.
 - `mp select` selects the object you look at. If you look at nothing, it clears the selection.
 - `mp delete` deletes the object you look at.
+- `mp select last` and `mp delete last` work on the last object you created or selected, so you don't have to aim at it.
 - `mp select <id>` and `mp delete <id>` work on the object with that ID, wherever it is.
+- `mp list near` lists the 10 objects nearest to you with their IDs.
 
-Shooting or looking at any solid part of a schematic selects or deletes the whole schematic. A schematic with no collidable blocks can only be selected or deleted by ID.
+:::caution[Check before you delete]
+Running `mp delete last` again deletes the object you created or selected before that one. MER can't undo it. Run `mp select last` first if you aren't sure which object is next.
+:::
+
+Shooting or looking at any solid part of a schematic selects or deletes the whole schematic. You can't aim at a schematic with no collidable blocks. Use `last`, or find its ID with `mp list near`.
 
 ## The hint
 
