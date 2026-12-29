@@ -249,6 +249,22 @@
 			"subcommands": []
 		},
 		{
+			"name": "schematic",
+			"aliases": [
+				"sch",
+				"schem"
+			],
+			"description": "Chooses the schematic which your tool gun creates. Without a name, lists all schematics.",
+			"permission": "mpr.schematic",
+			"usage": [
+				"mp schematic (name)"
+			],
+			"isParent": false,
+			"playerOnly": true,
+			"file": "MER/Commands/ToolGunLike/Schematic.cs",
+			"subcommands": []
+		},
+		{
 			"name": "create",
 			"aliases": [
 				"cr",
