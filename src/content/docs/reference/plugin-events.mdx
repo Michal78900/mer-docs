@@ -1,0 +1,103 @@
+---
+title: Plugin events
+description: The events MER raises for other plugins, what each one contains, and how to handle them.
+sidebar:
+  order: 5
+---
+
+Other LabAPI plugins can react to what happens in MER. Reference `MER.dll` in your project and subscribe to the events below. The event classes are in the `MER.Events.Handlers` namespace and their arguments in `MER.Events.Arguments`.
+
+| Event | Raised when |
+|---|---|
+| `Schematic.SchematicSpawning` | A schematic is about to spawn. Set `IsAllowed` to `false` to stop it. |
+| `Schematic.SchematicSpawned` | A schematic has spawned, on a map or on its own. |
+| `Schematic.SchematicDestroyed` | A schematic was destroyed. |
+| `Schematic.ButtonInteracted` | A player used a [pickup that works as a button](/guides/interactive-blocks/#pickups-as-buttons). |
+| `Interactable.Interacted` | A player used an [interactable](/guides/interactive-blocks/#interactable) on a map or in a schematic. |
+| `MapObject.Spawned` | An object of a map has spawned. |
+| `MapObject.Edited` | A player changed an object of a map. |
+
+Subscribe when your plugin is enabled and unsubscribe when it is disabled:
+
+```csharp
+using MER.Events.Arguments;
+using MER.Events.Handlers;
+
+public override void Enable() => MapObject.Spawned += OnSpawned;
+
+public override void Disable() => MapObject.Spawned -= OnSpawned;
+```
+
+## Interactables
+
+`Interactable.Interacted` is raised when a player uses an interactable, or finishes holding it if it has an interaction duration. It isn't raised for locked interactables or for ones spawned by other plugins.
+
+| Property | Value |
+|---|---|
+| `Player` | The player who used it. |
+| `Interactable` | LabAPI's `InteractableToy`. |
+| `BlockName` | The name of the block in the schematic. `null` if the interactable is placed directly on a map. |
+| `Schematic` | The schematic it belongs to. `null` if the interactable is placed directly on a map. |
+| `MapEditorObject` | The map object of the interactable or of its schematic, with its `Id`, `MapName` and `Base.CustomData`. `null` if the schematic isn't a part of a map. |
+
+This example plays an animation when a player uses the block named `OpenButton`:
+
+```csharp
+// Interactable.Interacted += OnInteracted;
+private void OnInteracted(InteractableInteractedEventArgs ev)
+{
+	if (ev.Schematic?.Name == "MyGate" && ev.BlockName == "OpenButton")
+		ev.Schematic.AnimationController.Play("Open");
+}
+```
+
+## Map objects
+
+`MapObject.Spawned` has one property, `MapEditorObject`. The event is raised after the whole map has spawned, once for every object. An object with `index: -1` has a copy in every matching room, and each copy raises its own event.
+
+```csharp
+// MapObject.Spawned += OnSpawned;
+private void OnSpawned(MapObjectSpawnedEventArgs ev)
+{
+	if (ev.MapEditorObject.Base.CustomData == "boss room")
+		Logger.Info($"Found {ev.MapEditorObject.Id} in {ev.MapEditorObject.MapName}");
+}
+```
+
+`MapObject.Edited` is raised after a player changes an object with `mp modify`, `mp position`, `mp rotation` or `mp scale`. It is raised once per change, no matter how many copies the object has.
+
+| Property | Value |
+|---|---|
+| `MapEditorObject` | The object the player selected. |
+| `Player` | The player who changed it. |
+| `PropertyName` | The name of the changed property, for example `CustomData`, `Position`, `Id` or `MapName`. |
+| `OldValue`, `NewValue` | The value before and after the change. They have the type of the property and can be `null`. |
+
+```csharp
+// MapObject.Edited += OnEdited;
+private void OnEdited(MapObjectEditedEventArgs ev)
+{
+	if (ev.PropertyName == "CustomData")
+		Logger.Info($"{ev.Player.Nickname} changed {ev.OldValue} to {ev.NewValue}");
+}
+```
+
+Some changes make MER spawn the object again, for example a new door type or any change to a locker. `MapObject.Edited` then contains the old object, which is about to disappear, and `MapObject.Spawned` follows for the new one. Changing the ID or the map of an object spawns every object of the affected maps again.
+
+Doors of the facility that a map overrides are not MER's objects, so they don't raise these events.
+
+## Order of handlers
+
+If several plugins handle the same MER event, LabAPI's `[EventPriority]` attribute sets the order. Handlers with a higher priority run first, and the default is `Medium`:
+
+```csharp
+using LabApi.Events.Attributes;
+using LabApi.Loader.Features.Plugins.Enums;
+
+[EventPriority(LoadPriority.High)]
+private void OnSpawned(MapObjectSpawnedEventArgs ev)
+```
+
+:::caution[Recompile older plugins]
+A plugin that uses MER events and was built against MER `2026.12.26.1` or older fails with a `MissingMethodException` on newer versions. Build it again with the new `MER.dll`. Code that subscribes with `+=` and `-=` doesn't need changes.
+:::

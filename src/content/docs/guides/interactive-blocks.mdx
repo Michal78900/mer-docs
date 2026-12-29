@@ -68,19 +68,7 @@ private void OnButtonInteracted(ButtonInteractedEventArgs ev)
 
 `ev.Button` is the pickup, `ev.Player` the player who pressed it and `ev.Schematic` the schematic it belongs to.
 
-If several plugins handle the same MER event, LabAPI's `[EventPriority]` attribute sets the order. Handlers with a higher priority run first, and the default is `Medium`:
-
-```csharp
-using LabApi.Events.Attributes;
-using LabApi.Loader.Features.Plugins.Enums;
-
-[EventPriority(LoadPriority.High)]
-private void OnButtonInteracted(ButtonInteractedEventArgs ev)
-```
-
-:::caution[Recompile older plugins]
-A plugin that uses MER events and was built against MER `2026.12.26.1` or older fails with a `MissingMethodException` on newer versions. Build it again with the new `MER.dll`. Code that subscribes with `+=` and `-=` doesn't need changes.
-:::
+See [Plugin events](/reference/plugin-events/) for the other events of MER and the order of handlers.
 
 ## Workstation
 
@@ -115,10 +103,10 @@ An interactable is an invisible area that players can interact with. It has thre
 
 - **Shape**: Box, Sphere or Capsule. The Scene view shows its collider. Scale the block to change its size.
 - **Interaction Duration**: how long a player has to interact, in seconds. `0` is instant.
-- **Is Locked**: passed to the game's toy as its locked state.
+- **Is Locked**: players can't use it.
 
 :::note
-MER spawns the interactable but has no event of its own for it. Nothing happens when a player uses it unless another plugin handles it, for example with LabAPI's `OnPlayerSearchingToy` and `OnPlayerSearchedToy` in a `CustomEventsHandler`.
+Nothing happens when a player uses an interactable unless another plugin handles MER's `Interactable.Interacted` event. The event contains the name of the block, so give each interactable its own name. See [Plugin events](/reference/plugin-events/#interactables) for an example.
 :::
 
 ## Waypoint

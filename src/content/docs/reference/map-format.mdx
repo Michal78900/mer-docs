@@ -58,21 +58,9 @@ schematics:
 
 In game, set it on the selected object with `mp modify customdata <text>` and clear it with `mp modify customdata ""`. The console joins several spaces in a row into one, so write such text in the file instead.
 
-A plugin can read the text of a schematic when it spawns:
+A plugin can read the text when an object spawns, and react when a player changes it. See [Plugin events](/reference/plugin-events/#map-objects).
 
-```csharp
-using MER.Events.Arguments;
-
-// MER.Events.Handlers.Schematic.SchematicSpawned += OnSchematicSpawned;
-private void OnSchematicSpawned(SchematicSpawnedEventArgs ev)
-{
-	string? data = ev.Schematic.MapEditorObject?.Base.CustomData;
-	if (data == "boss room")
-		Logger.Info($"{ev.Schematic.Name} is the boss room");
-}
-```
-
-MER has no events for other objects yet. To find them, go through the loaded maps:
+To find objects that are already spawned, go through the loaded maps:
 
 ```csharp
 using MER.Features;
