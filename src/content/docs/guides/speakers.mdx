@@ -123,6 +123,8 @@ MER always plays the original file, so the import settings of the sound in Unity
 
 The sound starts when the schematic spawns. If the schematic has [animations](/guides/animations/), MER keeps the sound in time with them: it skips the part of the sound that should have played while the file was loading. A `.wav` file loads the fastest, so it loses the least. A long `.mp3` can lose more than a second.
 
+An animation can also change the volume and range of a speaker, for example to fade the sound out. The sound keeps playing at volume 0. See [What you can animate](/guides/animations/#what-you-can-animate).
+
 Two copies of the same schematic play their sounds in sync.
 
 Speakers in schematics need MER and SL-CustomObjects from the same release or newer. Older versions of MER load the schematic without the sound.

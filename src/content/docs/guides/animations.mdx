@@ -1,6 +1,6 @@
 ---
 title: Animations
-description: Move parts of a schematic and animate colors and lights with a Unity Animator.
+description: Move parts of a schematic and animate colors, lights and speakers with a Unity Animator.
 sidebar:
   order: 1
 ---
@@ -16,7 +16,7 @@ Build animated schematics in Unity {versions.unity}. The project opens in other 
 
 ## Where the Animator can go
 
-Usually you put the Animator on an **Empty** block and place the parts you want to animate under it. To animate a single primitive or light, you can put the Animator directly on it.
+Usually you put the Animator on an **Empty** block and place the parts you want to animate under it. To animate a single primitive, light or speaker, you can put the Animator directly on it.
 
 - **Not on the root object.** The root, the object with the `Schematic` component, is not exported as a block. An Animator on it is ignored.
 - **Only on MER blocks.** The exporter only sees objects created from **MER Blocks**. An Animator on a plain Unity object (**GameObject → Create Empty**) is not exported.
@@ -63,8 +63,9 @@ The default state of the controller plays once when the schematic spawns. If **L
 | Any block in the animated hierarchy | Position, rotation and scale. [Lockers](/guides/lockers/) and [doors](/guides/doors/) don't move smoothly. |
 | Primitive | **Color** (with transparency and HDR), **Visible** and **Collidable** in **Primitive Component** |
 | Light | **Color**, **Intensity**, **Range**, spot angles and shadow strength in the **Light** component |
+| [Speaker](/guides/speakers/#speakers-in-schematics) | **Volume**, **Min Distance** and **Max Distance** in the **Audio Source** component |
 
-Other properties, such as the shape of a primitive or the type of a light, keep the value they were exported with.
+Other properties, such as the shape of a primitive, the type of a light or the sound of a speaker, keep the value they were exported with.
 
 **Visible** and **Collidable** are switches, so they change at once. To fade a primitive out, animate the alpha of its **Color**.
 
