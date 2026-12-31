@@ -24,7 +24,7 @@ This page describes versions of SL-CustomObjects newer than `2026.12.28.3`. In o
 1. Select a block of your schematic. To copy several blocks at once, put them under an Empty block (**MER Blocks → Empty (Schematic)**) and select the Empty.
 2. Click **Add Component** in the Inspector and search for `Array Modifier` or `Mirror Modifier`.
 3. Change the settings until the preview looks right.
-4. Click **Apply** to turn the preview into real blocks, or leave the modifier as it is and [export with F6](#export-without-applying).
+4. Click **Apply** to turn the preview into real blocks, or leave the modifier as it is and [export the schematic](#export-without-applying).
 </Steps>
 
 {/* Screenshot: a cube with an Array and a Mirror below it, the preview in the Scene view and the Inspector. */}
@@ -70,11 +70,9 @@ The button applies all modifiers on the object and its children at once. When th
 
 ## Export without applying
 
-**F6** and the **Export** button in **SchematicManager → Export** apply all modifiers for the export. Unity enters play mode to do that. Leave play mode after the export, and your scene still has the modifiers with their settings.
+You don't have to apply modifiers before you [export a schematic](/guides/exporting-schematics/). The exported files contain all the copies, and the modifiers stay in your scene, so you can still change them.
 
-:::caution[Exporting a single schematic skips modifiers]
-Double-clicking a schematic in the Export tab and the **Compile** button in the Inspector export only the original blocks, without the copies. Use **F6**, or apply the modifiers first.
-:::
+Modifiers on the root object, the one with the `Schematic` component, are skipped. Put the blocks under an Empty and add the modifier to it.
 
 :::caution[Teleports]
 Copies of a teleport have the same **Id** as the original, which stops the export. Apply the modifiers, then right-click the teleport component of every copy and choose **Regenerate Id**. See [Teleports](/guides/teleports/).
