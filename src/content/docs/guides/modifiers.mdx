@@ -1,0 +1,81 @@
+---
+title: Modifiers
+description: Repeat and mirror parts of a schematic in Unity with the Array and Mirror modifiers.
+sidebar:
+  order: 7
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Modifiers make copies of a block, so you don't have to place every one of them by hand. They show a preview first, and you can change their settings at any time until you apply them. If you know modifiers from Blender, these work in a similar way.
+
+| Modifier | What it does |
+|---|---|
+| **Array Modifier** | Repeats the block in a row |
+| **Mirror Modifier** | Makes a mirrored copy of the block |
+
+:::note[Older versions]
+This page describes versions of SL-CustomObjects newer than `2026.12.28.3`. In older ones **Apply** is a checkbox, several modifiers on one object don't work together, and **Mirror Modifier** doesn't mirror rotations.
+:::
+
+## Add a modifier
+
+<Steps>
+1. Select a block of your schematic. To copy several blocks at once, put them under an Empty block (**MER Blocks → Empty (Schematic)**) and select the Empty.
+2. Click **Add Component** in the Inspector and search for `Array Modifier` or `Mirror Modifier`.
+3. Change the settings until the preview looks right.
+4. Click **Apply** to turn the preview into real blocks, or leave the modifier as it is and [export with F6](#export-without-applying).
+</Steps>
+
+{/* Screenshot: a cube with an Array and a Mirror below it, the preview in the Scene view and the Inspector. */}
+
+The preview shows only primitives. Other blocks, such as lights and doors, are copied too, but you see them only after you apply the modifier. One-sided shapes, such as **Quad** and **Triangle**, are invisible from behind, so the preview also draws their outline.
+
+The checkbox next to the name of a modifier only hides its preview. The modifier still works when you apply or export it. To get rid of it, remove the component.
+
+## Array
+
+- **Count** is the number of blocks in the row, together with the original.
+- **Relative Offset** is the distance from one block to the next, in units along the axes of the parent. With `1, 0, 0`, cubes of the default size touch each other.
+
+## Mirror
+
+Choose the axes in **Axis X**, **Axis Y** and **Axis Z**. The mirror stands in the center of the block's **parent**, not of the block itself. Move the block away from the center first, or the copy ends up in the same place as the original.
+
+Two axes checked in one modifier still make a single copy, on the opposite side. To get a copy on every side, use one **Mirror Modifier** for each axis.
+
+Doors, lockers, workstations and pickups are moved and turned to the mirrored side, but their models stay the same. Text stays readable.
+
+:::caution[Animations are not mirrored]
+A mirrored copy plays the same animation as the original, with the same positions and rotations.
+:::
+
+## Combine modifiers
+
+Modifiers on one object work from top to bottom, and each one gets the result of the previous one. To change the order, right-click the name of a modifier and choose **Move Up** or **Move Down**.
+
+| Modifiers | Result |
+|---|---|
+| **Array**, then **Array** with a different offset | A grid |
+| **Array**, then **Mirror** | A row and its mirrored copy |
+| **Mirror** on X, then **Mirror** on Z | Four copies, one in each quarter |
+
+Modifiers on children work before the ones on their parent. For example, put an **Array Modifier** on a fence post and a **Mirror Modifier** on the Empty that holds the whole fence.
+
+## Apply
+
+The button applies all modifiers on the object and its children at once. When there are more of them, it is called **Apply all modifiers**. The copies become ordinary blocks that you can move and change one by one, and the modifiers disappear.
+
+**Ctrl+Z** brings the modifiers back.
+
+## Export without applying
+
+**F6** and the **Export** button in **SchematicManager → Export** apply all modifiers for the export. Unity enters play mode to do that. Leave play mode after the export, and your scene still has the modifiers with their settings.
+
+:::caution[Exporting a single schematic skips modifiers]
+Double-clicking a schematic in the Export tab and the **Compile** button in the Inspector export only the original blocks, without the copies. Use **F6**, or apply the modifiers first.
+:::
+
+:::caution[Teleports]
+Copies of a teleport have the same **Id** as the original, which stops the export. Apply the modifiers, then right-click the teleport component of every copy and choose **Regenerate Id**. See [Teleports](/guides/teleports/).
+:::
