@@ -16,6 +16,10 @@ Other LabAPI plugins can react to what happens in MER. Reference `MER.dll` in yo
 | `Interactable.Interacted` | A player used an [interactable](/guides/interactive-blocks/#interactable) on a map or in a schematic. |
 | `MapObject.Spawned` | An object of a map has spawned. |
 | `MapObject.Edited` | A player changed an object of a map. |
+| `Maps.Loaded` | A map has loaded. |
+| `Maps.Unloaded` | A map was unloaded. |
+| `Teleport.Teleporting` | A player is about to be teleported. Set `IsAllowed` to `false` to stop it, or change `Target`. |
+| `Teleport.Teleported` | A player was teleported. |
 
 Subscribe when your plugin is enabled and unsubscribe when it is disabled:
 
@@ -85,6 +89,44 @@ private void OnEdited(MapObjectEditedEventArgs ev)
 Some changes make MER spawn the object again, for example a new door type or any change to a locker. `MapObject.Edited` then contains the old object, which is about to disappear, and `MapObject.Spawned` follows for the new one. Changing the ID or the map of an object spawns every object of the affected maps again.
 
 Doors of the facility that a map overrides are not MER's objects, so they don't raise these events.
+
+## Maps
+
+`Maps.Loaded` and `Maps.Unloaded` have two properties: `Map`, with the settings of all its objects, and `Name`.
+
+- Loading a map that is already loaded raises `Maps.Unloaded` and then `Maps.Loaded`. Saving a map loads it again, so it raises them too.
+- When `Maps.Loaded` is raised, the objects are already spawned and you can find them in `Map.SpawnedObjects`. `MapObject.Spawned` follows for each of them a moment later.
+- When `Maps.Unloaded` is raised, the objects of the map are already destroyed.
+- After a round restart, `Maps.Unloaded` is raised for every map from the previous round.
+- `Untitled`, the map with new objects that aren't saved yet, doesn't raise these events.
+
+```csharp
+// Maps.Loaded += OnLoaded;
+private void OnLoaded(MapLoadedEventArgs ev) =>
+	Logger.Info($"{ev.Name} has {ev.Map.SpawnedObjects.Count} objects");
+```
+
+## Teleports
+
+These events are raised for [teleports](/guides/teleports/) on maps and in schematics. They aren't raised during the cooldown or if the teleport has no target.
+
+| Property | Value |
+|---|---|
+| `Player` | The player who entered the teleport. |
+| `Teleport` | The teleport they entered. Its `Schematic` is `null` for a teleport placed on a map, and its `MapEditorObject` is `null` for one in a schematic. |
+| `Target` | The teleport they are sent to. In `Teleporting` you can set any other teleport. All of them are in `TeleportObject.Instances`. |
+| `IsAllowed` | Only in `Teleporting`. If you set it to `false`, the player stays in place and the cooldown doesn't start. |
+
+This example lets only SCPs use one of the teleports:
+
+```csharp
+// Teleport.Teleporting += OnTeleporting;
+private void OnTeleporting(TeleportingEventArgs ev)
+{
+	if (ev.Teleport.Id == "3f2a9c1b" && !ev.Player.IsSCP)
+		ev.IsAllowed = false;
+}
+```
 
 ## Order of handlers
 
