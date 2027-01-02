@@ -257,7 +257,7 @@
 			"description": "Chooses the schematic which your tool gun creates. Without a name, lists all schematics.",
 			"permission": "mpr.schematic",
 			"usage": [
-				"mp schematic (name)"
+				"mp schematic (name or a part of it)"
 			],
 			"isParent": false,
 			"playerOnly": true,

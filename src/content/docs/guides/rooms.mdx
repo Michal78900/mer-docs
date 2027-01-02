@@ -41,9 +41,9 @@ When you create an object with the tool gun or `mp create`, MER looks at the poi
 
 `mp create <object> <x> <y> <z>` takes world coordinates. MER finds the room at that point and converts the position for you.
 
-While you hold the tool gun, the bottom line of the hint shows the room you are in. For a room that exists once it shows just the name, like `LightContainment_Endroom_LczClassDSpawn`. For a room with several copies it adds two numbers in brackets: the index of the copy you're in and the number of copies, so `(1) (3)` means the second of three.
+While you have the tool gun, the top left corner of the HUD shows the room you are in, like `LightContainment_Endroom_LczClassDSpawn`. For a room with several copies it adds the `index` of the copy you're in and the number of copies, for example `index 1, 3 copies`.
 
-{/* Screenshot: tool gun hint HUD, bottom lines showing position and the room string with index and count */}
+{/* Screenshot: top left corner of the HUD with the room, its index and positions */}
 
 A new object stays in its room for good. Moving it later with `mp position` doesn't move it to another room.
 
