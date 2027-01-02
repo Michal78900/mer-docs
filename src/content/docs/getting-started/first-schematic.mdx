@@ -124,8 +124,8 @@ You don't need to restart the server. MER reads the schematic file each time it 
    </TabItem>
    <TabItem label="Tool gun">
    1. Run `mp tg` to get the tool gun.
-   2. Run `mp schematic FirstShelter` to choose what the tool gun creates.
-   3. Hold the tool gun with its flashlight on and without aiming down sights. The hint on your screen shows **CREATE** and the schematic name.
+   2. Run `mp schematic FirstShelter` to choose what the tool gun creates. You can also press I with the tool gun in your hand and choose it from the list with R and T.
+   3. Hold the tool gun with its flashlight on and without aiming down sights. The HUD shows **CREATE** and the schematic name.
    4. Shoot at the floor.
    </TabItem>
    </Tabs>
@@ -133,9 +133,9 @@ You don't need to restart the server. MER reads the schematic file each time it 
 
 The shelter appears where you aimed. It is now an object in the map called **Untitled**, the in-memory map where every new object goes.
 
-With **AutoSelect** on (the default), the new object is selected right away. A hint on your screen shows the selected object: its map (`Untitled`), its ID (8 characters) and its properties, such as `SchematicName`, `Position`, `Rotation`, `Scale`, `Room` and `Index`.
+With **AutoSelect** on (the default), the new object is selected right away. The HUD on your screen shows the selected object: its map (`Untitled`), its ID (8 characters) and its properties, such as `SchematicName`, `Position`, `Rotation`, `Scale`, `Room` and `Index`.
 
-{/* Screenshot: the shelter in game with the hint HUD showing the selected object. */}
+{/* Screenshot: the shelter in game with the HUD showing the selected object. */}
 
 ## Move it
 
@@ -146,7 +146,7 @@ The commands below change the selected object. If nothing is selected, look at t
 - `mp position bring` moves it to where you stand.
 - `mp position grab` attaches it to your view. Walk and look around, then run `mp position grab` again to drop it.
 
-MER stores the position relative to the room the object is in, so `mp position set` takes room coordinates, not world coordinates. The `Room` property in the hint shows which room that is. See [Rooms](/guides/rooms/).
+MER stores the position relative to the room the object is in, so `mp position set` takes room coordinates, not world coordinates. The `Room` property in the HUD shows which room that is. See [Rooms](/guides/rooms/).
 
 More editing commands are in [Your first map](/getting-started/first-map/).
 

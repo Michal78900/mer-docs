@@ -7,7 +7,7 @@ sidebar:
 
 import { Steps, FileTree } from '@astrojs/starlight/components';
 
-A map is a set of objects you place in game: primitives, lights, doors, spawnpoints, schematics and more. MER saves each map as a `.yml` file in `LabAPI/configs/MER/Maps`. In this tutorial you place objects with the tool gun, edit them with commands and save them into a map.
+A map is a set of objects you place in game: primitives, lights, doors, spawnpoints, schematics and more. MER saves each map as a `.yml` file in `LabAPI/configs/MER/Maps`. In this tutorial you place and edit objects with the tool gun and commands, then save them into a map.
 
 You need MER installed and permissions to use its commands. See [Installing the plugin](/getting-started/server-install/) and [Permissions](/getting-started/permissions/). Each command checks its own permission, for example `mpr.toolgun` for `mp tg`.
 
@@ -16,13 +16,13 @@ You need MER installed and permissions to use its commands. See [Installing the 
 <Steps>
 1. Join your server, start the round and play as a human class. The tool gun is an inventory item, so you need an inventory with a free slot.
 2. In the Remote Admin console, run `mp tg`. You get a COM-18 with no ammo in it: the tool gun.
-3. Take it out. A hint appears on your screen with the tool gun's mode, your position and the room you are in.
+3. Take it out. MER shows a HUD on your screen with the tool gun's mode, your position and the room you are in. For the first 10 seconds it also lists the controls.
 </Steps>
 
 Run `mp tg` again to remove the tool gun.
 
 :::note
-The hint only runs after the round has started.
+The HUD only works after the round has started.
 :::
 
 ## Tool gun modes
@@ -31,34 +31,48 @@ The tool gun never fires real shots. Pulling the trigger runs the current mode, 
 
 | Flashlight | ADS | Mode | Shooting does |
 |---|---|---|---|
-| On | No | **CREATE** | Places the chosen object type where you aim. |
-| Off | No | **DELETE** | Deletes the object you aim at. |
+| On | No | **CREATE** | Places the chosen object where you aim. |
 | On | Yes | **SELECT** | Selects the object you aim at. Aiming at nothing clears the selection. |
-| Off | Yes | none | Nothing. |
+| Off | No | **EDIT** | Grabs or selects the object you aim at. See [Edit with the tool gun](#edit-with-the-tool-gun). |
+| Off | Yes | **DELETE** | Deletes the object you aim at. |
 
-The hint shows the mode in color: green **CREATE**, red **DELETE** or yellow **SELECT**. Below the mode it shows the object type you will create, or the name of the object you aim at.
+:::caution[Changed modes]
+In MER 2026.12.31.1 and older, shooting with the flashlight off and without ADS deleted objects. Now it edits them, and you have to aim down sights to delete.
+:::
+
+The object you aim at gets a frame in the color of the action: yellow for selecting, blue for grabbing and red for deleting. Its name, distance, ID and map are shown below the crosshair.
 
 The tool gun reaches objects and surfaces up to 100 meters away.
 
-{/* Screenshot: tool gun in CREATE mode with the hint showing CREATE and PRIMITIVE. */}
+{/* Screenshot: tool gun in CREATE mode with the HUD showing CREATE and the list of types. */}
+
+## Controls
+
+These are the game's default keys. If you changed them in the game's settings, use yours.
+
+| Key | In CREATE | In EDIT |
+|---|---|---|
+| Reload (R) | Previous type or schematic | Decreases the value |
+| Throw item (T) | Next type or schematic | Increases the value |
+| Inspect (I) | Opens and closes the list of schematics | Next option |
+
+MER cancels the throw, so the tool gun stays in your hand. The game doesn't let you inspect a weapon while you aim down sights.
 
 ## Choose what to create
 
-The tool gun cycles through the object types in the order of [ToolGunObjectType](/reference/enums/tool-gun-object-type/), starting with **Schematic**:
+In the **CREATE** mode, press R and T to go through the object types, in the order of [ToolGunObjectType](/reference/enums/tool-gun-object-type/). The list wraps around at both ends.
 
-- **Reload** switches to the previous type.
-- **Dropping the tool gun** switches to the next type. MER cancels the drop, so the tool gun stays in your hand.
+Schematics have their own list. Press I to open it, choose a schematic with R and T, and press I again to go back to the types. The last 5 schematics you created are at the top, and the rest are in alphabetical order.
 
-The list wraps around at both ends.
-
-For the **Schematic** type, choose the schematic with `mp schematic <name>`. This also switches the tool gun to the **Schematic** type. `mp schematic` without a name lists all schematics. The tool gun creates nothing until you choose one, and forgets your choice when you give it back with `mp tg`.
+If you have many schematics, `mp schematic <name>` is faster. A part of the name is enough, as long as only one schematic matches it. `mp schematic` without a name lists all schematics.
 
 ## Create, select and delete
 
 <Steps>
 1. Switch to **Primitive**, turn the flashlight on and shoot at the floor. A red cube appears where you aimed.
 2. With **AutoSelect** on (the default), the cube is selected right away. Otherwise, aim at it with ADS and shoot to select it.
-3. Turn the flashlight off, aim at the cube without ADS and shoot. The cube is deleted.
+3. Turn the flashlight off, stop aiming down sights and shoot the cube. You grab it, and it moves with your view. Shoot again to put it down.
+4. Keep the flashlight off, aim at the cube with ADS and shoot. The cube is deleted.
 </Steps>
 
 Every action has a command too, which works without the tool gun:
@@ -74,25 +88,37 @@ Every action has a command too, which works without the tool gun:
 Running `mp delete last` again deletes the object you created or selected before that one. MER can't undo it. Run `mp select last` first if you aren't sure which object is next.
 :::
 
-Shooting or looking at any solid part of a schematic selects or deletes the whole schematic. You can't aim at a schematic with no collidable blocks. Use `last`, or find its ID with `mp list near`.
+Shooting or looking at any part of a schematic works on the whole schematic. You can also aim at primitives without collisions, as long as they are visible. To get something you can't aim at, use `last` or find its ID with `mp list near`.
 
-## The hint
+## The HUD
 
-While you hold the tool gun or have an object selected, MER shows a hint that refreshes every 0.1 seconds.
+MER shows the HUD while you have the tool gun in your inventory or an object selected.
 
-For the selected object it shows:
+- **Top left**: the room you are in as `Zone_Shape_Name`, your position in world coordinates, and the position you aim at. The aimed position is relative to its room, the same as in map files. If the facility has several rooms of that kind, the HUD adds the `index` of this one and how many there are, for example `index 1, 3 copies`. See [Rooms](/guides/rooms/).
+- **Left**: the selected object with its ID, map, position, rotation, scale and up to 12 other properties. **unsaved** means that the map has changes you haven't saved. Flags also show their number, for example `Collidable, Visible (3)`.
+- **Top right**: loaded maps with the number of their objects. A star marks maps with unsaved changes.
+- **Right**: the mode of the tool gun and what you can choose in it. It hides when the tool gun isn't in your hand.
+- **Crosshair**: when an object is selected, the X, Y and Z axes of its room. Position and rotation use these axes.
 
-- **MapName**: the map the object belongs to. **Untitled** is shown in grey. A map with unsaved changes is shown in italics. Every map name gets its own color.
-- **ID**: the object's 8-character ID.
-- every property of the object, such as `Position`, `Rotation`, `Scale`, `Room`, `Index` and the properties of its type.
+Every map name and ID has its own color, so the same color always means the same map or object.
 
-While you hold the tool gun it also shows:
+{/* Screenshot: HUD with a selected primitive and the tool gun in the EDIT mode. */}
 
-- the mode and the object type or the object you aim at;
-- your own position in world coordinates;
-- the room you are in, as `Zone_Shape_Name`. If the facility has several rooms of that kind, two numbers follow: the index of this room and how many there are.
+## Edit with the tool gun
 
-{/* Screenshot: hint with a selected primitive, its properties, and the tool gun lines below. */}
+Turn the flashlight off and don't aim down sights. The HUD shows **EDIT** with the chosen option, for example **EDIT: MOVE**. Press I to go to the next option:
+
+| Option | Shooting does | R and T |
+|---|---|---|
+| **Move** | Grabs the object at the point you aim at. Shoot again to put it down. | Move the grabbed object 0.5 m closer or farther away. |
+| **Rotate Y**, **Rotate X**, **Rotate Z** | Selects the object. | Rotate the selected object by 15 degrees around that axis of the room. |
+| **Scale** | Selects the object. | Make the selected object about 10% smaller or larger. |
+
+- While you hold an object, the other modes are off. Pressing I puts it down and goes to **Rotate Y**.
+- When you leave the **EDIT** mode, the option goes back to **Move**.
+- The HUD shows `-` next to options that the object doesn't have. For example, lights have no scale.
+
+For exact values, use the commands below.
 
 ## Edit the selected object
 
@@ -113,7 +139,7 @@ These commands change the selected object. If nothing is selected, they ask you 
 
 Each command replies with the new value. The short forms `pos`, `rot` and `scl` work too, for example `mp pos add 0 1 0`.
 
-Positions and rotations are stored relative to the object's room, so `set` takes room coordinates, not the world position shown in the hint. On the surface, they are world coordinates. See [Rooms](/guides/rooms/).
+Positions and rotations are stored relative to the object's room, so `set` takes room coordinates, not your world position shown in the HUD. On the surface, they are world coordinates. See [Rooms](/guides/rooms/).
 
 ### Other properties
 
@@ -178,7 +204,7 @@ When the round restarts, MER unloads all maps, **Untitled** included. Load your 
 
 ## Work with several maps
 
-Several maps can be loaded at once. Each object belongs to one map, shown as **MapName** in the hint.
+Several maps can be loaded at once. Each object belongs to one map. The HUD shows it below the name of the selected object.
 
 - Editing or deleting an object changes its own map. `mp list` then shows that map as **loaded, not saved**.
 - Save each changed map with `mp save <its name>`.
